@@ -92,201 +92,7 @@
   }
   </script>
 
-  <style>
-    .community-experience-section {
-      padding: 3.25rem 0;
-      border-top: 1px solid var(--border-subtle);
-      background: linear-gradient(135deg, var(--brand-light) 0%, var(--bg-card-subtle) 100%);
-    }
-    .community-experience-header {
-      max-width: 720px;
-      margin: 0 auto 1.75rem;
-      text-align: center;
-    }
-    .community-experience-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.1rem;
-    }
-    .community-experience-card {
-      position: relative;
-      overflow: hidden;
-      min-width: 0;
-      padding: 1.35rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg-card);
-      box-shadow: var(--shadow-sm);
-    }
-    .community-experience-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: var(--accent);
-    }
-    .community-experience-card:nth-child(2)::before { background: var(--up); }
-    .community-experience-card:nth-child(3)::before { background: var(--saffron); }
-    .community-experience-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      margin-bottom: 0.75rem;
-    }
-    .community-experience-icon {
-      display: grid;
-      width: 38px;
-      height: 38px;
-      place-items: center;
-      flex: 0 0 38px;
-      border-radius: 50%;
-      background: var(--accent-light);
-      font-size: 1.1rem;
-    }
-    .community-experience-card:nth-child(2) .community-experience-icon {
-      background: var(--up-light);
-    }
-    .community-experience-card:nth-child(3) .community-experience-icon {
-      background: var(--saffron-light);
-    }
-    .community-experience-tag {
-      color: var(--accent);
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-    .community-experience-card:nth-child(2) .community-experience-tag { color: var(--up); }
-    .community-experience-card:nth-child(3) .community-experience-tag { color: var(--saffron); }
-    .community-experience-card h3 {
-      margin: 0 0 0.5rem;
-      color: var(--text);
-      font-size: 1.05rem;
-      line-height: 1.35;
-    }
-    .community-experience-card p {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      line-height: 1.65;
-    }
-    .community-experience-card p strong {
-      color: var(--text);
-    }
-    .community-experience-footer {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.85rem;
-      margin-top: 1.35rem;
-      text-align: center;
-    }
-    .community-experience-note {
-      max-width: 760px;
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      line-height: 1.55;
-    }
-    .community-experience-panel {
-      display: grid;
-      gap: 1.1rem;
-      margin-top: 1.35rem;
-    }
-    .community-share-card,
-    .community-stories-card {
-      padding: 1.25rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg-card);
-      box-shadow: var(--shadow-sm);
-    }
-    .community-share-card h3,
-    .community-stories-card h3 {
-      margin-bottom: 0.85rem;
-      color: var(--text);
-      font-size: 1.05rem;
-    }
-    .community-share-fields {
-      display: grid;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-    .community-share-card .newsletter-input {
-      width: 100%;
-    }
-    .community-share-card textarea.newsletter-input {
-      min-height: 100px;
-      resize: vertical;
-    }
-    .community-share-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem;
-    }
-    .community-share-actions .newsletter-input {
-      width: auto;
-      min-width: 150px;
-      min-height: 42px;
-      padding: 0.55rem 0.65rem;
-    }
-    .community-stories-list {
-      display: grid;
-      gap: 0.75rem;
-    }
-    .community-story {
-      padding: 0.85rem;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      background: var(--bg-card-subtle);
-    }
-    .community-story-header {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.35rem;
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
-    .community-story-header span:last-child {
-      color: var(--saffron);
-      white-space: nowrap;
-    }
-    .community-story p {
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      line-height: 1.55;
-    }
-    .community-share-status {
-      min-height: 1.2em;
-      color: var(--up);
-      font-size: 0.82rem;
-      font-weight: 750;
-    }
-    @media (min-width: 768px) {
-      .community-experience-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .community-experience-panel {
-        grid-template-columns: 0.9fr 1.1fr;
-      }
-      .community-share-fields {
-        grid-template-columns: 1fr 1fr;
-      }
-      .community-experience-card {
-        padding: 1.5rem;
-      }
-      .community-experience-footer {
-        flex-direction: row;
-        justify-content: space-between;
-        text-align: left;
-      }
-    }
-  </style>
+  <!-- Community styles moved to style.css -->
 </head>
 <body data-slug="home">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -343,21 +149,45 @@
   <main id="main-content">
     
   <!-- Hero -->
-  <section class="hero container">
-    <div class="hero-badge">🇷🇴 🇳🇵 Free &amp; Independent Community Resource</div>
-    <h1 class="hero-title">Your Trusted Guide to Living &amp; Working in Romania</h1>
-    <p class="hero-subtitle">Practical checklists, verified legal paperwork, rights explanations, and live RON → NPR money transfer comparisons for Nepalese workers.</p>
-    <div class="hero-actions">
-      <a href="/start-here/" class="btn btn-primary">Start with Newcomer Guide</a>
-      <a href="/send-money/" class="btn btn-secondary">Check Transfer Rates</a>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-flag">🇷🇴 🇳🇵</span>
+        <span class="hero-eyebrow-label">Free &amp; Independent Community Resource</span>
+        <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+        <span class="hero-eyebrow-live">Updated 2026</span>
+      </div>
+      <h1 class="hero-title">Your Trusted Guide to Living &amp;&nbsp;Working in Romania</h1>
+      <p class="hero-subtitle">Practical checklists, verified legal paperwork, rights explanations, and live RON&nbsp;→&nbsp;NPR money transfer comparisons — built for Nepalese workers.</p>
+      <div class="hero-actions">
+        <a href="/start-here/" class="btn btn-primary">Start with Newcomer Guide →</a>
+        <a href="/send-money/" class="btn btn-ghost">Check Transfer Rates</a>
+      </div>
+      <div class="hero-facts" aria-label="Key facts">
+        <div class="hero-fact">
+          <span class="hero-fact-val">4,325 RON</span>
+          <span class="hero-fact-label">Legal minimum wage</span>
+        </div>
+        <div class="hero-fact-sep" aria-hidden="true"></div>
+        <div class="hero-fact">
+          <span class="hero-fact-val">~31 NPR</span>
+          <span class="hero-fact-label">Per Romanian Leu</span>
+        </div>
+        <div class="hero-fact-sep" aria-hidden="true"></div>
+        <div class="hero-fact">
+          <span class="hero-fact-val">4–6 months</span>
+          <span class="hero-fact-label">Full visa process</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Salary Calculator -->
   <section class="salary-calculator-section">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Step 1: Calculate Your Salary</h2>
+      <div class="section-header section-header--display">
+        <div class="section-eyebrow">Step 1</div>
+        <h2 class="section-title section-title--display">Calculate Your Salary</h2>
         <p class="section-sub">Estimate monthly take-home pay, overtime, and the value of benefits in your offer.</p>
       </div>
 
@@ -412,6 +242,16 @@
         </div>
 
         <div class="salary-results">
+          <!-- Net Take-Home Pull Quote -->
+          <div class="salary-takehome-card" aria-live="polite">
+            <div class="salary-takehome-label">Estimated Net Take-Home</div>
+            <div class="salary-takehome-amount" id="salary-net-pullquote">0 RON</div>
+            <div class="salary-takehome-conversions">
+              <span id="salary-pullquote-npr">≈ रु. 0 NPR</span>
+              <span class="salary-takehome-sep">·</span>
+              <span id="salary-pullquote-eur">≈ €0</span>
+            </div>
+          </div>
           <section class="salary-subsection" aria-labelledby="salary-overtime-title">
             <h3 id="salary-overtime-title">Overtime pay</h3>
             <dl class="salary-breakdown">
@@ -452,9 +292,59 @@
   <!-- Feature 1: Job Demands & Salaries in Romania -->
   <section class="job-demand-section" id="job-demands">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">💼 What Job Demands and Salaries in Romania?</h2>
+      <div class="section-header section-header--display">
+        <div class="section-eyebrow">Job Market</div>
+        <h2 class="section-title section-title--display">In-Demand Jobs &amp; Salaries in Romania</h2>
         <p class="section-sub">Verified salary benchmarks, market demand levels, and typical employer benefits for Nepalese workers across Romania.</p>
+      </div>
+
+      <!-- Mobile job cards (shown below 640px, hidden on desktop) -->
+      <div class="job-demand-cards" aria-label="Job categories">
+        <div class="job-demand-card">
+          <div class="job-demand-card-top">
+            <div class="job-role-title">🏗️ Construction &amp; Infrastructure</div>
+            <span class="demand-badge high">⚡ High Demand</span>
+          </div>
+          <div class="job-demand-card-row"><span>Avg Gross</span><strong>€700–€900 / 3,500–4,500 RON</strong></div>
+          <div class="job-demand-card-row"><span>Est. Take-Home</span><strong>2,800–3,600 RON</strong></div>
+          <div class="job-demand-card-row"><span>In NPR</span><strong class="job-demand-card-npr">रु. १,०५,०००–१,३५,०००</strong></div>
+        </div>
+        <div class="job-demand-card">
+          <div class="job-demand-card-top">
+            <div class="job-role-title">🏭 Factory &amp; Packaging</div>
+            <span class="demand-badge very-high">🔥 Very High Demand</span>
+          </div>
+          <div class="job-demand-card-row"><span>Avg Gross</span><strong>€650–€800 / 3,250–4,000 RON</strong></div>
+          <div class="job-demand-card-row"><span>Est. Take-Home</span><strong>2,600–3,200 RON</strong></div>
+          <div class="job-demand-card-row"><span>In NPR</span><strong class="job-demand-card-npr">रु. ९७,०००–१,२०,०००</strong></div>
+        </div>
+        <div class="job-demand-card">
+          <div class="job-demand-card-top">
+            <div class="job-role-title">📦 Warehouse &amp; Logistics</div>
+            <span class="demand-badge very-high">🔥 Very High Demand</span>
+          </div>
+          <div class="job-demand-card-row"><span>Avg Gross</span><strong>€700–€850 / 3,500–4,250 RON</strong></div>
+          <div class="job-demand-card-row"><span>Est. Take-Home</span><strong>2,800–3,400 RON</strong></div>
+          <div class="job-demand-card-row"><span>In NPR</span><strong class="job-demand-card-npr">रु. १,०५,०००–१,२७,५००</strong></div>
+        </div>
+        <div class="job-demand-card">
+          <div class="job-demand-card-top">
+            <div class="job-role-title">🚚 Delivery &amp; Couriers</div>
+            <span class="demand-badge mod">📈 Moderate Demand</span>
+          </div>
+          <div class="job-demand-card-row"><span>Avg Gross</span><strong>€800–€1,100 / 4,000–5,500 RON</strong></div>
+          <div class="job-demand-card-row"><span>Est. Take-Home</span><strong>3,200–4,400 RON</strong></div>
+          <div class="job-demand-card-row"><span>In NPR</span><strong class="job-demand-card-npr">रु. १,२०,०००–१,६५,०००</strong></div>
+        </div>
+        <div class="job-demand-card">
+          <div class="job-demand-card-top">
+            <div class="job-role-title">🏨 Hospitality &amp; Cleaning</div>
+            <span class="demand-badge high">⚡ High Demand</span>
+          </div>
+          <div class="job-demand-card-row"><span>Avg Gross</span><strong>€600–€750 / 3,000–3,750 RON</strong></div>
+          <div class="job-demand-card-row"><span>Est. Take-Home</span><strong>2,400–3,000 RON</strong></div>
+          <div class="job-demand-card-row"><span>In NPR</span><strong class="job-demand-card-npr">रु. ९०,०००–१,१२,०००</strong></div>
+        </div>
       </div>
 
       <div class="demand-table-wrap">
@@ -572,28 +462,29 @@
           </tbody>
         </table>
       </div>
-      <div style="margin-top:1rem; font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
+      <p class="table-note">
         ℹ️ <em>Note on legal minimum wage:</em> Under Romanian labour law (as of July 2026), the national statutory minimum gross wage is <strong>4,325 RON</strong> for full-time work (168 hrs/mo). Overtime hours are legally compensated with at least <strong>+75% on weekdays</strong> and <strong>+100% on weekends/public holidays</strong>.
-      </div>
+      </p>
     </div>
   </section>
 
   <!-- Feature 2: How to Find a Job in Romania -->
   <section class="job-portals-section" id="find-job">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">🔍 How to Find a Job in Romania?</h2>
+      <div class="section-header section-header--display">
+        <div class="section-eyebrow">Job Search</div>
+        <h2 class="section-title section-title--display">How to Find a Job in Romania</h2>
         <p class="section-sub">Verified Romanian employment platforms, official European portals, and scam-free recruitment procedures.</p>
       </div>
 
       <div class="job-portals-grid">
-        <div class="portal-card">
+        <div class="portal-card portal-card--primary">
           <div class="portal-header">
             <h3 class="portal-name">eJobs.ro</h3>
-            <span class="portal-badge">Romania's #1 Portal</span>
+            <span class="portal-badge portal-badge--accent">Romania's #1 Portal</span>
           </div>
           <p class="portal-desc">The largest official employment portal in Romania with over 16,000 active vacancies. Includes English search filters, "Fără experiență" (No experience required), and foreign worker categories.</p>
-          <a href="https://www.ejobs.ro" target="_blank" rel="noopener nofollow" class="portal-link-btn">
+          <a href="https://www.ejobs.ro" target="_blank" rel="noopener nofollow" class="portal-link-btn portal-link-btn--accent">
             Browse eJobs.ro ↗
           </a>
         </div>
@@ -609,10 +500,10 @@
           </a>
         </div>
 
-        <div class="portal-card">
+        <div class="portal-card portal-card--eu">
           <div class="portal-header">
             <h3 class="portal-name">EURES Portal</h3>
-            <span class="portal-badge">Official EU Job Bank</span>
+            <span class="portal-badge portal-badge--eu">Official EU Job Bank</span>
           </div>
           <p class="portal-desc">The European Commission's official job mobility network. Employers listed on EURES are legally vetted and authorized to issue official Romanian Work Authorizations (Aviz de Muncă).</p>
           <a href="https://ec.europa.eu/eures" target="_blank" rel="noopener nofollow" class="portal-link-btn">
@@ -627,7 +518,7 @@
           <span>🛡️</span>
           <span>4-Step DOFE &amp; Agency Verification Checklist for Nepali Workers</span>
         </h3>
-        <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.55;">
+        <p class="scam-verify-desc">
           Never hand over money to an unauthorized individual agent or sub-agent without verifying these 4 steps first:
         </p>
         <div class="scam-verify-steps">
@@ -655,8 +546,9 @@
   <!-- Feature 3: Cost of Living in Romania -->
   <section class="cost-living-section" id="cost-of-living">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">💰 Cost of Living in Romania</h2>
+      <div class="section-header section-header--display">
+        <div class="section-eyebrow">Cost of Living</div>
+        <h2 class="section-title section-title--display">Monthly Expenses in Romania</h2>
         <p class="section-sub">Realistic monthly expense breakdown so you can accurately calculate how much money you can send home to Nepal.</p>
       </div>
 
@@ -745,8 +637,9 @@
   <!-- Feature 4: Frequently Asked Questions -->
   <section class="faq-section" id="faq">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">❓ Frequently Asked Questions</h2>
+      <div class="section-header section-header--display">
+        <div class="section-eyebrow">Common Questions</div>
+        <h2 class="section-title section-title--display">Frequently Asked Questions</h2>
         <p class="section-sub">Clear, verified answers to the most common questions about working legally, salaries, overtime, taxes, and living in Romania.</p>
       </div>
 
@@ -754,7 +647,7 @@
         <details class="faq-item" open>
           <summary class="faq-question">
             <span>What is the typical net take-home salary for Nepali workers in Romania?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>For general or unskilled positions (factory packaging, janitorial, kitchen assistant), the starting take-home net salary is typically <strong>2,600 to 3,500 RON/month</strong> (approx. <strong>रु. ८०,००० – १,०८,००० NPR</strong>). For skilled trades (construction masons, carpenters, electricians, forklift operators), net wages range from <strong>4,000 to 5,200+ RON/month</strong> (approx. <strong>रु. १,२५,००० – १,६०,०००+ NPR</strong>).</p>
@@ -765,7 +658,7 @@
         <details class="faq-item">
           <summary class="faq-question">
             <span>What is the legal overtime pay rate under Romanian labor law?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>Under the Romanian Labour Code (<em>Codul Muncii</em>), standard full-time employment is 40 hours per week (8 hours/day). Overtime hours must legally be compensated with extra pay:</p>
@@ -780,7 +673,7 @@
         <details class="faq-item">
           <summary class="faq-question">
             <span>How much tax and social security is deducted from my Romanian salary?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>Mandatory employee payroll deductions in Romania total approximately 35% to 42% of gross salary:</p>
@@ -796,7 +689,7 @@
         <details class="faq-item">
           <summary class="faq-question">
             <span>What is the typical RON to NPR exchange rate and best way to send money home?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>The mid-market exchange rate is currently around <strong>1 RON ≈ 31.0 – 31.2 NPR</strong> (and 1 EUR ≈ 5.0 RON). Digital money transfer platforms such as Wise and Remitly, or direct mobile banking remittances, typically provide mid-market rates and lower fees compared to cash exchange kiosks.</p>
@@ -807,7 +700,7 @@
         <details class="faq-item">
           <summary class="faq-question">
             <span>How much recruitment fee is legal to pay an agency to go to Romania?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>Under Nepal Department of Foreign Employment (DOFE) rules, agencies cannot charge arbitrary fees. Legitimate administrative costs (medical examination, insurance, consular visa fees, DOFE welfare fund, pre-departure orientation, and air ticket) typically total <strong>NPR 2,00,000 to 3,50,000</strong>.</p>
@@ -818,7 +711,7 @@
         <details class="faq-item">
           <summary class="faq-question">
             <span>How long does the entire Romania work visa process take from Nepal?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>The legal employment process typically requires <strong>4 to 6 months</strong> from start to arrival:</p>
@@ -834,7 +727,7 @@
         <details class="faq-item">
           <summary class="faq-question">
             <span>Which jobs have the highest demand and quota in Romania?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>Romania currently issues the highest contingents of foreign work authorizations for:</p>
@@ -851,7 +744,7 @@
 
       <div class="faq-cta-box">
         <p class="faq-cta-text">Have a question not answered here? Check our comprehensive newcomer checklist or connect with the Nepali community in Romania.</p>
-        <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+        <div class="faq-cta-actions">
           <a href="/start-here/" class="btn btn-primary">Open Newcomer Checklist →</a>
           <a href="/community/" class="btn btn-secondary">Visit Community Hub</a>
         </div>
@@ -888,32 +781,32 @@
 
       <div class="widget-embed-frame">
         <!-- Embedded Rate Card & Converter from our widget -->
-        <div class="card" style="margin-bottom:1rem;">
-          <div class="rate-label" style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem">Current Mid-Market Rate</div>
-          <div class="rate-value" style="font-size:2.3rem; font-weight:800; color:var(--text); line-height:1">
+        <div class="card rate-display-card">
+          <div class="rate-label">Current Mid-Market Rate</div>
+          <div class="rate-value">
             <span>1 RON = </span>
             <span id="home-rate-val">31.16</span>
-            <span style="font-size:1.1rem; color:var(--text-muted)"> NPR</span>
+            <span class="rate-unit"> NPR</span>
           </div>
-          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem">
+          <div class="rate-subtext">
             Updated twice daily from open.er-api.com • Reference rate only
           </div>
         </div>
 
-        <div class="card">
-          <div style="font-size:0.95rem; font-weight:800; margin-bottom:0.75rem; display:flex; align-items:center; gap:0.4rem;">
+        <div class="card converter-card">
+          <div class="converter-title">
             <span>💱</span>
             <span>Quick Converter</span>
           </div>
-          <div style="display:flex; gap:0.5rem; align-items:center;">
-            <div style="flex:1">
-              <label for="home-calc-ron" style="font-size:0.75rem; font-weight:800; color:var(--text-label); text-transform:uppercase; letter-spacing:0.04em;">RON Amount</label>
-              <input type="number" id="home-calc-ron" value="500" class="newsletter-input" style="width:100%; font-size:1.15rem; font-weight:800;" />
+          <div class="converter-row">
+            <div class="converter-col">
+              <label for="home-calc-ron" class="converter-label">RON Amount</label>
+              <input type="number" id="home-calc-ron" value="500" class="newsletter-input converter-input" />
             </div>
-            <div style="font-size:1.4rem; color:var(--accent); padding-top:1.2rem; font-weight:700;">➔</div>
-            <div style="flex:1">
-              <span style="font-size:0.75rem; font-weight:800; color:var(--text-label); text-transform:uppercase; letter-spacing:0.04em; display:block;">Recipient Gets (NPR)</span>
-              <div id="home-calc-res" style="background:var(--bg-card-subtle); padding:0.65rem 0.8rem; border-radius:var(--radius-sm); font-size:1.2rem; font-weight:900; color:var(--up); border:1.5px solid var(--border); min-height:50px; display:flex; align-items:center;">
+            <div class="converter-arrow" aria-hidden="true">➔</div>
+            <div class="converter-col">
+              <span class="converter-label">Recipient Gets (NPR)</span>
+              <div id="home-calc-res" class="converter-result">
                 15,582 NPR
               </div>
             </div>
@@ -926,9 +819,9 @@
             <button type="button" class="quick-preset-btn" data-val="1000">1,000 RON</button>
             <button type="button" class="quick-preset-btn" data-val="2000">2,000 RON</button>
           </div>
-          <div style="margin-top:1.15rem; text-align:center;">
-            <a href="/send-money/" class="btn btn-secondary" style="width:100%">
-              Compare Transfer Fees & Real Payouts →
+          <div class="converter-action">
+            <a href="/send-money/" class="btn btn-secondary btn-block">
+              Compare Transfer Fees &amp; Real Payouts →
             </a>
           </div>
         </div>
@@ -937,16 +830,15 @@
   </section>
 
   <!-- Popular Guides Section -->
-  <section class="container" style="padding: 2.5rem 0 1rem;">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1.25rem;">
-      <div>
-        <h2 class="section-title">Essential Guides for Romanian Expat Life</h2>
+  <section class="guides-section">
+    <div class="container">
+      <div class="section-header section-header--display">
+        <div class="section-eyebrow">Practical Wisdom</div>
+        <h2 class="section-title section-title--display">Essential Guides for Romanian Expat Life</h2>
         <p class="section-sub">Clear, verified explanations of contracts, healthcare, permits, and daily life in Romania.</p>
       </div>
-      <a href="/start-here/" style="font-weight:700; font-size:0.9rem; display:none;">View all guides →</a>
-    </div>
 
-    <div class="guides-grid">
+      <div class="guides-grid">
       
         <a href="/guides/banking-and-sim-cards/" class="guide-card">
           <span class="guide-card-tag">Expat Guide</span>
@@ -954,7 +846,7 @@
           <p class="guide-card-desc">How to open a Romanian bank account, get your RON IBAN for salary, choose the best prepaid mobile SIM card, and send money to Nepal safely.</p>
           <div class="guide-card-meta">
             <span>📅 2026-11-19</span>
-            <span style="font-weight:700; color:var(--accent);">Read →</span>
+            <span class="guide-card-arrow">Read →</span>
           </div>
         </a>
       
@@ -964,7 +856,7 @@
           <p class="guide-card-desc">A step-by-step checklist for your first 7 days in Romania: airport arrival, company accommodation, SIM cards, work registration, and rights.</p>
           <div class="guide-card-meta">
             <span>📅 2026-11-19</span>
-            <span style="font-weight:700; color:var(--accent);">Read →</span>
+            <span class="guide-card-arrow">Read →</span>
           </div>
         </a>
       
@@ -974,7 +866,7 @@
           <p class="guide-card-desc">How Romanian public health insurance works for foreign workers: registering with a family doctor (medic de familie), emergency room visits (UPU), and sick leave.</p>
           <div class="guide-card-meta">
             <span>📅 2026-11-19</span>
-            <span style="font-weight:700; color:var(--accent);">Read →</span>
+            <span class="guide-card-arrow">Read →</span>
           </div>
         </a>
       
@@ -984,7 +876,7 @@
           <p class="guide-card-desc">A complete guide to employer housing standards, renting a private apartment or shared room, ANAF lease contracts, utility bills, and IGI residence registration.</p>
           <div class="guide-card-meta">
             <span>📅 2026-11-19</span>
-            <span style="font-weight:700; color:var(--accent);">Read →</span>
+            <span class="guide-card-arrow">Read →</span>
           </div>
         </a>
       
@@ -994,7 +886,7 @@
           <p class="guide-card-desc">Understand your Romanian work contract (CIM), payslip (fluturaș de salariu), gross vs net salary calculations, social security deductions, and labor rights.</p>
           <div class="guide-card-meta">
             <span>📅 2026-11-19</span>
-            <span style="font-weight:700; color:var(--accent);">Read →</span>
+            <span class="guide-card-arrow">Read →</span>
           </div>
         </a>
       
@@ -1004,10 +896,11 @@
           <p class="guide-card-desc">Practical Romanian phrases and workplace vocabulary with English and Nepali explanations for restaurant kitchens, hotels, construction sites, and public offices.</p>
           <div class="guide-card-meta">
             <span>📅 2026-11-19</span>
-            <span style="font-weight:700; color:var(--accent);">Read →</span>
+            <span class="guide-card-arrow">Read →</span>
           </div>
         </a>
       
+      </div>
     </div>
   </section>
 
@@ -1110,6 +1003,12 @@
           setAmount('salary-personal-deduction', taxes.personalDeduction, '− ');
           setAmount('salary-pit', taxes.pit, '− ');
           setAmount('salary-net', net);
+          var pullNet = document.getElementById('salary-net-pullquote');
+          if (pullNet) pullNet.textContent = money.format(Math.round(net)) + ' RON';
+          var pullNpr = document.getElementById('salary-pullquote-npr');
+          if (pullNpr) pullNpr.textContent = '≈ रु. ' + money.format(Math.round(net * salaryRateRonToNpr)) + ' NPR';
+          var pullEur = document.getElementById('salary-pullquote-eur');
+          if (pullEur) pullEur.textContent = '≈ €' + money.format(Math.round(net * eurPerRon));
           setAmount('salary-value-net', net);
           setAmount('salary-benefit-value', benefits, '+ ');
           setAmount('salary-value-total', net + benefits);
