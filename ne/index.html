@@ -53,7 +53,7 @@
         "name": "Romania मा नेपाली कामदारको net salary कति हुन्छ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "विश्वसनीय र मिति उल्लेख भएको क्षेत्रगत तलब स्रोत उपलब्ध नभएकाले यहाँ त्यस्ता तलब दायरा दिइएको छैन। पूर्ण-समय कामको कानुनी न्यूनतम कुल तलब १ जुलाई २०२६ देखि मासिक ४,३२५ RON हो। आफ्नो महिना र कर अवस्थाअनुसार अनुमानका लागि तलब क्यालकुलेटर प्रयोग गर्नुहोस्।"
+          "text": "डिसेम्बर २०२६ को तालिकामा धेरै क्षेत्रका लागि कानुनी पूर्ण-समय न्यूनतम ४,३२५ RON कुल (करिब २,७०० RON खुद) र निर्माण क्षेत्रमा छुट्टै ४,५८२ RON कुल (करिब २,७५४ RON खुद) देखाइएको छ। अधिकतमहरू योजना बनाउनका लागि बनाइएका उदाहरण हुन्, स्रोतबाट प्रमाणित बजार तलब वा ग्यारेन्टी होइनन्। खुद अनुमान पूर्ण-समय मुख्य काम, आश्रित वा थप रकम नभएको र क्यालकुलेटरका २०२६ कर नियममा आधारित छन्।"
         }
       },
       {
@@ -172,7 +172,15 @@
             <div class="salary-field">
               <label for="salary-gross">मासिक कुल तलब (Gross Salary - RON)</label>
               <input id="salary-gross" type="number" min="0" step="50" value="4325" class="newsletter-input" inputmode="decimal" />
-              <small>सन्दर्भ न्यूनतम तलब: जुन २०२६ सम्म ४,०५० RON र जुलाईदेखि ४,३२५ RON। त्यसपछिका महिनाका लागि नयाँ कानुनी न्यूनतम प्रकाशित नभएसम्म क्यालकुलेटरले ४,३२५ RON प्रयोग गर्छ।</small>
+              <small>सामान्य न्यूनतम: जुन २०२६ सम्म ४,०५० RON र जुलाईदेखि ४,३२५ RON। निर्माण क्षेत्रमा २०२६ को छुट्टै न्यूनतम ४,५८२ RON हो।</small>
+            </div>
+            <div class="salary-field">
+              <label for="salary-sector">रोजगार क्षेत्र</label>
+              <select id="salary-sector" class="newsletter-input">
+                <option value="general">सामान्य क्षेत्रहरू</option>
+                <option value="construction">निर्माण क्षेत्र</option>
+              </select>
+              <small>निर्माण क्षेत्रको न्यूनतम तलब <a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener">OUG 156/2024, धारा LXIX</a> अनुसार ४,५८२ RON हो।</small>
             </div>
             <div class="salary-field">
               <label for="salary-month">तलब भुक्तानीको महिना</label>
@@ -264,65 +272,125 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title"> रोमानियामा कुन कामको माग र तलब कति?</h2>
-        <p class="section-sub">नेपाली कामदारका लागि कामका क्षेत्र र बजारको माग। विश्वसनीय, मिति उल्लेख भएको स्रोत नभएसम्म क्षेत्रगत तलब दायरा देखाइएको छैन।</p>
+        <p class="section-sub">डिसेम्बर २०२६ का पूर्ण-समय कुल तथा अनुमानित खुद तलबको दायरा र बजारको माग स्तर।</p>
+      </div>
+
+      <div class="job-demand-cards" aria-label="कामका क्षेत्र">
+        <div class="job-demand-card" data-job-salary data-job-sector="construction" data-gross-min="4582" data-gross-max="8000">
+          <div class="job-demand-card-top">
+            <div class="job-role-title">निर्माण तथा पूर्वाधार (Construction)</div>
+            <span class="demand-badge high">उच्च माग</span>
+          </div>
+          <div class="job-demand-card-row"><span>कुल RON (न्यूनतम–अधिकतम)</span><strong><a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener"><span data-gross-min-display>4,582</span></a> – <span data-gross-max-display>8,000</span></strong></div>
+          <div class="job-demand-card-row"><span>खुद RON (न्यूनतम–अधिकतम)</span><strong><span data-net-min-display>2,754</span> – <span data-net-max-display>4,680</span></strong></div>
+          <div class="job-demand-card-row"><span>खुद NPR (न्यूनतम–अधिकतम)</span><strong class="job-demand-card-npr"><span data-npr-min-display>85,826</span> – <span data-npr-max-display>145,849</span></strong></div>
+        </div>
+        <div class="job-demand-card" data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="6500">
+          <div class="job-demand-card-top">
+            <div class="job-role-title">कारखाना तथा प्याकिङ (Factory &amp; Packaging)</div>
+            <span class="demand-badge very-high">अत्यन्त उच्च माग</span>
+          </div>
+          <div class="job-demand-card-row"><span>कुल RON (न्यूनतम–अधिकतम)</span><strong><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>6,500</span></strong></div>
+          <div class="job-demand-card-row"><span>खुद RON (न्यूनतम–अधिकतम)</span><strong><span data-net-min-display>2,700</span> – <span data-net-max-display>3,803</span></strong></div>
+          <div class="job-demand-card-row"><span>खुद NPR (न्यूनतम–अधिकतम)</span><strong class="job-demand-card-npr"><span data-npr-min-display>84,132</span> – <span data-npr-max-display>118,502</span></strong></div>
+        </div>
+        <div class="job-demand-card" data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="7000">
+          <div class="job-demand-card-top">
+            <div class="job-role-title">वेयरहाउस तथा लजिस्टिक (Warehouse &amp; Logistics)</div>
+            <span class="demand-badge very-high">अत्यन्त उच्च माग</span>
+          </div>
+          <div class="job-demand-card-row"><span>कुल RON (न्यूनतम–अधिकतम)</span><strong><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>7,000</span></strong></div>
+          <div class="job-demand-card-row"><span>खुद RON (न्यूनतम–अधिकतम)</span><strong><span data-net-min-display>2,700</span> – <span data-net-max-display>4,095</span></strong></div>
+          <div class="job-demand-card-row"><span>खुद NPR (न्यूनतम–अधिकतम)</span><strong class="job-demand-card-npr"><span data-npr-min-display>84,132</span> – <span data-npr-max-display>127,618</span></strong></div>
+        </div>
+        <div class="job-demand-card" data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="6000">
+          <div class="job-demand-card-top">
+            <div class="job-role-title">डेलिभरी तथा कुरियर (Delivery &amp; Couriers)</div>
+            <span class="demand-badge mod">मध्यम माग</span>
+          </div>
+          <div class="job-demand-card-row"><span>कुल RON (न्यूनतम–अधिकतम)</span><strong><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>6,000</span></strong></div>
+          <div class="job-demand-card-row"><span>खुद RON (न्यूनतम–अधिकतम)</span><strong><span data-net-min-display>2,700</span> – <span data-net-max-display>3,523</span></strong></div>
+          <div class="job-demand-card-row"><span>खुद NPR (न्यूनतम–अधिकतम)</span><strong class="job-demand-card-npr"><span data-npr-min-display>84,132</span> – <span data-npr-max-display>109,791</span></strong></div>
+        </div>
+        <div class="job-demand-card" data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="5800">
+          <div class="job-demand-card-top">
+            <div class="job-role-title">हस्पिटालिटी तथा सरसफाइ (Hospitality &amp; Cleaning)</div>
+            <span class="demand-badge high">उच्च माग</span>
+          </div>
+          <div class="job-demand-card-row"><span>कुल RON (न्यूनतम–अधिकतम)</span><strong><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>5,800</span></strong></div>
+          <div class="job-demand-card-row"><span>खुद RON (न्यूनतम–अधिकतम)</span><strong><span data-net-min-display>2,700</span> – <span data-net-max-display>3,415</span></strong></div>
+          <div class="job-demand-card-row"><span>खुद NPR (न्यूनतम–अधिकतम)</span><strong class="job-demand-card-npr"><span data-npr-min-display>84,132</span> – <span data-npr-max-display>106,414</span></strong></div>
+        </div>
       </div>
 
       <div class="demand-table-wrap">
         <table class="demand-table">
           <thead>
             <tr>
-              <th>कामको क्षेत्र (Job Category)</th>
-              <th>पूर्ण-समयको न्यूनतम कुल तलब</th>
-              <th>बजारको माग स्तर</th>
+              <th>कामको क्षेत्र (Job field)</th>
+              <th>कुल RON (न्यूनतम–अधिकतम)</th>
+              <th>खुद RON (न्यूनतम–अधिकतम)</th>
+              <th>खुद NPR (न्यूनतम–अधिकतम)</th>
+              <th>माग</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
+            <tr data-job-salary data-job-sector="construction" data-gross-min="4582" data-gross-max="8000">
               <td>
                 <div class="job-role-title"> निर्माण तथा पूर्वाधार (Construction)</div>
                 <div class="job-role-sub">मेसन, सिकर्मी, स्टिल फिक्सर, इलेक्ट्रिसियन र साधारण कामदार</div>
               </td>
-              <td>पूर्ण-समयको कानुनी न्यूनतम कुल तलब: ४,३२५ RON</td>
+              <td><a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener"><span data-gross-min-display>4,582</span></a> – <span data-gross-max-display>8,000</span></td>
+              <td><span data-net-min-display>2,754</span> – <span data-net-max-display>4,680</span></td>
+              <td><span data-npr-min-display>85,826</span> – <span data-npr-max-display>145,849</span></td>
               <td>
                 <span class="demand-badge high"> उच्च माग</span>
               </td>
             </tr>
-            <tr>
+            <tr data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="6500">
               <td>
-                <div class="job-role-title"> कारखाना तथा प्याकिङ (Factory &amp; Packing)</div>
+                <div class="job-role-title"> कारखाना तथा प्याकिङ (Factory &amp; Packaging)</div>
                 <div class="job-role-sub">खाद्य प्रशोधन, इलेक्ट्रोनिक्स, अटोमोबाइल पार्टपुर्जा र गार्मेन्ट</div>
               </td>
-              <td>पूर्ण-समयको कानुनी न्यूनतम कुल तलब: ४,३२५ RON</td>
+              <td><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>6,500</span></td>
+              <td><span data-net-min-display>2,700</span> – <span data-net-max-display>3,803</span></td>
+              <td><span data-npr-min-display>84,132</span> – <span data-npr-max-display>118,502</span></td>
               <td>
                 <span class="demand-badge very-high"> अत्यन्त उच्च माग</span>
               </td>
             </tr>
-            <tr>
+            <tr data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="7000">
               <td>
                 <div class="job-role-title"> वेयरहाउस तथा लजिस्टिक (Warehouse &amp; Logistics)</div>
                 <div class="job-role-sub">अर्डर पिकर, लोडर, फोर्कलिफ्ट चालक (eMAG, Mega Image, Lidl)</div>
               </td>
-              <td>पूर्ण-समयको कानुनी न्यूनतम कुल तलब: ४,३२५ RON</td>
+              <td><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>7,000</span></td>
+              <td><span data-net-min-display>2,700</span> – <span data-net-max-display>4,095</span></td>
+              <td><span data-npr-min-display>84,132</span> – <span data-npr-max-display>127,618</span></td>
               <td>
                 <span class="demand-badge very-high"> अत्यन्त उच्च माग</span>
               </td>
             </tr>
-            <tr>
+            <tr data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="6000">
               <td>
-                <div class="job-role-title"> डेलिभरी तथा चालक (Delivery &amp; Drivers)</div>
+                <div class="job-role-title"> डेलिभरी तथा कुरियर (Delivery &amp; Couriers)</div>
                 <div class="job-role-sub">फुड डेलिभरी (Glovo, Tazz, Bolt) र कमर्सियल चालक</div>
               </td>
-              <td>पूर्ण-समयको कानुनी न्यूनतम कुल तलब: ४,३२५ RON</td>
+              <td><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>6,000</span></td>
+              <td><span data-net-min-display>2,700</span> – <span data-net-max-display>3,523</span></td>
+              <td><span data-npr-min-display>84,132</span> – <span data-npr-max-display>109,791</span></td>
               <td>
                 <span class="demand-badge mod"> मध्यम माग</span>
               </td>
             </tr>
-            <tr>
+            <tr data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="5800">
               <td>
-                <div class="job-role-title"> होटल, रेस्टुरेन्ट तथा सरसफाइ (Hospitality)</div>
+                <div class="job-role-title"> होटल, रेस्टुरेन्ट तथा सरसफाइ (Hospitality &amp; Cleaning)</div>
                 <div class="job-role-sub">किचन हेल्पर, भाँडा माझ्ने, हाउसकिपिङ र क्लिनर</div>
               </td>
-              <td>पूर्ण-समयको कानुनी न्यूनतम कुल तलब: ४,३२५ RON</td>
+              <td><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>5,800</span></td>
+              <td><span data-net-min-display>2,700</span> – <span data-net-max-display>3,415</span></td>
+              <td><span data-npr-min-display>84,132</span> – <span data-npr-max-display>106,414</span></td>
               <td>
                 <span class="demand-badge high"> उच्च माग</span>
               </td>
@@ -331,7 +399,7 @@
         </table>
       </div>
       <div class="u-inline-style-33">
-         विश्वसनीय र मिति उल्लेख भएको स्रोत नभएकाले क्षेत्रगत तलब दायरा हटाइएको छ। पूर्ण-समयको न्यूनतम तलब जुन २०२६ सम्म ४,०५० RON र १ जुलाई २०२६ देखि ४,३२५ RON हो; हेर्नुहोस् <a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener">सरकारी निर्णय १४६/२०२६</a> (जसले <a href="https://legislatie.just.ro/Public/DetaliiDocument/291450" target="_blank" rel="noopener">सरकारी निर्णय १५०६/२०२४</a> लाई प्रतिस्थापन गर्छ)। वास्तविक तलब सम्झौता, कामको समय, ओभरटाइम र सुविधामा निर्भर हुन्छ। कर तथा व्यक्तिगत कटौतीका लागि <a href="https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm#A77" target="_blank" rel="noopener">आधिकारिक रोमानियाली Fiscal Code</a> हेर्नुहोस्।
+        अनुमान मात्र। वास्तविक तलब रोजगारदाता, सहर, अनुभव र सम्झौतामा निर्भर हुन्छ। तालिका डिसेम्बर २०२६ को पूर्ण-समय रोजगार सम्झौतामा आधारित छ; ओभरटाइम, टिप्स, बोनस र सुविधा समावेश छैनन्। खुद अनुमान मुख्य काम, आश्रित वा थप रकम नभएको र २५% CAS, १०% CASS तथा व्यक्तिगत छुट र लागू २०२६ कर छुटपछि १०% PIT मा आधारित छन्। अधिकतमहरू योजना बनाउनका लागि बनाइएका उदाहरण मात्र हुन्; स्रोतबाट प्रमाणित बजार तलब वा ग्यारेन्टी होइनन्: निर्माण—अनुभवी ट्रेड/क्रु लिड; कारखाना—अनुभवी अपरेटर/लाइन लिड; वेयरहाउस—फोर्कलिफ्ट/शिफ्ट लिड; डेलिभरी—पूर्ण-समय कर्मचारी कुरियर; हस्पिटालिटी—अनुभवी कर्मचारी/टोली प्रमुख। सामान्य कानुनी न्यूनतम <a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener">सरकारी निर्णय १४६/२०२६</a> अनुसार ४,३२५ RON हो; निर्माणमा <a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener">OUG 156/2024, धारा LXIX</a> अनुसार छुट्टै ४,५८२ RON न्यूनतम छ, जसलाई <a href="https://edevize.ro/salariu-minim-constructii/" target="_blank" rel="noopener">eDevize (१६ अगस्ट २०२६ मा जाँच)</a> ले पनि पुष्टि गर्छ। NPR रूपान्तरण <a href="/data/rates.json">data/rates.json</a> को ३१.१६४३ NPR/RON दरमा आधारित छ (१३ नोभेम्बर २०२६ मा अद्यावधिक)। अन्तिम जाँच: १ डिसेम्बर २०२६।
       </div>
     </div>
   </section>
@@ -486,12 +554,12 @@
 
         <div class="savings-stats-row">
           <div class="savings-stat-box">
-            <div class="savings-stat-label">उदाहरण: न्यूनतम कुल तलब, आश्रित वा थप रकम छैन</div>
+            <div class="savings-stat-label">उदाहरण: सामान्य क्षेत्रको कानुनी न्यूनतम, आश्रित वा थप रकम छैन (निर्माण क्षेत्र बाहेक)</div>
             <div class="savings-stat-val">करिब १,८०० – २,१०० RON / महिना</div>
             <div class="savings-stat-npr">अनुमानित खर्चपछि ≈ रु. ५६,१०० – ६५,४०० NPR</div>
           </div>
         </div>
-        <p class="table-note">यो उदाहरणमा डिसेम्बर २०२६ को ४,३२५ RON कुल तलब, करिब २,७०० RON खुद तलब र हालको ६००–९०० RON मासिक खर्चको अनुमान प्रयोग गरिएको छ। NPR दर ३१.१६४३ NPR/RON (१३ नोभेम्बर २०२६ मा अद्यावधिक); पैसा पठाउने दर र शुल्क फरक हुन सक्छ। ओभरटाइम, सुविधा वा थप छुट समावेश छैनन्।</p>
+        <p class="table-note">यो उदाहरणमा डिसेम्बर २०२६ को सामान्य क्षेत्रको न्यूनतम ४,३२५ RON कुल तलब र करिब २,७०० RON खुद तलब प्रयोग गरिएको छ। निर्माण क्षेत्रमा छुट्टै कानुनी न्यूनतम ४,५८२ RON छ, त्यसैले यो उदाहरण त्यस क्षेत्रका लागि होइन। ६००–९०० RON मासिक खर्चको अनुमानबाट बचत निकालिएको हो। NPR दर <a href="/data/rates.json">data/rates.json</a> बाट ३१.१६४३ NPR/RON (१३ नोभेम्बर २०२६ मा अद्यावधिक); पैसा पठाउने दर र शुल्क फरक हुन सक्छ। ओभरटाइम, सुविधा वा थप छुट समावेश छैनन्।</p>
       </div>
     </div>
   </section>
@@ -511,7 +579,7 @@
             <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
-            <p>विश्वसनीय र मिति उल्लेख भएको स्रोत नभएकाले क्षेत्रगत तलब दायरा प्रकाशित गरिएको छैन। पूर्ण-समय कामको कानुनी न्यूनतम कुल तलब <strong>१ जुलाई २०२६ देखि मासिक ४,३२५ RON</strong> हो। आफ्नो कुल तलब, भुक्तानी महिना र आश्रित व्यक्तिअनुसार कर अनुमानका लागि माथिको क्यालकुलेटर प्रयोग गर्नुहोस्।</p>
+            <p>डिसेम्बर २०२६ मा तालिकाले सामान्य क्षेत्रको ४,३२५ RON न्यूनतममा करिब <strong>२,७०० RON खुद</strong> र निर्माण क्षेत्रको छुट्टै ४,५८२ RON न्यूनतममा करिब <strong>२,७५४ RON खुद</strong> अनुमान गर्छ। २०० RON छुट राष्ट्रिय ४,३२५ RON न्यूनतम बराबर आधार तलब हुँदा मात्र लागू हुने भएकाले निर्माण क्षेत्रमा समावेश गरिएको छैन। दुवै अनुमान पूर्ण-समय मुख्य काम, आश्रित वा थप रकम नभएको अवस्थामा क्यालकुलेटरको कर गणना प्रयोग गरेर निकालिएका हुन्। तालिकाका अधिकतमहरू बनाइएका योजना अनुमान मात्र हुन्, प्रमाणित बजार तलब वा ग्यारेन्टी होइनन्। निर्माण क्षेत्रको छुट्टै न्यूनतम <a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener">OUG 156/2024, धारा LXIX</a> र सामान्य न्यूनतम <a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener">सरकारी निर्णय १४६/२०२६</a> मा छ।</p>
           </div>
         </details>
 
@@ -813,14 +881,74 @@
           if (element) element.textContent = (prefix || '') + money.format(Math.round(amount)) + ' RON';
         }
 
+        function getNationalMinimumGross(monthValue) {
+          return monthValue >= '2026-07' ? 4325 : 4050;
+        }
+
+        function getMinimumGross(monthValue, sector) {
+          if (sector === 'construction') return 4582;
+          return getNationalMinimumGross(monthValue);
+        }
+
+        function getTaxBreakdown(amount, baseGross, monthValue, nationalMinimumGross, isFullTime, isMainJob, dependants) {
+          var year = Number(monthValue.slice(0, 4));
+          var month = Number(monthValue.slice(5, 7));
+          var qualifiesForPersonalDeduction = isMainJob && amount > 0 && amount <= nationalMinimumGross + 2000;
+          var reliefPeriod = year === 2026 && month >= 1 && month <= 12;
+          var reliefLimit = month <= 6 ? 4300 : 4600;
+          var qualifiesForRelief = reliefPeriod && isFullTime && isMainJob &&
+            baseGross === nationalMinimumGross && amount <= reliefLimit;
+          var relief = qualifiesForRelief ? (month <= 6 ? 300 : 200) : 0;
+          var contributionBase = Math.max(0, amount - relief);
+          var cas = contributionBase * 0.25;
+          var cass = contributionBase * 0.10;
+          var baseDeductionRates = [0.20, 0.25, 0.30, 0.35, 0.45];
+          var deductionSteps = Math.ceil(Math.max(0, amount - nationalMinimumGross) / 50);
+          var personalDeduction = qualifiesForPersonalDeduction
+            ? nationalMinimumGross * Math.max(0, baseDeductionRates[Math.min(dependants, 4)] - deductionSteps * 0.005)
+            : 0;
+          var pit = Math.max(0, amount - relief - cas - cass - personalDeduction) * 0.10;
+          return {
+            relief: relief,
+            cas: cas,
+            cass: cass,
+            personalDeduction: personalDeduction,
+            pit: pit,
+            net: Math.max(0, amount - cas - cass - pit)
+          };
+        }
+
+        var updateJobSalaryValues = function() {
+          document.querySelectorAll('[data-job-salary]').forEach(function(row) {
+            var gross = Number(row.getAttribute('data-gross-min')) || 0;
+            var grossMax = Number(row.getAttribute('data-gross-max')) || 0;
+            var monthValue = '2026-12';
+            var nationalMinimumGross = getNationalMinimumGross(monthValue);
+            var net = getTaxBreakdown(gross, gross, monthValue, nationalMinimumGross, true, true, 0).net;
+            var netMax = getTaxBreakdown(grossMax, grossMax, monthValue, nationalMinimumGross, true, true, 0).net;
+            var grossOutput = row.querySelector('[data-gross-min-display]');
+            var grossMaxOutput = row.querySelector('[data-gross-max-display]');
+            var netOutput = row.querySelector('[data-net-min-display]');
+            var netMaxOutput = row.querySelector('[data-net-max-display]');
+            var nprOutput = row.querySelector('[data-npr-min-display]');
+            var nprMaxOutput = row.querySelector('[data-npr-max-display]');
+            if (grossOutput) grossOutput.textContent = money.format(gross);
+            if (grossMaxOutput) grossMaxOutput.textContent = money.format(grossMax);
+            if (netOutput) netOutput.textContent = money.format(net);
+            if (netMaxOutput) netMaxOutput.textContent = money.format(netMax);
+            if (nprOutput) nprOutput.textContent = money.format(net * salaryRateRonToNpr);
+            if (nprMaxOutput) nprMaxOutput.textContent = money.format(netMax * salaryRateRonToNpr);
+          });
+        };
+
         function calculateSalary() {
           var grossInput = document.getElementById('salary-gross');
           var gross = Math.max(0, Number(grossInput.value) || 0);
           var dependants = Number(document.getElementById('salary-dependents').value) || 0;
           var monthValue = document.getElementById('salary-month').value || '2026-12';
-          var year = Number(monthValue.slice(0, 4));
-          var month = Number(monthValue.slice(5, 7));
-          var minimumGross = monthValue >= '2026-07' ? 4325 : 4050;
+          var sector = document.getElementById('salary-sector').value;
+          var minimumGross = getMinimumGross(monthValue, sector);
+          var nationalMinimumGross = getNationalMinimumGross(monthValue);
           var isFullTime = document.getElementById('salary-full-time').checked;
           var isMainJob = document.getElementById('salary-main-job').checked;
           var regularHours = Math.max(0, Number(document.getElementById('salary-regular-ot').value) || 0);
@@ -831,36 +959,9 @@
           var hourlyRate = gross / hoursPerMonth;
           var overtimeGross = hourlyRate * (cappedRegularHours * 52 / 12 * 1.75 + cappedWeekendHours * 52 / 12 * 2);
           var totalGross = gross + overtimeGross;
-
-          function getTaxBreakdown(amount) {
-            var qualifiesForPersonalDeduction = isMainJob && amount > 0 && amount <= minimumGross + 2000;
-            var reliefPeriod = year === 2026 && month >= 1 && month <= 12;
-            var reliefLimit = month <= 6 ? 4300 : 4600;
-            var qualifiesForRelief = reliefPeriod && isFullTime && isMainJob &&
-              gross === minimumGross && amount <= reliefLimit;
-            var relief = qualifiesForRelief ? (month <= 6 ? 300 : 200) : 0;
-            var contributionBase = Math.max(0, amount - relief);
-            var cas = contributionBase * 0.25;
-            var cass = contributionBase * 0.10;
-            var baseDeductionRates = [0.20, 0.25, 0.30, 0.35, 0.45];
-            var deductionSteps = Math.ceil(Math.max(0, amount - minimumGross) / 50);
-            var personalDeduction = qualifiesForPersonalDeduction
-              ? minimumGross * Math.max(0, baseDeductionRates[Math.min(dependants, 4)] - deductionSteps * 0.005)
-              : 0;
-            var pit = Math.max(0, amount - relief - cas - cass - personalDeduction) * 0.10;
-            return {
-              relief: relief,
-              cas: cas,
-              cass: cass,
-              personalDeduction: personalDeduction,
-              pit: pit,
-              net: Math.max(0, amount - cas - cass - pit)
-            };
-          }
-
-          var taxes = getTaxBreakdown(totalGross);
+          var taxes = getTaxBreakdown(totalGross, gross, monthValue, nationalMinimumGross, isFullTime, isMainJob, dependants);
           var net = taxes.net;
-          var overtimeNet = Math.max(0, net - getTaxBreakdown(gross).net);
+          var overtimeNet = Math.max(0, net - getTaxBreakdown(gross, gross, monthValue, nationalMinimumGross, isFullTime, isMainJob, dependants).net);
           var benefits = 0;
 
           calculator.querySelectorAll('[data-benefit]:checked').forEach(function(input) {
@@ -889,7 +990,7 @@
           var warnEl = document.getElementById('salary-minimum-warning');
           if (warnEl) {
             warnEl.hidden = !gross || !isFullTime || gross >= minimumGross;
-            warnEl.textContent = 'यो पूर्ण-समयको प्रस्ताव चयन गरिएको महिनाको कानुनी न्यूनतम तलब ' + money.format(minimumGross) + ' RON भन्दा कम छ।';
+            warnEl.textContent = 'यो पूर्ण-समयको प्रस्ताव चयन गरिएको क्षेत्र र महिनाको कानुनी न्यूनतम तलब ' + money.format(minimumGross) + ' RON भन्दा कम छ।';
           }
         }
 
@@ -898,6 +999,7 @@
           input.addEventListener('change', calculateSalary);
         });
         calculateSalary();
+        updateJobSalaryValues();
       }
 
       var ronInput = document.getElementById('home-calc-ron');
@@ -912,7 +1014,10 @@
             currentRate = d.currentRate;
             if (rateEl) rateEl.textContent = currentRate.toFixed(2);
             salaryRateRonToNpr = currentRate;
-            if (calculator) calculateSalary();
+            if (calculator) {
+              calculateSalary();
+              updateJobSalaryValues();
+            }
             calc();
           }
         })

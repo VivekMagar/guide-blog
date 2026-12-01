@@ -53,7 +53,7 @@
         "name": "What is the typical net take-home salary for Nepali workers in Romania?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Reliable, dated category-specific salary ranges are not available here. For full-time work, the legal minimum gross salary is 4,325 RON per month from 1 July 2026. Use the salary calculator for an estimate based on your month and tax circumstances."
+          "text": "The December 2026 table uses the legal full-time minimum of 4,325 RON gross (about 2,700 RON net) for most sectors and 4,582 RON gross (about 2,754 RON net) in construction. Maximums are illustrative, made-up planning estimates, not source-verified market pay. Net estimates assume a full-time main job, no dependants or extras, and the calculator's 2026 tax rules."
         }
       },
       {
@@ -198,7 +198,15 @@
             <div class="salary-field">
               <label for="salary-gross">Monthly gross salary (RON)</label>
               <input id="salary-gross" type="number" min="0" step="50" value="4325" class="newsletter-input" inputmode="decimal" />
-              <small>Reference minimum: 4,050 RON through June 2026 and 4,325 RON from July. For later dates, the calculator carries forward 4,325 RON until a new legal minimum is published.</small>
+              <small>General minimum: 4,050 RON through June 2026 and 4,325 RON from July. Construction has a separate 4,582 RON minimum in 2026.</small>
+            </div>
+            <div class="salary-field">
+              <label for="salary-sector">Employment sector</label>
+              <select id="salary-sector" class="newsletter-input">
+                <option value="general">General sectors</option>
+                <option value="construction">Construction</option>
+              </select>
+              <small>Construction minimum: 4,582 RON under <a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener">OUG 156/2024, Article LXIX</a>.</small>
             </div>
             <div class="salary-field">
               <label for="salary-month">Payroll month</label>
@@ -301,45 +309,55 @@
       <div class="section-header section-header--display">
         <div class="section-eyebrow">Job Market</div>
         <h2 class="section-title section-title--display">In-Demand Jobs &amp; Salaries in Romania</h2>
-        <p class="section-sub">Job categories and demand levels for Nepalese workers. Category-specific salary ranges are not shown without reliable, dated sources.</p>
+        <p class="section-sub">December 2026 full-time gross and estimated net salary ranges, with demand levels for Nepalese workers.</p>
       </div>
 
       <!-- Mobile job cards (shown below 640px, hidden on desktop) -->
       <div class="job-demand-cards" aria-label="Job categories">
-        <div class="job-demand-card">
+        <div class="job-demand-card" data-job-salary data-job-sector="construction" data-gross-min="4582" data-gross-max="8000">
           <div class="job-demand-card-top">
-            <div class="job-role-title"> Construction &amp; Infrastructure</div>
-            <span class="demand-badge high"> High Demand</span>
+            <div class="job-role-title">Construction &amp; Infrastructure</div>
+            <span class="demand-badge high">High Demand</span>
           </div>
-          <div class="job-demand-card-row"><span>Full-time gross</span><strong>Minimum legal gross: 4,325 RON</strong></div>
+          <div class="job-demand-card-row"><span>Gross RON (min–max)</span><strong><a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener"><span data-gross-min-display>4,582</span></a> – <span data-gross-max-display>8,000</span></strong></div>
+          <div class="job-demand-card-row"><span>Net RON (min–max)</span><strong><span data-net-min-display>2,754</span> – <span data-net-max-display>4,680</span></strong></div>
+          <div class="job-demand-card-row"><span>Net NPR (min–max)</span><strong class="job-demand-card-npr"><span data-npr-min-display>85,826</span> – <span data-npr-max-display>145,849</span></strong></div>
         </div>
-        <div class="job-demand-card">
+        <div class="job-demand-card" data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="6500">
           <div class="job-demand-card-top">
-            <div class="job-role-title"> Factory &amp; Packaging</div>
-            <span class="demand-badge very-high"> Very High Demand</span>
+            <div class="job-role-title">Factory &amp; Packaging</div>
+            <span class="demand-badge very-high">Very High Demand</span>
           </div>
-          <div class="job-demand-card-row"><span>Full-time gross</span><strong>Minimum legal gross: 4,325 RON</strong></div>
+          <div class="job-demand-card-row"><span>Gross RON (min–max)</span><strong><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>6,500</span></strong></div>
+          <div class="job-demand-card-row"><span>Net RON (min–max)</span><strong><span data-net-min-display>2,700</span> – <span data-net-max-display>3,803</span></strong></div>
+          <div class="job-demand-card-row"><span>Net NPR (min–max)</span><strong class="job-demand-card-npr"><span data-npr-min-display>84,132</span> – <span data-npr-max-display>118,502</span></strong></div>
         </div>
-        <div class="job-demand-card">
+        <div class="job-demand-card" data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="7000">
           <div class="job-demand-card-top">
-            <div class="job-role-title"> Warehouse &amp; Logistics</div>
-            <span class="demand-badge very-high"> Very High Demand</span>
+            <div class="job-role-title">Warehouse &amp; Logistics</div>
+            <span class="demand-badge very-high">Very High Demand</span>
           </div>
-          <div class="job-demand-card-row"><span>Full-time gross</span><strong>Minimum legal gross: 4,325 RON</strong></div>
+          <div class="job-demand-card-row"><span>Gross RON (min–max)</span><strong><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>7,000</span></strong></div>
+          <div class="job-demand-card-row"><span>Net RON (min–max)</span><strong><span data-net-min-display>2,700</span> – <span data-net-max-display>4,095</span></strong></div>
+          <div class="job-demand-card-row"><span>Net NPR (min–max)</span><strong class="job-demand-card-npr"><span data-npr-min-display>84,132</span> – <span data-npr-max-display>127,618</span></strong></div>
         </div>
-        <div class="job-demand-card">
+        <div class="job-demand-card" data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="6000">
           <div class="job-demand-card-top">
-            <div class="job-role-title"> Delivery &amp; Couriers</div>
-            <span class="demand-badge mod"> Moderate Demand</span>
+            <div class="job-role-title">Delivery &amp; Couriers</div>
+            <span class="demand-badge mod">Moderate Demand</span>
           </div>
-          <div class="job-demand-card-row"><span>Full-time gross</span><strong>Minimum legal gross: 4,325 RON</strong></div>
+          <div class="job-demand-card-row"><span>Gross RON (min–max)</span><strong><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>6,000</span></strong></div>
+          <div class="job-demand-card-row"><span>Net RON (min–max)</span><strong><span data-net-min-display>2,700</span> – <span data-net-max-display>3,523</span></strong></div>
+          <div class="job-demand-card-row"><span>Net NPR (min–max)</span><strong class="job-demand-card-npr"><span data-npr-min-display>84,132</span> – <span data-npr-max-display>109,791</span></strong></div>
         </div>
-        <div class="job-demand-card">
+        <div class="job-demand-card" data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="5800">
           <div class="job-demand-card-top">
-            <div class="job-role-title"> Hospitality &amp; Cleaning</div>
-            <span class="demand-badge high"> High Demand</span>
+            <div class="job-role-title">Hospitality &amp; Cleaning</div>
+            <span class="demand-badge high">High Demand</span>
           </div>
-          <div class="job-demand-card-row"><span>Full-time gross</span><strong>Minimum legal gross: 4,325 RON</strong></div>
+          <div class="job-demand-card-row"><span>Gross RON (min–max)</span><strong><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>5,800</span></strong></div>
+          <div class="job-demand-card-row"><span>Net RON (min–max)</span><strong><span data-net-min-display>2,700</span> – <span data-net-max-display>3,415</span></strong></div>
+          <div class="job-demand-card-row"><span>Net NPR (min–max)</span><strong class="job-demand-card-npr"><span data-npr-min-display>84,132</span> – <span data-npr-max-display>106,414</span></strong></div>
         </div>
       </div>
 
@@ -347,58 +365,70 @@
         <table class="demand-table">
           <thead>
             <tr>
-              <th>Job Category</th>
-              <th>Minimum full-time gross</th>
-              <th>Market Demand</th>
+              <th>Job field</th>
+              <th>Gross RON (min–max)</th>
+              <th>Net RON (min–max)</th>
+              <th>Net NPR (min–max)</th>
+              <th>Demand</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
+            <tr data-job-salary data-job-sector="construction" data-gross-min="4582" data-gross-max="8000">
               <td>
                 <div class="job-role-title"> Construction &amp; Infrastructure</div>
                 <div class="job-role-sub">Masons, Carpenters, Steel Fixers, Electricians &amp; General Labor</div>
               </td>
-              <td>Minimum legal gross: 4,325 RON</td>
+              <td><a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener"><span data-gross-min-display>4,582</span></a> – <span data-gross-max-display>8,000</span></td>
+              <td><span data-net-min-display>2,754</span> – <span data-net-max-display>4,680</span></td>
+              <td><span data-npr-min-display>85,826</span> – <span data-npr-max-display>145,849</span></td>
               <td>
                 <span class="demand-badge high"> High Demand</span>
               </td>
             </tr>
-            <tr>
+            <tr data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="6500">
               <td>
-                <div class="job-role-title"> Factory Worker &amp; Packaging</div>
+                <div class="job-role-title"> Factory &amp; Packaging</div>
                 <div class="job-role-sub">Food Processing, Electronics, Automotive Parts &amp; Garments</div>
               </td>
-              <td>Minimum legal gross: 4,325 RON</td>
+              <td><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>6,500</span></td>
+              <td><span data-net-min-display>2,700</span> – <span data-net-max-display>3,803</span></td>
+              <td><span data-npr-min-display>84,132</span> – <span data-npr-max-display>118,502</span></td>
               <td>
                 <span class="demand-badge very-high"> Very High Demand</span>
               </td>
             </tr>
-            <tr>
+            <tr data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="7000">
               <td>
                 <div class="job-role-title"> Warehouse &amp; Logistics</div>
                 <div class="job-role-sub">Order Pickers, Sorters, Forklift Drivers (eMAG, Mega Image, Lidl)</div>
               </td>
-              <td>Minimum legal gross: 4,325 RON</td>
+              <td><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>7,000</span></td>
+              <td><span data-net-min-display>2,700</span> – <span data-net-max-display>4,095</span></td>
+              <td><span data-npr-min-display>84,132</span> – <span data-npr-max-display>127,618</span></td>
               <td>
                 <span class="demand-badge very-high"> Very High Demand</span>
               </td>
             </tr>
-            <tr>
+            <tr data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="6000">
               <td>
                 <div class="job-role-title"> Delivery &amp; Couriers</div>
                 <div class="job-role-sub">Food Delivery (Glovo, Tazz, Bolt) &amp; Commercial Drivers</div>
               </td>
-              <td>Minimum legal gross: 4,325 RON</td>
+              <td><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>6,000</span></td>
+              <td><span data-net-min-display>2,700</span> – <span data-net-max-display>3,523</span></td>
+              <td><span data-npr-min-display>84,132</span> – <span data-npr-max-display>109,791</span></td>
               <td>
                 <span class="demand-badge mod"> Moderate Demand</span>
               </td>
             </tr>
-            <tr>
+            <tr data-job-salary data-job-sector="general" data-gross-min="4325" data-gross-max="5800">
               <td>
                 <div class="job-role-title"> Hospitality &amp; Cleaning</div>
                 <div class="job-role-sub">Kitchen Helpers, Dishwashers, Hotel Housekeeping &amp; Janitorial</div>
               </td>
-              <td>Minimum legal gross: 4,325 RON</td>
+              <td><a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener"><span data-gross-min-display>4,325</span></a> – <span data-gross-max-display>5,800</span></td>
+              <td><span data-net-min-display>2,700</span> – <span data-net-max-display>3,415</span></td>
+              <td><span data-npr-min-display>84,132</span> – <span data-npr-max-display>106,414</span></td>
               <td>
                 <span class="demand-badge high"> High Demand</span>
               </td>
@@ -407,7 +437,7 @@
         </table>
       </div>
       <p class="table-note">
-         Category-specific ranges are omitted because no reliable, dated source was verified. The full-time minimum is 4,050 RON through June 2026 and 4,325 RON from 1 July 2026, under <a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener">Government Decision 146/2026</a> (replacing <a href="https://legislatie.just.ro/Public/DetaliiDocument/291450" target="_blank" rel="noopener">Government Decision 1506/2024</a>). Actual pay depends on the contract, hours, overtime, and benefits. See the <a href="https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm#A77" target="_blank" rel="noopener">official Romanian Fiscal Code</a> for tax and deduction rules.
+        Estimates. Actual pay depends on employer, city, experience and contract. The table uses December 2026 full-time employee base pay, excluding overtime, tips, bonuses and benefits. Net estimates assume the main job, no dependants or extras, 25% CAS, 10% CASS and 10% PIT after the personal deduction and any qualifying 2026 relief. Gross/net maxima are made-up illustrative planning estimates, not source-verified market pay or guarantees: construction—skilled trades/crew lead; factory—experienced operator/line lead; warehouse—forklift/shift lead; delivery—full-time employee courier; hospitality—experienced worker/team lead. Legal gross floors: 4,325 RON under <a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener">Government Decision 146/2026</a>; construction has a separate 4,582 RON floor under <a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener">OUG 156/2024, Article LXIX</a>, also summarized by <a href="https://edevize.ro/salariu-minim-constructii/" target="_blank" rel="noopener">eDevize (checked 16 Aug 2026)</a>. NPR uses <a href="/data/rates.json">data/rates.json</a>: 31.1643 NPR/RON, updated 13 Nov 2026. Last checked: 1 Dec 2026.
       </p>
     </div>
   </section>
@@ -564,12 +594,12 @@
 
         <div class="savings-stats-row">
           <div class="savings-stat-box">
-            <div class="savings-stat-label">Illustration: minimum gross, no dependants or extras</div>
+            <div class="savings-stat-label">Illustration: general legal minimum, no dependants or extras (construction excluded)</div>
             <div class="savings-stat-val">About 1,800 – 2,100 RON / mo</div>
             <div class="savings-stat-npr">≈ रु. ५६,१०० – ६५,४०० NPR after assumed expenses</div>
           </div>
         </div>
-        <p class="table-note">Illustration uses 4,325 RON gross for December 2026, estimated net pay of about 2,700 RON, and the existing 600–900 RON monthly-expense assumption. NPR conversion: 31.1643 NPR/RON (site rate updated 13 Nov 2026); transfer rates and fees vary. No overtime, benefits, or additional deductions are included.</p>
+        <p class="table-note">Illustration uses the general-sector minimum of 4,325 RON gross for December 2026, estimated net pay of about 2,700 RON, and the existing 600–900 RON monthly-expense assumption. Construction has a separate 4,582 RON legal minimum and is not represented by this example. NPR conversion: 31.1643 NPR/RON from <a href="/data/rates.json">data/rates.json</a> (updated 13 Nov 2026); transfer rates and fees vary. No overtime, benefits, or additional deductions are included.</p>
       </div>
     </div>
   </section>
@@ -590,7 +620,7 @@
             <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
-            <p>We do not publish category-specific salary ranges without reliable, dated sources. The full-time legal minimum gross is <strong>4,325 RON per month from 1 July 2026</strong>. Use the calculator above for a tax estimate based on your gross pay, payroll month, and dependants.</p>
+            <p>For December 2026, the table estimates about <strong>2,700 RON net</strong> at the 4,325 RON general-sector minimum and about <strong>2,754 RON net</strong> at the separate 4,582 RON construction minimum. The 200 RON relief applies only when base salary equals the national 4,325 RON minimum, so it is not included for construction. Both estimates assume full-time work at the main job, no dependants or extras, and use the calculator's tax logic. The listed maxima are illustrative, made-up planning estimates, not source-verified market salaries or guarantees. Construction’s separate floor is set by <a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener">OUG 156/2024, Article LXIX</a>; the general minimum is set by <a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener">Government Decision 146/2026</a>.</p>
           </div>
         </details>
 
@@ -891,14 +921,74 @@
           if (element) element.textContent = (prefix || '') + money.format(Math.round(amount)) + ' RON';
         }
 
+        function getNationalMinimumGross(monthValue) {
+          return monthValue >= '2026-07' ? 4325 : 4050;
+        }
+
+        function getMinimumGross(monthValue, sector) {
+          if (sector === 'construction') return 4582;
+          return getNationalMinimumGross(monthValue);
+        }
+
+        function getTaxBreakdown(amount, baseGross, monthValue, nationalMinimumGross, isFullTime, isMainJob, dependants) {
+          var year = Number(monthValue.slice(0, 4));
+          var month = Number(monthValue.slice(5, 7));
+          var qualifiesForPersonalDeduction = isMainJob && amount > 0 && amount <= nationalMinimumGross + 2000;
+          var reliefPeriod = year === 2026 && month >= 1 && month <= 12;
+          var reliefLimit = month <= 6 ? 4300 : 4600;
+          var qualifiesForRelief = reliefPeriod && isFullTime && isMainJob &&
+            baseGross === nationalMinimumGross && amount <= reliefLimit;
+          var relief = qualifiesForRelief ? (month <= 6 ? 300 : 200) : 0;
+          var contributionBase = Math.max(0, amount - relief);
+          var cas = contributionBase * 0.25;
+          var cass = contributionBase * 0.10;
+          var baseDeductionRates = [0.20, 0.25, 0.30, 0.35, 0.45];
+          var deductionSteps = Math.ceil(Math.max(0, amount - nationalMinimumGross) / 50);
+          var personalDeduction = qualifiesForPersonalDeduction
+            ? nationalMinimumGross * Math.max(0, baseDeductionRates[Math.min(dependants, 4)] - deductionSteps * 0.005)
+            : 0;
+          var pit = Math.max(0, amount - relief - cas - cass - personalDeduction) * 0.10;
+          return {
+            relief: relief,
+            cas: cas,
+            cass: cass,
+            personalDeduction: personalDeduction,
+            pit: pit,
+            net: Math.max(0, amount - cas - cass - pit)
+          };
+        }
+
+        var updateJobSalaryValues = function() {
+          document.querySelectorAll('[data-job-salary]').forEach(function(row) {
+            var gross = Number(row.getAttribute('data-gross-min')) || 0;
+            var grossMax = Number(row.getAttribute('data-gross-max')) || 0;
+            var monthValue = '2026-12';
+            var nationalMinimumGross = getNationalMinimumGross(monthValue);
+            var net = getTaxBreakdown(gross, gross, monthValue, nationalMinimumGross, true, true, 0).net;
+            var netMax = getTaxBreakdown(grossMax, grossMax, monthValue, nationalMinimumGross, true, true, 0).net;
+            var grossOutput = row.querySelector('[data-gross-min-display]');
+            var grossMaxOutput = row.querySelector('[data-gross-max-display]');
+            var netOutput = row.querySelector('[data-net-min-display]');
+            var netMaxOutput = row.querySelector('[data-net-max-display]');
+            var nprOutput = row.querySelector('[data-npr-min-display]');
+            var nprMaxOutput = row.querySelector('[data-npr-max-display]');
+            if (grossOutput) grossOutput.textContent = money.format(gross);
+            if (grossMaxOutput) grossMaxOutput.textContent = money.format(grossMax);
+            if (netOutput) netOutput.textContent = money.format(net);
+            if (netMaxOutput) netMaxOutput.textContent = money.format(netMax);
+            if (nprOutput) nprOutput.textContent = money.format(net * salaryRateRonToNpr);
+            if (nprMaxOutput) nprMaxOutput.textContent = money.format(netMax * salaryRateRonToNpr);
+          });
+        };
+
         function calculateSalary() {
           var grossInput = document.getElementById('salary-gross');
           var gross = Math.max(0, Number(grossInput.value) || 0);
           var dependants = Number(document.getElementById('salary-dependents').value) || 0;
           var monthValue = document.getElementById('salary-month').value || '2026-12';
-          var year = Number(monthValue.slice(0, 4));
-          var month = Number(monthValue.slice(5, 7));
-          var minimumGross = monthValue >= '2026-07' ? 4325 : 4050;
+          var sector = document.getElementById('salary-sector').value;
+          var minimumGross = getMinimumGross(monthValue, sector);
+          var nationalMinimumGross = getNationalMinimumGross(monthValue);
           var isFullTime = document.getElementById('salary-full-time').checked;
           var isMainJob = document.getElementById('salary-main-job').checked;
           var regularHours = Math.max(0, Number(document.getElementById('salary-regular-ot').value) || 0);
@@ -909,34 +999,9 @@
           var hourlyRate = gross / hoursPerMonth;
           var overtimeGross = hourlyRate * (cappedRegularHours * 52 / 12 * 1.75 + cappedWeekendHours * 52 / 12 * 2);
           var totalGross = gross + overtimeGross;
-          function getTaxBreakdown(amount) {
-            var qualifiesForPersonalDeduction = isMainJob && amount > 0 && amount <= minimumGross + 2000;
-            var reliefPeriod = year === 2026 && month >= 1 && month <= 12;
-            var reliefLimit = month <= 6 ? 4300 : 4600;
-            var qualifiesForRelief = reliefPeriod && isFullTime && isMainJob &&
-              gross === minimumGross && amount <= reliefLimit;
-            var relief = qualifiesForRelief ? (month <= 6 ? 300 : 200) : 0;
-            var contributionBase = Math.max(0, amount - relief);
-            var cas = contributionBase * 0.25;
-            var cass = contributionBase * 0.10;
-            var baseDeductionRates = [0.20, 0.25, 0.30, 0.35, 0.45];
-            var deductionSteps = Math.ceil(Math.max(0, amount - minimumGross) / 50);
-            var personalDeduction = qualifiesForPersonalDeduction
-              ? minimumGross * Math.max(0, baseDeductionRates[Math.min(dependants, 4)] - deductionSteps * 0.005)
-              : 0;
-            var pit = Math.max(0, amount - relief - cas - cass - personalDeduction) * 0.10;
-            return {
-              relief: relief,
-              cas: cas,
-              cass: cass,
-              personalDeduction: personalDeduction,
-              pit: pit,
-              net: Math.max(0, amount - cas - cass - pit)
-            };
-          }
-          var taxes = getTaxBreakdown(totalGross);
+          var taxes = getTaxBreakdown(totalGross, gross, monthValue, nationalMinimumGross, isFullTime, isMainJob, dependants);
           var net = taxes.net;
-          var overtimeNet = Math.max(0, net - getTaxBreakdown(gross).net);
+          var overtimeNet = Math.max(0, net - getTaxBreakdown(gross, gross, monthValue, nationalMinimumGross, isFullTime, isMainJob, dependants).net);
           var benefits = 0;
 
           calculator.querySelectorAll('[data-benefit]:checked').forEach(function(input) {
@@ -968,7 +1033,7 @@
           document.getElementById('salary-value-npr').textContent = 'रु. ' + money.format(Math.round((net + benefits) * salaryRateRonToNpr));
           document.getElementById('salary-value-eur').textContent = '€' + money.format(Math.round((net + benefits) * eurPerRon));
           document.getElementById('salary-minimum-warning').hidden = !gross || !isFullTime || gross >= minimumGross;
-          document.getElementById('salary-minimum-warning').textContent = 'This full-time gross offer is below the ' + money.format(minimumGross) + ' RON legal minimum for the selected month.';
+          document.getElementById('salary-minimum-warning').textContent = 'This full-time gross offer is below the ' + money.format(minimumGross) + ' RON legal minimum for the selected sector and month.';
         }
 
         salaryInputs.forEach(function(input) {
@@ -976,6 +1041,7 @@
           input.addEventListener('change', calculateSalary);
         });
         calculateSalary();
+        updateJobSalaryValues();
       }
 
       var ronInput = document.getElementById('home-calc-ron');
@@ -990,7 +1056,10 @@
             currentRate = d.currentRate;
             if (rateEl) rateEl.textContent = currentRate.toFixed(2);
             salaryRateRonToNpr = currentRate;
-            if (calculator) calculateSalary();
+            if (calculator) {
+              calculateSalary();
+              updateJobSalaryValues();
+            }
             calc();
           }
         })

@@ -321,8 +321,19 @@ function renderComparisonCards(results) {
   var colPayout    = t.compColPayout    || 'Payout methods';
   var colSend      = t.compColSend      || 'Send';
 
-  var html = '<table class="cmp-table">';
-  html += '<caption>' + escHtml(t.compTableCaption || 'Romania to Nepal transfer comparison') + '</caption>';
+  var tableLabel = t.compTableCaption || 'Romania to Nepal transfer comparison';
+  var html = '<div class="cmp-table-scroll" role="region" aria-label="' + escHtml(tableLabel) + '" tabindex="0">';
+  html += '<table class="cmp-table">';
+  html += '<caption>' + escHtml(tableLabel) + '</caption>';
+  html += '<colgroup>';
+  html += '<col class="cmp-col-provider" />';
+  html += '<col class="cmp-col-fee" />';
+  html += '<col class="cmp-col-rate" />';
+  html += '<col class="cmp-col-recipient" />';
+  html += '<col class="cmp-col-speed" />';
+  html += '<col class="cmp-col-payout" />';
+  html += '<col class="cmp-col-send" />';
+  html += '</colgroup>';
   html += '<thead><tr>';
   html += '<th scope="col">' + escHtml(colProvider) + '</th>';
   html += '<th scope="col">' + escHtml(colFee) + '</th>';
@@ -414,7 +425,7 @@ function renderComparisonCards(results) {
     html += '</td></tr>';
   });
 
-  html += '</tbody></table>';
+  html += '</tbody></table></div>';
   cmpCards.innerHTML = html;
 }
 

@@ -2374,9 +2374,12 @@ main {
   align-items: start;
   padding: 2.5rem 0 4rem;
 }
+.sm-layout > * {
+  min-width: 0;
+}
 @media (min-width: 1024px) {
   .sm-layout {
-    grid-template-columns: 390px 1fr;
+    grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
     gap: 2.25rem;
   }
 }
@@ -2802,8 +2805,15 @@ main {
   padding: 3rem 1.5rem;
   font-size: 1rem;
 }
+.cmp-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
 .cmp-table {
   width: 100%;
+  min-width: 1020px;
   border-collapse: collapse;
   font-size: 0.9rem;
   background: var(--bg-card);
@@ -2811,7 +2821,15 @@ main {
   overflow: hidden;
   border: 1.5px solid var(--border);
   box-shadow: var(--shadow-sm);
+  table-layout: fixed;
 }
+.cmp-col-provider { width: 225px; }
+.cmp-col-fee { width: 90px; }
+.cmp-col-rate { width: 120px; }
+.cmp-col-recipient { width: 170px; }
+.cmp-col-speed { width: 95px; }
+.cmp-col-payout { width: 165px; }
+.cmp-col-send { width: 155px; }
 .cmp-table caption { display: none; }
 .cmp-table thead th {
   background: var(--bg-card-subtle);
@@ -2840,7 +2858,8 @@ main {
 .prov-header-cell {
   display: flex;
   align-items: center;
-  gap: 0.95rem;
+  gap: 0.65rem;
+  min-width: 0;
 }
 .prov-logo {
   width: 44px;
@@ -2857,11 +2876,13 @@ main {
 .prov-title-group {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 .prov-name {
   font-weight: 800;
   font-size: 1.02rem;
   color: var(--text);
+  white-space: normal;
 }
 .prov-badges {
   display: flex;
@@ -2886,6 +2907,8 @@ main {
   font-size: 0.72rem;
   color: var(--text-muted);
   margin-top: 0.35rem;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 .prov-npr {
   font-size: 1.18rem;
@@ -2951,8 +2974,15 @@ main {
   font-weight: 600;
 }
 
+@media (min-width: 768px) {
+  .prov-name { white-space: nowrap; }
+}
+
 /* Mobile responsive table → stacked cards */
 @media (max-width: 767px) {
+  .cmp-table-scroll { overflow-x: visible; }
+  .cmp-table { min-width: 0; table-layout: auto; }
+  .cmp-table colgroup { display: none; }
   .cmp-table thead { display: none; }
   .cmp-table, .cmp-table tbody,
   .cmp-table tr, .cmp-table td { display: block; width: 100%; }
@@ -4687,7 +4717,8 @@ body .cmp-table {
 
 body .cmp-table th,
 body .cmp-table td {
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 body .cmp-table tbody tr.prov-row {
@@ -4839,6 +4870,25 @@ body .footer-bottom {
   body .sm-layout {
     grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
     gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  body .container.send-money-layout-container {
+    width: min(1420px, calc(100% - 2rem));
+    max-width: 1420px;
+  }
+}
+
+@media (min-width: 1440px) {
+  body .container.send-money-layout-container {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  body .sm-layout {
+    grid-template-columns: minmax(0, 315px) minmax(0, 1fr);
+    gap: 1.5rem;
   }
 }
 
