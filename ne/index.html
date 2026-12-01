@@ -53,7 +53,7 @@
         "name": "Romania मा नेपाली कामदारको net salary कति हुन्छ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "अदक्ष कामदार: २,६०० देखि ३,५०० RON (≈ रु. ८०,०००–१,०८,०००)। दक्ष कामदार: ४,००० देखि ५,२००+ RON। ओभरटाइम र निःशुल्क कोठा/खाना भएमा मासिक बचत धेरै हुन्छ।"
+          "text": "विश्वसनीय र मिति उल्लेख भएको क्षेत्रगत तलब स्रोत उपलब्ध नभएकाले यहाँ त्यस्ता तलब दायरा दिइएको छैन। पूर्ण-समय कामको कानुनी न्यूनतम कुल तलब १ जुलाई २०२६ देखि मासिक ४,३२५ RON हो। आफ्नो महिना र कर अवस्थाअनुसार अनुमानका लागि तलब क्यालकुलेटर प्रयोग गर्नुहोस्।"
         }
       },
       {
@@ -69,7 +69,7 @@
         "name": "Romania मा तलबबाट कति प्रतिशत कर र सामाजिक सुरक्षा कट्टी हुन्छ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "CAS २५% (पेन्सन), CASS १०% (स्वास्थ्य बीमा) र PIT १०% (आयकर)। न्यूनतम तलबमा ३०० RON करमुक्त छुट पाइन्छ।"
+          "text": "CAS २५%, CASS १०% र PIT १०% हो। २०२६ को कर छुट जनवरी-जुनमा योग्य कुल आम्दानी ४,३०० RON सम्म भए ३०० RON र जुलाई-डिसेम्बरमा ४,६०० RON सम्म भए २०० RON हो। यो तोकिएका सर्त पूरा गर्ने पूर्ण-समय, मुख्य कामका कर्मचारीलाई मात्र लागू हुन्छ, जसको आधार तलब कानुनी न्यूनतम बराबर हुनुपर्छ; सीमाको गणनाबाट खाजा तथा बिदा कुपन वा खाना भत्ता हटाइन्छ। कानुनअनुसार छुट अनुपातमा घट्न सक्छ। कानुनले थप नगरेसम्म २०२७ देखि छुट ० हो। आधारभूत व्यक्तिगत कर छुट आश्रित व्यक्तिमा निर्भर हुन्छ, कुल तलब बढेसँगै घट्छ र न्यूनतम तलबभन्दा २,००० RON माथि पुगेपछि बन्द हुन्छ।"
         }
       },
       {
@@ -172,8 +172,14 @@
             <div class="salary-field">
               <label for="salary-gross">मासिक कुल तलब (Gross Salary - RON)</label>
               <input id="salary-gross" type="number" min="0" step="50" value="4325" class="newsletter-input" inputmode="decimal" />
-              <small>सन्दर्भ न्यूनतम तलब: ४,३२५ RON (जुलाई २०२६ बाट लागु)। यो अनुमान प्रयोग गर्नुअघि आफ्नो श्रम सम्झौता र न्यूनतम तलब जाँच गर्नुहोस्।</small>
+              <small>सन्दर्भ न्यूनतम तलब: जुन २०२६ सम्म ४,०५० RON र जुलाईदेखि ४,३२५ RON। त्यसपछिका महिनाका लागि नयाँ कानुनी न्यूनतम प्रकाशित नभएसम्म क्यालकुलेटरले ४,३२५ RON प्रयोग गर्छ।</small>
             </div>
+            <div class="salary-field">
+              <label for="salary-month">तलब भुक्तानीको महिना</label>
+              <input id="salary-month" type="month" value="2026-12" class="newsletter-input" />
+            </div>
+            <label class="salary-toggle"><input type="checkbox" id="salary-full-time" checked /> <span>पूर्ण-समय काम</span></label>
+            <label class="salary-toggle"><input type="checkbox" id="salary-main-job" checked /> <span>यो मेरो मुख्य काम हो</span></label>
             <div class="salary-field">
               <label for="salary-dependents">आश्रित व्यक्तिहरू (Dependants)</label>
               <select id="salary-dependents" class="newsletter-input">
@@ -231,14 +237,14 @@
               <div><dt>आधारभूत कुल तलब (Gross)</dt><dd id="salary-base-row">0 RON</dd></div>
               <div><dt>ओभरटाइम कुल रकम</dt><dd id="salary-overtime-row">+ 0 RON</dd></div>
               <div class="salary-breakdown-total"><dt>जम्मा कुल तलब (Total Gross)</dt><dd id="salary-total-gross">0 RON</dd></div>
-              <div><dt>करमुक्त छुट रकम (३०० RON)</dt><dd id="salary-relief">− 0 RON</dd></div>
+              <div><dt>२०२६ कर छुट (२०२७ मा लागू हुँदैन)</dt><dd id="salary-relief">− 0 RON</dd></div>
               <div><dt>पेन्सन योगदान (CAS - २५%)</dt><dd id="salary-cas">− 0 RON</dd></div>
               <div><dt>स्वास्थ्य बीमा (CASS - १०%)</dt><dd id="salary-cass">− 0 RON</dd></div>
               <div><dt>व्यक्तिगत कर छुट (अनुमानित)</dt><dd id="salary-personal-deduction">− 0 RON</dd></div>
               <div><dt>आयकर (PIT - १०%)</dt><dd id="salary-pit">− 0 RON</dd></div>
               <div class="salary-breakdown-total salary-net"><dt>हात पर्ने अनुमानित खुद तलब (Net)</dt><dd id="salary-net">0 RON</dd></div>
             </dl>
-            <p class="salary-note">यो विवरण उदाहरणका लागि मात्र हो; व्यक्तिगत पारिवारिक स्थिति, कर नियम र रोमानियाको श्रम कानुन अनुसार केही फरक पर्न सक्छ।</p>
+            <p class="salary-note">अनुमानमा CAS २५%, CASS १०% र PIT १०% प्रयोग हुन्छ। आधारभूत व्यक्तिगत छुट कानुनी आश्रित तथा आम्दानीको तहअनुसार घटबढ हुन्छ; २६ वर्ष वा कम उमेरका कर्मचारी र योग्य विद्यार्थी बालबालिकाका थप छुट यसमा समावेश छैन। २०२६ को छुट कानुनअनुसार अनुपातमा घट्न सक्छ। छनोट गरिएका सुविधाहरू मूल्य अनुमान मात्र हुन्, करयोग्य कुल तलबमा समावेश छैनन्।</p>
           </section>
 
           <section class="salary-total-value" aria-live="polite">
@@ -246,7 +252,7 @@
             <div class="salary-value-row"><span>अनुमानित खुद तलब (Net Salary)</span><strong id="salary-value-net">0 RON</strong></div>
             <div class="salary-value-row"><span>छनोट गरिएका सुविधाहरू (Benefits)</span><strong id="salary-benefit-value">+ 0 RON</strong></div>
             <div class="salary-value-grand"><span>कुल मासिक वास्तविक मूल्य</span><strong id="salary-value-total">0 RON</strong></div>
-            <p>अनुमानित बराबर: <strong id="salary-value-npr">रु. 0</strong> · <strong id="salary-value-eur">€0</strong> (१ EUR ≈ ५ RON)</p>
+            <p>अनुमानित बराबर: <strong id="salary-value-npr">रु. 0</strong> · <strong id="salary-value-eur">€0</strong>। NPR दर ३१.१६४३ NPR/RON (१३ नोभेम्बर २०२६ मा अद्यावधिक) र स्थिर अनुमानित EUR दर ५ RON/EUR हो (हालको बजार दर होइन)।</p>
           </section>
         </div>
       </div>
@@ -258,7 +264,7 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title"> रोमानियामा कुन कामको माग र तलब कति?</h2>
-        <p class="section-sub">नेपाली कामदारहरूका लागि प्रमुख क्षेत्रहरूमा प्रमाणित तलब, बजारको माग स्तर र कम्पनीले दिने सुविधाहरूको विवरण।</p>
+        <p class="section-sub">नेपाली कामदारका लागि कामका क्षेत्र र बजारको माग। विश्वसनीय, मिति उल्लेख भएको स्रोत नभएसम्म क्षेत्रगत तलब दायरा देखाइएको छैन।</p>
       </div>
 
       <div class="demand-table-wrap">
@@ -266,9 +272,7 @@
           <thead>
             <tr>
               <th>कामको क्षेत्र (Job Category)</th>
-              <th>औसत मासिक कुल तलब (Gross)</th>
-              <th>हात पर्ने खुद तलब (Net)</th>
-              <th>नेपाली रुपैयाँमा (NPR)</th>
+              <th>पूर्ण-समयको न्यूनतम कुल तलब</th>
               <th>बजारको माग स्तर</th>
             </tr>
           </thead>
@@ -278,17 +282,7 @@
                 <div class="job-role-title"> निर्माण तथा पूर्वाधार (Construction)</div>
                 <div class="job-role-sub">मेसन, सिकर्मी, स्टिल फिक्सर, इलेक्ट्रिसियन र साधारण कामदार</div>
               </td>
-              <td>
-                <div class="salary-range-primary">€७०० – €९००</div>
-                <div class="job-role-sub">३,५०० – ४,५०० RON</div>
-              </td>
-              <td>
-                <div class="salary-range-primary">२,८०० – ३,६०० RON</div>
-                <div class="job-role-sub">+ नियमित ओभरटाइम उपलब्ध</div>
-              </td>
-              <td>
-                <div class="salary-range-sub">रु. १,०५,००० – १,३५,०००</div>
-              </td>
+              <td>पूर्ण-समयको कानुनी न्यूनतम कुल तलब: ४,३२५ RON</td>
               <td>
                 <span class="demand-badge high"> उच्च माग</span>
               </td>
@@ -298,17 +292,7 @@
                 <div class="job-role-title"> कारखाना तथा प्याकिङ (Factory &amp; Packing)</div>
                 <div class="job-role-sub">खाद्य प्रशोधन, इलेक्ट्रोनिक्स, अटोमोबाइल पार्टपुर्जा र गार्मेन्ट</div>
               </td>
-              <td>
-                <div class="salary-range-primary">€६५० – €८००</div>
-                <div class="job-role-sub">३,२५० – ४,००० RON</div>
-              </td>
-              <td>
-                <div class="salary-range-primary">२,६०० – ३,२०० RON</div>
-                <div class="job-role-sub">+ सिफ्ट बोनस र खाजा कुपन</div>
-              </td>
-              <td>
-                <div class="salary-range-sub">रु. ९७,००० – १,२०,०००</div>
-              </td>
+              <td>पूर्ण-समयको कानुनी न्यूनतम कुल तलब: ४,३२५ RON</td>
               <td>
                 <span class="demand-badge very-high"> अत्यन्त उच्च माग</span>
               </td>
@@ -318,17 +302,7 @@
                 <div class="job-role-title"> वेयरहाउस तथा लजिस्टिक (Warehouse &amp; Logistics)</div>
                 <div class="job-role-sub">अर्डर पिकर, लोडर, फोर्कलिफ्ट चालक (eMAG, Mega Image, Lidl)</div>
               </td>
-              <td>
-                <div class="salary-range-primary">€७०० – €८५०</div>
-                <div class="job-role-sub">३,५०० – ४,२५० RON</div>
-              </td>
-              <td>
-                <div class="salary-range-primary">२,८०० – ३,४०० RON</div>
-                <div class="job-role-sub">+ ओभरटाइम (+७५% देखि +१००%)</div>
-              </td>
-              <td>
-                <div class="salary-range-sub">रु. १,०५,००० – १,२७,५००</div>
-              </td>
+              <td>पूर्ण-समयको कानुनी न्यूनतम कुल तलब: ४,३२५ RON</td>
               <td>
                 <span class="demand-badge very-high"> अत्यन्त उच्च माग</span>
               </td>
@@ -338,17 +312,7 @@
                 <div class="job-role-title"> डेलिभरी तथा चालक (Delivery &amp; Drivers)</div>
                 <div class="job-role-sub">फुड डेलिभरी (Glovo, Tazz, Bolt) र कमर्सियल चालक</div>
               </td>
-              <td>
-                <div class="salary-range-primary">€८०० – €१,१००</div>
-                <div class="job-role-sub">४,००० – ५,५०० RON</div>
-              </td>
-              <td>
-                <div class="salary-range-primary">३,२०० – ४,४०० RON</div>
-                <div class="job-role-sub">+ ग्राहक टिप र कार्यसम्पादन बोनस</div>
-              </td>
-              <td>
-                <div class="salary-range-sub">रु. १,२०,००० – १,६५,०००</div>
-              </td>
+              <td>पूर्ण-समयको कानुनी न्यूनतम कुल तलब: ४,३२५ RON</td>
               <td>
                 <span class="demand-badge mod"> मध्यम माग</span>
               </td>
@@ -358,17 +322,7 @@
                 <div class="job-role-title"> होटल, रेस्टुरेन्ट तथा सरसफाइ (Hospitality)</div>
                 <div class="job-role-sub">किचन हेल्पर, भाँडा माझ्ने, हाउसकिपिङ र क्लिनर</div>
               </td>
-              <td>
-                <div class="salary-range-primary">€६०० – €७५०</div>
-                <div class="job-role-sub">३,००० – ३,७५० RON</div>
-              </td>
-              <td>
-                <div class="salary-range-primary">२,४०० – ३,००० RON</div>
-                <div class="job-role-sub">+ काममा निःशुल्क खाना र टिप्स</div>
-              </td>
-              <td>
-                <div class="salary-range-sub">रु. ९०,००० – १,१२,०००</div>
-              </td>
+              <td>पूर्ण-समयको कानुनी न्यूनतम कुल तलब: ४,३२५ RON</td>
               <td>
                 <span class="demand-badge high"> उच्च माग</span>
               </td>
@@ -377,7 +331,7 @@
         </table>
       </div>
       <div class="u-inline-style-33">
-         <em>कानुनी न्यूनतम तलब सम्बन्धी जानकारी:</em> रोमानियाको श्रम कानुन अनुसार (जुलाई २०२६ बाट लागु) पूर्ण-समय काम (हप्ताको ४० घण्टा / महिनाको १६८ घण्टा) को वैधानिक न्यूनतम कुल तलब <strong>४,३२५ RON</strong> हो। ओभरटाइम काम गर्दा साधारण दिनमा कम्तीमा <strong>+७५%</strong> र सप्ताहान्त वा सार्वजनिक बिदाको दिन कम्तीमा <strong>+१००%</strong> थप भुक्तानी कानुनी रूपमा अनिवार्य छ।
+         विश्वसनीय र मिति उल्लेख भएको स्रोत नभएकाले क्षेत्रगत तलब दायरा हटाइएको छ। पूर्ण-समयको न्यूनतम तलब जुन २०२६ सम्म ४,०५० RON र १ जुलाई २०२६ देखि ४,३२५ RON हो; हेर्नुहोस् <a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener">सरकारी निर्णय १४६/२०२६</a> (जसले <a href="https://legislatie.just.ro/Public/DetaliiDocument/291450" target="_blank" rel="noopener">सरकारी निर्णय १५०६/२०२४</a> लाई प्रतिस्थापन गर्छ)। वास्तविक तलब सम्झौता, कामको समय, ओभरटाइम र सुविधामा निर्भर हुन्छ। कर तथा व्यक्तिगत कटौतीका लागि <a href="https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm#A77" target="_blank" rel="noopener">आधिकारिक रोमानियाली Fiscal Code</a> हेर्नुहोस्।
       </div>
     </div>
   </section>
@@ -532,16 +486,12 @@
 
         <div class="savings-stats-row">
           <div class="savings-stat-box">
-            <div class="savings-stat-label">साधारण काम (आधारभूत तलब मात्र)</div>
-            <div class="savings-stat-val">१,८०० – २,४०० RON / महिना</div>
-            <div class="savings-stat-npr">≈ रु. ५६,००० – ७५,००० NPR हरेक महिना घर पठाउन सकिने बचत</div>
-          </div>
-          <div class="savings-stat-box">
-            <div class="savings-stat-label">नियमित ओभरटाइम सहित (हप्ताको ८ घण्टा)</div>
-            <div class="savings-stat-val">२,७०० – ३,५००+ RON / महिना</div>
-            <div class="savings-stat-npr">≈ रु. ८४,००० – १,०९,०००+ NPR हरेक महिना घर पठाउन सकिने बचत</div>
+            <div class="savings-stat-label">उदाहरण: न्यूनतम कुल तलब, आश्रित वा थप रकम छैन</div>
+            <div class="savings-stat-val">करिब १,८०० – २,१०० RON / महिना</div>
+            <div class="savings-stat-npr">अनुमानित खर्चपछि ≈ रु. ५६,१०० – ६५,४०० NPR</div>
           </div>
         </div>
+        <p class="table-note">यो उदाहरणमा डिसेम्बर २०२६ को ४,३२५ RON कुल तलब, करिब २,७०० RON खुद तलब र हालको ६००–९०० RON मासिक खर्चको अनुमान प्रयोग गरिएको छ। NPR दर ३१.१६४३ NPR/RON (१३ नोभेम्बर २०२६ मा अद्यावधिक); पैसा पठाउने दर र शुल्क फरक हुन सक्छ। ओभरटाइम, सुविधा वा थप छुट समावेश छैनन्।</p>
       </div>
     </div>
   </section>
@@ -561,8 +511,7 @@
             <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
-            <p>सामान्य वा अदक्ष कामदार (फ्याक्ट्री, प्याकिङ, क्लिनर, किचन हेल्पर) को सुरुवाती हात पर्ने खुद तलब मासिक <strong>२,६०० देखि ३,५०० RON</strong> (लगभग <strong>रु. ८०,००० – १,०८,००० NPR</strong>) हुन्छ। दक्ष कामदार (सिकर्मी, मेसन, इलेक्ट्रिसियन, लोडर, फोर्कलिफ्ट चालक) को हकमा <strong>४,००० देखि ५,२००+ RON</strong> (लगभग <strong>रु. १,२५,००० – १,६०,०००+ NPR</strong>) सम्म हुन्छ।</p>
-            <p>ओभरटाइम र रात्रि सिफ्टमा काम गरेमा थप कमाइ हुन्छ। कम्पनीले <strong>निःशुल्क कोठा</strong> र <strong>खाना (वा खाजा कुपन)</strong> उपलब्ध गराएमा मासिक बचत अझ धेरै हुन्छ।</p>
+            <p>विश्वसनीय र मिति उल्लेख भएको स्रोत नभएकाले क्षेत्रगत तलब दायरा प्रकाशित गरिएको छैन। पूर्ण-समय कामको कानुनी न्यूनतम कुल तलब <strong>१ जुलाई २०२६ देखि मासिक ४,३२५ RON</strong> हो। आफ्नो कुल तलब, भुक्तानी महिना र आश्रित व्यक्तिअनुसार कर अनुमानका लागि माथिको क्यालकुलेटर प्रयोग गर्नुहोस्।</p>
           </div>
         </details>
 
@@ -593,7 +542,8 @@
               <li><strong>CASS (स्वास्थ्य बीमा):</strong> कुल तलबको १०%।</li>
               <li><strong>PIT (आयकर):</strong> CAS, CASS र व्यक्तिगत छुट कटाएपछि बाँकी रकममा १०%।</li>
             </ul>
-            <p>न्यूनतम तलब पाउने कामदारहरूले मासिक <strong>३०० RON करमुक्त छुट (Tax-free relief)</strong> पाउँछन् र आश्रित परिवारका सदस्य भएमा थप व्यक्तिगत छुट पाइन्छ।</p>
+            <p>२०२६ को आम्दानीका लागि कर छुट जनवरी-जुनमा मासिक <strong>३०० RON</strong> र जुलाई-डिसेम्बरमा <strong>२०० RON</strong> हो। यो पूर्ण-समय काम गर्ने, मुख्य काममा रहेका र जसको आधार तलब सो अवधिको न्यूनतम तलब बराबर छ, त्यस्ता कर्मचारीलाई मात्र लागू हुन्छ। योग्य कुल आम्दानी जनवरी-जुनमा ४,३०० RON र जुलाई-डिसेम्बरमा ४,६०० RON भन्दा बढी हुनु हुँदैन; खाजा तथा बिदा कुपन वा खाना भत्तालाई गणनाबाट हटाइन्छ। कानुनअनुसार छुट अनुपातमा घट्न सक्छ। २०२७ सम्म थपिएको आधिकारिक नियम फेला परेन, त्यसैले जनवरी २०२७ देखि क्यालकुलेटरमा छुट ० हुन्छ।</p>
+            <p>आधारभूत व्यक्तिगत छुट मुख्य काममा मात्र उपलब्ध हुन्छ, आश्रित व्यक्तिअनुसार फरक हुन्छ र कुल तलब बढेसँगै क्रमशः घट्छ; न्यूनतम तलबभन्दा २,००० RON माथि पुगेपछि बन्द हुन्छ। २६ वर्ष वा कम उमेरका कर्मचारी र योग्य विद्यार्थी बालबालिकाका थप छुट क्यालकुलेटरमा समावेश छैनन्। २०२६ को छुट <a href="https://legislatie.just.ro/Public/DetaliiDocument/305817" target="_blank" rel="noopener">OUG 89/2025</a> मा र व्यक्तिगत छुट <a href="https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm#A77" target="_blank" rel="noopener">आधिकारिक Fiscal Code को धारा ७७</a> मा छ।</p>
           </div>
         </details>
 
@@ -853,7 +803,6 @@
       var salaryRateRonToNpr = 31.1643;
 
       if (calculator) {
-        var minimumGross = 4325;
         var hoursPerMonth = 40 * 52 / 12;
         var eurPerRon = 0.2;
         var money = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
@@ -868,6 +817,12 @@
           var grossInput = document.getElementById('salary-gross');
           var gross = Math.max(0, Number(grossInput.value) || 0);
           var dependants = Number(document.getElementById('salary-dependents').value) || 0;
+          var monthValue = document.getElementById('salary-month').value || '2026-12';
+          var year = Number(monthValue.slice(0, 4));
+          var month = Number(monthValue.slice(5, 7));
+          var minimumGross = monthValue >= '2026-07' ? 4325 : 4050;
+          var isFullTime = document.getElementById('salary-full-time').checked;
+          var isMainJob = document.getElementById('salary-main-job').checked;
           var regularHours = Math.max(0, Number(document.getElementById('salary-regular-ot').value) || 0);
           var weekendHours = Math.max(0, Number(document.getElementById('salary-weekend-ot').value) || 0);
           var totalHours = Math.min(8, regularHours + weekendHours);
@@ -878,12 +833,20 @@
           var totalGross = gross + overtimeGross;
 
           function getTaxBreakdown(amount) {
-            var qualifiesForDeduction = amount > 0 && amount <= minimumGross + 2000;
-            var relief = qualifiesForDeduction ? 300 : 0;
+            var qualifiesForPersonalDeduction = isMainJob && amount > 0 && amount <= minimumGross + 2000;
+            var reliefPeriod = year === 2026 && month >= 1 && month <= 12;
+            var reliefLimit = month <= 6 ? 4300 : 4600;
+            var qualifiesForRelief = reliefPeriod && isFullTime && isMainJob &&
+              gross === minimumGross && amount <= reliefLimit;
+            var relief = qualifiesForRelief ? (month <= 6 ? 300 : 200) : 0;
             var contributionBase = Math.max(0, amount - relief);
             var cas = contributionBase * 0.25;
             var cass = contributionBase * 0.10;
-            var personalDeduction = qualifiesForDeduction ? minimumGross * (0.2 + Math.min(dependants, 4) * 0.05) : 0;
+            var baseDeductionRates = [0.20, 0.25, 0.30, 0.35, 0.45];
+            var deductionSteps = Math.ceil(Math.max(0, amount - minimumGross) / 50);
+            var personalDeduction = qualifiesForPersonalDeduction
+              ? minimumGross * Math.max(0, baseDeductionRates[Math.min(dependants, 4)] - deductionSteps * 0.005)
+              : 0;
             var pit = Math.max(0, amount - relief - cas - cass - personalDeduction) * 0.10;
             return {
               relief: relief,
@@ -925,8 +888,8 @@
           
           var warnEl = document.getElementById('salary-minimum-warning');
           if (warnEl) {
-            warnEl.hidden = !gross || gross >= minimumGross;
-            warnEl.textContent = 'यो अफर ४,३२५ RON को कानुनी न्यूनतम तलबभन्दा कम छ। कृपया आफ्नो श्रम सम्झौता र न्यूनतम तलब पुनः पुष्टि गर्नुहोस्।';
+            warnEl.hidden = !gross || !isFullTime || gross >= minimumGross;
+            warnEl.textContent = 'यो पूर्ण-समयको प्रस्ताव चयन गरिएको महिनाको कानुनी न्यूनतम तलब ' + money.format(minimumGross) + ' RON भन्दा कम छ।';
           }
         }
 

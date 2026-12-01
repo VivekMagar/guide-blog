@@ -53,7 +53,7 @@
         "name": "What is the typical net take-home salary for Nepali workers in Romania?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Unskilled labor: 2,600 to 3,500 RON/month (~NPR 80,000–108,000). Skilled labor: 4,000 to 5,200+ RON/month (~NPR 125,000–160,000). Regular overtime and free employer accommodation increase net monthly savings."
+          "text": "Reliable, dated category-specific salary ranges are not available here. For full-time work, the legal minimum gross salary is 4,325 RON per month from 1 July 2026. Use the salary calculator for an estimate based on your month and tax circumstances."
         }
       },
       {
@@ -69,7 +69,7 @@
         "name": "How much tax and social security is deducted from my Romanian salary?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Mandatory deductions include CAS 25% (pension), CASS 10% (health insurance), and PIT 10% (income tax), with a 300 RON tax-free allowance for minimum-wage earners."
+          "text": "CAS is 25%, CASS is 10%, and PIT is 10%. The 2026 tax-free amount is 300 RON for January-June when qualifying gross income is at most 4,300 RON, and 200 RON for July-December when it is at most 4,600 RON. It is only for eligible full-time employees at their main job whose base salary equals the legal minimum, excluding meal and holiday vouchers or meal allowance from the threshold; it may be prorated. It is 0 from 2027 unless extended by law. The basic personal deduction depends on dependants and tapers as gross income rises, ending above the minimum wage plus 2,000 RON."
         }
       },
       {
@@ -198,8 +198,14 @@
             <div class="salary-field">
               <label for="salary-gross">Monthly gross salary (RON)</label>
               <input id="salary-gross" type="number" min="0" step="50" value="4325" class="newsletter-input" inputmode="decimal" />
-              <small>Reference minimum used: 4,325 RON (July 2026). Check the current legal minimum before relying on this estimate.</small>
+              <small>Reference minimum: 4,050 RON through June 2026 and 4,325 RON from July. For later dates, the calculator carries forward 4,325 RON until a new legal minimum is published.</small>
             </div>
+            <div class="salary-field">
+              <label for="salary-month">Payroll month</label>
+              <input id="salary-month" type="month" value="2026-12" class="newsletter-input" />
+            </div>
+            <label class="salary-toggle"><input type="checkbox" id="salary-full-time" checked /> <span>Full-time employment</span></label>
+            <label class="salary-toggle"><input type="checkbox" id="salary-main-job" checked /> <span>This is my main job</span></label>
             <div class="salary-field">
               <label for="salary-dependents">Dependants</label>
               <select id="salary-dependents" class="newsletter-input">
@@ -267,14 +273,14 @@
               <div><dt>Base gross salary</dt><dd id="salary-base-row">0 RON</dd></div>
               <div><dt>Overtime gross</dt><dd id="salary-overtime-row">+ 0 RON</dd></div>
               <div class="salary-breakdown-total"><dt>Total gross</dt><dd id="salary-total-gross">0 RON</dd></div>
-              <div><dt>Tax-free allowance from tax base</dt><dd id="salary-relief">− 0 RON</dd></div>
+              <div><dt>2026 tax-free amount (0 in 2027 unless extended)</dt><dd id="salary-relief">− 0 RON</dd></div>
               <div><dt>CAS — pension (25%)</dt><dd id="salary-cas">− 0 RON</dd></div>
               <div><dt>CASS — health (10%)</dt><dd id="salary-cass">− 0 RON</dd></div>
               <div><dt>Personal deduction (estimate)</dt><dd id="salary-personal-deduction">− 0 RON</dd></div>
               <div><dt>PIT — income tax (10%)</dt><dd id="salary-pit">− 0 RON</dd></div>
               <div class="salary-breakdown-total salary-net"><dt>Estimated net take-home</dt><dd id="salary-net">0 RON</dd></div>
             </dl>
-            <p class="salary-note">Illustrative estimate only; individual tax status, benefit treatment, and current Romanian rules may change the result.</p>
+            <p class="salary-note">Estimate assumes CAS 25%, CASS 10%, and PIT 10%. The basic personal deduction uses the statutory dependant and income bands; supplementary deductions for employees aged 26 or younger and eligible enrolled children are not included. The 2026 relief is prorated where required by law. Selected benefits are value-only and are not included in taxable gross. Verify your payslip and current rules.</p>
           </section>
 
           <section class="salary-total-value" aria-live="polite">
@@ -282,7 +288,7 @@
             <div class="salary-value-row"><span>Estimated net salary</span><strong id="salary-value-net">0 RON</strong></div>
             <div class="salary-value-row"><span>Selected benefits</span><strong id="salary-benefit-value">+ 0 RON</strong></div>
             <div class="salary-value-grand"><span>Total monthly value</span><strong id="salary-value-total">0 RON</strong></div>
-            <p>Approximate equivalents: <strong id="salary-value-npr">रु. 0</strong> · <strong id="salary-value-eur">€0</strong> (EUR estimated at 5 RON)</p>
+            <p>Approximate equivalents: <strong id="salary-value-npr">रु. 0</strong> · <strong id="salary-value-eur">€0</strong>. Conversions use the site NPR rate (31.1643 NPR/RON, updated 13 Nov 2026) and a fixed 5 RON/EUR estimate (not a dated market quote).</p>
           </section>
         </div>
       </div>
@@ -295,7 +301,7 @@
       <div class="section-header section-header--display">
         <div class="section-eyebrow">Job Market</div>
         <h2 class="section-title section-title--display">In-Demand Jobs &amp; Salaries in Romania</h2>
-        <p class="section-sub">Verified salary benchmarks, market demand levels, and typical employer benefits for Nepalese workers across Romania.</p>
+        <p class="section-sub">Job categories and demand levels for Nepalese workers. Category-specific salary ranges are not shown without reliable, dated sources.</p>
       </div>
 
       <!-- Mobile job cards (shown below 640px, hidden on desktop) -->
@@ -305,45 +311,35 @@
             <div class="job-role-title"> Construction &amp; Infrastructure</div>
             <span class="demand-badge high"> High Demand</span>
           </div>
-          <div class="job-demand-card-row"><span>Avg Gross</span><strong>€700–€900 / 3,500–4,500 RON</strong></div>
-          <div class="job-demand-card-row"><span>Est. Take-Home</span><strong>2,800–3,600 RON</strong></div>
-          <div class="job-demand-card-row"><span>In NPR</span><strong class="job-demand-card-npr">रु. १,०५,०००–१,३५,०००</strong></div>
+          <div class="job-demand-card-row"><span>Full-time gross</span><strong>Minimum legal gross: 4,325 RON</strong></div>
         </div>
         <div class="job-demand-card">
           <div class="job-demand-card-top">
             <div class="job-role-title"> Factory &amp; Packaging</div>
             <span class="demand-badge very-high"> Very High Demand</span>
           </div>
-          <div class="job-demand-card-row"><span>Avg Gross</span><strong>€650–€800 / 3,250–4,000 RON</strong></div>
-          <div class="job-demand-card-row"><span>Est. Take-Home</span><strong>2,600–3,200 RON</strong></div>
-          <div class="job-demand-card-row"><span>In NPR</span><strong class="job-demand-card-npr">रु. ९७,०००–१,२०,०००</strong></div>
+          <div class="job-demand-card-row"><span>Full-time gross</span><strong>Minimum legal gross: 4,325 RON</strong></div>
         </div>
         <div class="job-demand-card">
           <div class="job-demand-card-top">
             <div class="job-role-title"> Warehouse &amp; Logistics</div>
             <span class="demand-badge very-high"> Very High Demand</span>
           </div>
-          <div class="job-demand-card-row"><span>Avg Gross</span><strong>€700–€850 / 3,500–4,250 RON</strong></div>
-          <div class="job-demand-card-row"><span>Est. Take-Home</span><strong>2,800–3,400 RON</strong></div>
-          <div class="job-demand-card-row"><span>In NPR</span><strong class="job-demand-card-npr">रु. १,०५,०००–१,२७,५००</strong></div>
+          <div class="job-demand-card-row"><span>Full-time gross</span><strong>Minimum legal gross: 4,325 RON</strong></div>
         </div>
         <div class="job-demand-card">
           <div class="job-demand-card-top">
             <div class="job-role-title"> Delivery &amp; Couriers</div>
             <span class="demand-badge mod"> Moderate Demand</span>
           </div>
-          <div class="job-demand-card-row"><span>Avg Gross</span><strong>€800–€1,100 / 4,000–5,500 RON</strong></div>
-          <div class="job-demand-card-row"><span>Est. Take-Home</span><strong>3,200–4,400 RON</strong></div>
-          <div class="job-demand-card-row"><span>In NPR</span><strong class="job-demand-card-npr">रु. १,२०,०००–१,६५,०००</strong></div>
+          <div class="job-demand-card-row"><span>Full-time gross</span><strong>Minimum legal gross: 4,325 RON</strong></div>
         </div>
         <div class="job-demand-card">
           <div class="job-demand-card-top">
             <div class="job-role-title"> Hospitality &amp; Cleaning</div>
             <span class="demand-badge high"> High Demand</span>
           </div>
-          <div class="job-demand-card-row"><span>Avg Gross</span><strong>€600–€750 / 3,000–3,750 RON</strong></div>
-          <div class="job-demand-card-row"><span>Est. Take-Home</span><strong>2,400–3,000 RON</strong></div>
-          <div class="job-demand-card-row"><span>In NPR</span><strong class="job-demand-card-npr">रु. ९०,०००–१,१२,०००</strong></div>
+          <div class="job-demand-card-row"><span>Full-time gross</span><strong>Minimum legal gross: 4,325 RON</strong></div>
         </div>
       </div>
 
@@ -352,9 +348,7 @@
           <thead>
             <tr>
               <th>Job Category</th>
-              <th>Avg Monthly Gross</th>
-              <th>Est. Take-Home (Net)</th>
-              <th>In Nepali Rupees (NPR)</th>
+              <th>Minimum full-time gross</th>
               <th>Market Demand</th>
             </tr>
           </thead>
@@ -364,17 +358,7 @@
                 <div class="job-role-title"> Construction &amp; Infrastructure</div>
                 <div class="job-role-sub">Masons, Carpenters, Steel Fixers, Electricians &amp; General Labor</div>
               </td>
-              <td>
-                <div class="salary-range-primary">€700 – €900</div>
-                <div class="job-role-sub">3,500 – 4,500 RON</div>
-              </td>
-              <td>
-                <div class="salary-range-primary">2,800 – 3,600 RON</div>
-                <div class="job-role-sub">+ regular overtime available</div>
-              </td>
-              <td>
-                <div class="salary-range-sub">रु. १,०५,००० – १,३५,०००</div>
-              </td>
+              <td>Minimum legal gross: 4,325 RON</td>
               <td>
                 <span class="demand-badge high"> High Demand</span>
               </td>
@@ -384,17 +368,7 @@
                 <div class="job-role-title"> Factory Worker &amp; Packaging</div>
                 <div class="job-role-sub">Food Processing, Electronics, Automotive Parts &amp; Garments</div>
               </td>
-              <td>
-                <div class="salary-range-primary">€650 – €800</div>
-                <div class="job-role-sub">3,250 – 4,000 RON</div>
-              </td>
-              <td>
-                <div class="salary-range-primary">2,600 – 3,200 RON</div>
-                <div class="job-role-sub">+ shift bonuses &amp; food vouchers</div>
-              </td>
-              <td>
-                <div class="salary-range-sub">रु. ९७,००० – १,२०,०००</div>
-              </td>
+              <td>Minimum legal gross: 4,325 RON</td>
               <td>
                 <span class="demand-badge very-high"> Very High Demand</span>
               </td>
@@ -404,17 +378,7 @@
                 <div class="job-role-title"> Warehouse &amp; Logistics</div>
                 <div class="job-role-sub">Order Pickers, Sorters, Forklift Drivers (eMAG, Mega Image, Lidl)</div>
               </td>
-              <td>
-                <div class="salary-range-primary">€700 – €850</div>
-                <div class="job-role-sub">3,500 – 4,250 RON</div>
-              </td>
-              <td>
-                <div class="salary-range-primary">2,800 – 3,400 RON</div>
-                <div class="job-role-sub">+ overtime (+75% to +100%)</div>
-              </td>
-              <td>
-                <div class="salary-range-sub">रु. १,०५,००० – १,२७,५००</div>
-              </td>
+              <td>Minimum legal gross: 4,325 RON</td>
               <td>
                 <span class="demand-badge very-high"> Very High Demand</span>
               </td>
@@ -424,17 +388,7 @@
                 <div class="job-role-title"> Delivery &amp; Couriers</div>
                 <div class="job-role-sub">Food Delivery (Glovo, Tazz, Bolt) &amp; Commercial Drivers</div>
               </td>
-              <td>
-                <div class="salary-range-primary">€800 – €1,100</div>
-                <div class="job-role-sub">4,000 – 5,500 RON</div>
-              </td>
-              <td>
-                <div class="salary-range-primary">3,200 – 4,400 RON</div>
-                <div class="job-role-sub">+ customer tips &amp; performance pay</div>
-              </td>
-              <td>
-                <div class="salary-range-sub">रु. १,२०,००० – १,६५,०००</div>
-              </td>
+              <td>Minimum legal gross: 4,325 RON</td>
               <td>
                 <span class="demand-badge mod"> Moderate Demand</span>
               </td>
@@ -444,17 +398,7 @@
                 <div class="job-role-title"> Hospitality &amp; Cleaning</div>
                 <div class="job-role-sub">Kitchen Helpers, Dishwashers, Hotel Housekeeping &amp; Janitorial</div>
               </td>
-              <td>
-                <div class="salary-range-primary">€600 – €750</div>
-                <div class="job-role-sub">3,000 – 3,750 RON</div>
-              </td>
-              <td>
-                <div class="salary-range-primary">2,400 – 3,000 RON</div>
-                <div class="job-role-sub">+ free meals on duty &amp; tips</div>
-              </td>
-              <td>
-                <div class="salary-range-sub">रु. ९०,००० – १,१२,०००</div>
-              </td>
+              <td>Minimum legal gross: 4,325 RON</td>
               <td>
                 <span class="demand-badge high"> High Demand</span>
               </td>
@@ -463,7 +407,7 @@
         </table>
       </div>
       <p class="table-note">
-         <em>Note on legal minimum wage:</em> Under Romanian labour law (as of July 2026), the national statutory minimum gross wage is <strong>4,325 RON</strong> for full-time work (168 hrs/mo). Overtime hours are legally compensated with at least <strong>+75% on weekdays</strong> and <strong>+100% on weekends/public holidays</strong>.
+         Category-specific ranges are omitted because no reliable, dated source was verified. The full-time minimum is 4,050 RON through June 2026 and 4,325 RON from 1 July 2026, under <a href="https://legislatie.just.ro/Public/DetaliiDocument/308231" target="_blank" rel="noopener">Government Decision 146/2026</a> (replacing <a href="https://legislatie.just.ro/Public/DetaliiDocument/291450" target="_blank" rel="noopener">Government Decision 1506/2024</a>). Actual pay depends on the contract, hours, overtime, and benefits. See the <a href="https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm#A77" target="_blank" rel="noopener">official Romanian Fiscal Code</a> for tax and deduction rules.
       </p>
     </div>
   </section>
@@ -620,16 +564,12 @@
 
         <div class="savings-stats-row">
           <div class="savings-stat-box">
-            <div class="savings-stat-label">Standard Work Hours (Base Pay)</div>
-            <div class="savings-stat-val">1,800 – 2,400 RON / mo</div>
-            <div class="savings-stat-npr">≈ रु. ५६,००० – ७५,००० NPR sent home every month</div>
-          </div>
-          <div class="savings-stat-box">
-            <div class="savings-stat-label">With Regular Overtime (8 hrs/week)</div>
-            <div class="savings-stat-val">2,700 – 3,500+ RON / mo</div>
-            <div class="savings-stat-npr">≈ रु. ८४,००० – १,०९,०००+ NPR sent home every month</div>
+            <div class="savings-stat-label">Illustration: minimum gross, no dependants or extras</div>
+            <div class="savings-stat-val">About 1,800 – 2,100 RON / mo</div>
+            <div class="savings-stat-npr">≈ रु. ५६,१०० – ६५,४०० NPR after assumed expenses</div>
           </div>
         </div>
+        <p class="table-note">Illustration uses 4,325 RON gross for December 2026, estimated net pay of about 2,700 RON, and the existing 600–900 RON monthly-expense assumption. NPR conversion: 31.1643 NPR/RON (site rate updated 13 Nov 2026); transfer rates and fees vary. No overtime, benefits, or additional deductions are included.</p>
       </div>
     </div>
   </section>
@@ -650,8 +590,7 @@
             <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
-            <p>For general or unskilled positions (factory packaging, janitorial, kitchen assistant), the starting take-home net salary is typically <strong>2,600 to 3,500 RON/month</strong> (approx. <strong>रु. ८०,००० – १,०८,००० NPR</strong>). For skilled trades (construction masons, carpenters, electricians, forklift operators), net wages range from <strong>4,000 to 5,200+ RON/month</strong> (approx. <strong>रु. १,२५,००० – १,६०,०००+ NPR</strong>).</p>
-            <p>Regular overtime and night shifts add additional income. If your employer provides <strong>free accommodation</strong> and <strong>monthly meal vouchers</strong>, your monthly savings will be significantly higher.</p>
+            <p>We do not publish category-specific salary ranges without reliable, dated sources. The full-time legal minimum gross is <strong>4,325 RON per month from 1 July 2026</strong>. Use the calculator above for a tax estimate based on your gross pay, payroll month, and dependants.</p>
           </div>
         </details>
 
@@ -682,7 +621,8 @@
               <li><strong>CASS (Public Health Insurance):</strong> 10% of gross contribution base.</li>
               <li><strong>PIT (Personal Income Tax):</strong> 10% on the remaining taxable income (after deducting CAS, CASS, and personal deductions).</li>
             </ul>
-            <p>Full-time employees on the national minimum wage benefit from a <strong>300 RON tax-free allowance</strong> from their tax base, plus additional deductions if you declare dependent family members.</p>
+            <p>For 2026 income, the tax-free amount is <strong>300 RON/month from January through June</strong> and <strong>200 RON/month from July through December</strong>. It applies only to full-time employees at their main job whose base salary equals the applicable minimum wage and whose qualifying gross income is no more than 4,300 RON in January-June or 4,600 RON in July-December, excluding meal and holiday vouchers or meal allowance. It may be prorated. No extension into 2027 was identified, so the calculator applies 0 from January 2027.</p>
+            <p>The basic personal deduction is available at the main job, depends on eligible dependants, and tapers as gross pay rises; it ends above the minimum wage plus 2,000 RON. The calculator excludes additional deductions for employees aged 26 or younger and qualifying enrolled children. The 2026 allowance is set out in <a href="https://legislatie.just.ro/Public/DetaliiDocument/305817" target="_blank" rel="noopener">OUG 89/2025</a>; personal deductions are in <a href="https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm#A77" target="_blank" rel="noopener">official Fiscal Code, Article 77</a>.</p>
           </div>
         </details>
 
@@ -940,7 +880,6 @@
     (function() {
       var calculator = document.getElementById('salary-calculator');
       if (calculator) {
-        var minimumGross = 4325;
         var hoursPerMonth = 40 * 52 / 12;
         var salaryRateRonToNpr = 31.1643;
         var eurPerRon = 0.2;
@@ -956,6 +895,12 @@
           var grossInput = document.getElementById('salary-gross');
           var gross = Math.max(0, Number(grossInput.value) || 0);
           var dependants = Number(document.getElementById('salary-dependents').value) || 0;
+          var monthValue = document.getElementById('salary-month').value || '2026-12';
+          var year = Number(monthValue.slice(0, 4));
+          var month = Number(monthValue.slice(5, 7));
+          var minimumGross = monthValue >= '2026-07' ? 4325 : 4050;
+          var isFullTime = document.getElementById('salary-full-time').checked;
+          var isMainJob = document.getElementById('salary-main-job').checked;
           var regularHours = Math.max(0, Number(document.getElementById('salary-regular-ot').value) || 0);
           var weekendHours = Math.max(0, Number(document.getElementById('salary-weekend-ot').value) || 0);
           var totalHours = Math.min(8, regularHours + weekendHours);
@@ -965,12 +910,20 @@
           var overtimeGross = hourlyRate * (cappedRegularHours * 52 / 12 * 1.75 + cappedWeekendHours * 52 / 12 * 2);
           var totalGross = gross + overtimeGross;
           function getTaxBreakdown(amount) {
-            var qualifiesForDeduction = amount > 0 && amount <= minimumGross + 2000;
-            var relief = qualifiesForDeduction ? 300 : 0;
+            var qualifiesForPersonalDeduction = isMainJob && amount > 0 && amount <= minimumGross + 2000;
+            var reliefPeriod = year === 2026 && month >= 1 && month <= 12;
+            var reliefLimit = month <= 6 ? 4300 : 4600;
+            var qualifiesForRelief = reliefPeriod && isFullTime && isMainJob &&
+              gross === minimumGross && amount <= reliefLimit;
+            var relief = qualifiesForRelief ? (month <= 6 ? 300 : 200) : 0;
             var contributionBase = Math.max(0, amount - relief);
             var cas = contributionBase * 0.25;
             var cass = contributionBase * 0.10;
-            var personalDeduction = qualifiesForDeduction ? minimumGross * (0.2 + Math.min(dependants, 4) * 0.05) : 0;
+            var baseDeductionRates = [0.20, 0.25, 0.30, 0.35, 0.45];
+            var deductionSteps = Math.ceil(Math.max(0, amount - minimumGross) / 50);
+            var personalDeduction = qualifiesForPersonalDeduction
+              ? minimumGross * Math.max(0, baseDeductionRates[Math.min(dependants, 4)] - deductionSteps * 0.005)
+              : 0;
             var pit = Math.max(0, amount - relief - cas - cass - personalDeduction) * 0.10;
             return {
               relief: relief,
@@ -1014,8 +967,8 @@
           setAmount('salary-value-total', net + benefits);
           document.getElementById('salary-value-npr').textContent = 'रु. ' + money.format(Math.round((net + benefits) * salaryRateRonToNpr));
           document.getElementById('salary-value-eur').textContent = '€' + money.format(Math.round((net + benefits) * eurPerRon));
-          document.getElementById('salary-minimum-warning').hidden = !gross || gross >= minimumGross;
-          document.getElementById('salary-minimum-warning').textContent = 'This gross offer is below the 4,325 RON reference minimum. Verify the current legal minimum and your employment terms.';
+          document.getElementById('salary-minimum-warning').hidden = !gross || !isFullTime || gross >= minimumGross;
+          document.getElementById('salary-minimum-warning').textContent = 'This full-time gross offer is below the ' + money.format(minimumGross) + ' RON legal minimum for the selected month.';
         }
 
         salaryInputs.forEach(function(input) {
