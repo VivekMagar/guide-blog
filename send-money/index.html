@@ -73,7 +73,7 @@
 
         <!-- Dark/Light Mode Toggle Button -->
         <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark/light mode" title="Toggle dark/light mode">
-          <span class="theme-icon" id="theme-icon">🌙</span>
+          <span class="theme-icon" id="theme-icon"></span>
         </button>
 
         <!-- Mobile Menu Toggle -->
@@ -104,9 +104,9 @@
       <h1 class="sm-hero-title">🇷🇴 ➔ 🇳🇵 Send Money to Nepal</h1>
       <p class="sm-hero-sub">Compare live mid-market rates, real provider fees, and delivery speeds — so your family in Nepal receives the maximum rupees without hidden costs.</p>
       <div class="sm-hero-badges">
-        <span class="sm-hero-badge">⚡ Live BNR Reference Rates</span>
-        <span class="sm-hero-badge">🛡️ Verified Zero Hidden Markup</span>
-        <span class="sm-hero-badge">⏱️ Instant Delivery Tracking</span>
+        <span class="sm-hero-badge"> Live BNR Reference Rates</span>
+        <span class="sm-hero-badge"> Verified Zero Hidden Markup</span>
+        <span class="sm-hero-badge"> Instant Delivery Tracking</span>
         <span class="sm-hero-badge">🇷🇴 RON ➔ 🇳🇵 NPR</span>
       </div>
     </div>
@@ -122,7 +122,7 @@
         <!-- Live Rate Card -->
         <div class="sm-card" id="rate-card">
           <div class="sm-card-header">
-            <span class="sm-card-icon">⚡</span>
+            <span class="sm-card-icon"></span>
             <span class="sm-card-title" id="lbl-currentRate">Live Exchange Rate</span>
           </div>
           <div class="change-pills" role="status" aria-live="polite">
@@ -142,8 +142,8 @@
               <span class="rate-currency">NPR</span>
             </div>
             <div class="rate-meta-row">
-              <span>⏱️ <span id="lbl-lastUpdated">Last updated</span>: <strong id="last-updated-val">—</strong></span>
-              <span>🏛️ <span id="lbl-source">Source</span>: <a href="https://open.er-api.com" target="_blank" rel="noopener">open.er-api.com</a></span>
+              <span> <span id="lbl-lastUpdated">Last updated</span>: <strong id="last-updated-val">—</strong></span>
+              <span> <span id="lbl-source">Source</span>: <a href="https://open.er-api.com" target="_blank" rel="noopener">open.er-api.com</a></span>
             </div>
             <div class="stale-banner" id="stale-notice" role="alert"></div>
           </div>
@@ -152,7 +152,7 @@
         <!-- Currency Converter -->
         <div class="sm-card">
           <div class="sm-card-header">
-            <span class="sm-card-icon">💱</span>
+            <span class="sm-card-icon"></span>
             <span class="sm-card-title" id="lbl-converter">Currency Converter</span>
           </div>
           <div class="sm-card-body">
@@ -188,7 +188,7 @@
         <!-- 30-Day Range -->
         <div class="sm-card">
           <div class="sm-card-header">
-            <span class="sm-card-icon">📊</span>
+            <span class="sm-card-icon"></span>
             <span class="sm-card-title" id="lbl-rangeTitle">30-Day Range</span>
           </div>
           <div class="sm-card-body">
@@ -208,12 +208,12 @@
         <!-- Chart -->
         <div class="sm-card">
           <div class="sm-card-header">
-            <span class="sm-card-icon">📈</span>
+            <span class="sm-card-icon"></span>
             <span class="sm-card-title" id="lbl-chartTitle">Rate History</span>
           </div>
           <div class="sm-card-body">
             <div class="chart-header">
-              <span style="font-size:0.78rem;color:var(--text-muted)">1 RON in NPR over time</span>
+              <span class="u-inline-style-55">1 RON in NPR over time</span>
               <div class="period-toggle" role="group" aria-label="Chart period">
                 <button class="period-btn" id="pbtn-7"  onclick="setPeriod(7)"  data-days="7">7D</button>
                 <button class="period-btn active" id="pbtn-30" onclick="setPeriod(30)" data-days="30">30D</button>
@@ -262,17 +262,17 @@
           </div>
           <div class="cmp-sort-row" role="group" aria-label="Sort order">
             <span class="cmp-sort-label">Sort:</span>
-            <button type="button" class="cmp-sort-btn active" id="sort-cheapest" aria-pressed="true"  onclick="setSortMode('cheapest')" data-i18n="compSortCheapest">🏆 Most received</button>
-            <button type="button" class="cmp-sort-btn"        id="sort-fastest"  aria-pressed="false" onclick="setSortMode('fastest')"  data-i18n="compSortFastest">⚡ Fastest first</button>
+            <button type="button" class="cmp-sort-btn active" id="sort-cheapest" aria-pressed="true"  onclick="setSortMode('cheapest')" data-i18n="compSortCheapest"> Most received</button>
+            <button type="button" class="cmp-sort-btn"        id="sort-fastest"  aria-pressed="false" onclick="setSortMode('fastest')"  data-i18n="compSortFastest"> Fastest first</button>
           </div>
         </div>
 
         <!-- Alerts -->
         <p class="cmp-placeholder-note" id="cmp-placeholder-note" hidden data-i18n="compPlaceholderNote">
-          ℹ️ These rows show benchmark data. NPR amounts update live when you enter sending amounts.
+           These rows show benchmark data. NPR amounts update live when you enter sending amounts.
         </p>
         <div class="cmp-stale-warning" id="cmp-stale-warning" role="alert" data-i18n="compStaleWarning">
-          ⚠️ Some data may be outdated (last checked over 14 days ago). Please verify on each provider's site.
+           Some data may be outdated (last checked over 14 days ago). Please verify on each provider's site.
         </div>
 
         <!-- Results -->
@@ -283,7 +283,7 @@
         <!-- Disclosure -->
         <div class="cmp-footer-card">
           <p class="cmp-disclosure" data-i18n="compDisclosure">
-            🛡️ Independent Transparency: We may earn a small referral commission if you use affiliate links. This never affects our math or rankings — providers are sorted purely by the highest NPR amount your family receives.
+             Independent Transparency: We may earn a small referral commission if you use affiliate links. This never affects our math or rankings — providers are sorted purely by the highest NPR amount your family receives.
           </p>
           <p class="cmp-notice" id="cmp-disclaimer-line">
             Rates and fees change frequently. Always verify on the provider's website before finalizing your transfer.
@@ -423,9 +423,9 @@
       var values = subset.map(function(e) { return e.rate; });
 
       var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var lineColor = isDark ? '#f97316' : '#c44719';
+      var lineColor = isDark ? '#F06A82' : '#B0173A';
       var gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
-      var textColor = isDark ? '#9ba6b6' : '#596372';
+      var textColor = isDark ? '#9DABB7' : '#4F5B66';
 
       if (chartInstance) {
         chartInstance.data.labels = labels;
@@ -498,11 +498,11 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div class="brand" style="margin-bottom:0.75rem">
+          <div class="brand u-inline-style-04">
             <span class="brand-flag">🇷🇴 🇳🇵</span>
             <span>Sathi Romania</span>
           </div>
-          <p style="color:var(--text-muted); font-size:0.88rem; max-width:380px; line-height:1.6">
+          <p class="u-inline-style-05">
             Sathi Romania is a non-commercial, bilingual information hub created to empower Nepalese workers with accurate, accessible, and practical guides.
           </p>
         </div>
@@ -523,7 +523,7 @@
             <li><a href="/privacy/">Privacy Policy</a></li>
             <li><a href="/cookies/">Cookie Policy</a></li>
             <li><a href="/terms/">Terms & Disclaimer</a></li>
-            <li><span style="color:var(--text-muted); font-size:0.8rem">contact@sathi-romania.example</span></li>
+            <li><span class="u-inline-style-06">contact@sathi-romania.example</span></li>
           </ul>
         </div>
       </div>
@@ -534,7 +534,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 Sathi Romania. Built with community care.</p>
+        <p> 2026 Sathi Romania. Built with community care.</p>
       </div>
     </div>
   </footer>

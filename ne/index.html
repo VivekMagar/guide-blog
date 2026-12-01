@@ -121,7 +121,7 @@
 
         <!-- Dark/Light Mode Toggle Button -->
         <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark/light mode" title="Toggle dark/light mode">
-          <span class="theme-icon" id="theme-icon">🌙</span>
+          <span class="theme-icon" id="theme-icon"></span>
         </button>
 
         <!-- Mobile Menu Toggle -->
@@ -189,16 +189,16 @@
 
           <fieldset class="salary-subsection salary-benefits">
             <legend>कम्पनीले दिने थप सुविधाहरू</legend>
-            <label class="salary-toggle"><input type="checkbox" data-benefit="800" /> <span>🍽️ खाना (Meals)</span><strong>~८०० RON</strong></label>
-            <label class="salary-toggle"><input type="checkbox" data-benefit="1200" /> <span>🏠 आवास (Accommodation)</span><strong>~१,२०० RON</strong></label>
-            <label class="salary-toggle"><input type="checkbox" data-benefit="150" /> <span>🚌 यातायात (Transport)</span><strong>~१५० RON</strong></label>
-            <label class="salary-toggle"><input type="checkbox" data-benefit="200" /> <span>🏥 स्वास्थ्य बीमा (Health insurance)</span><strong>~२०० RON</strong></label>
-            <label class="salary-toggle"><input type="checkbox" data-benefit="300" /> <span>🎫 खाजा कुपन (Meal vouchers)</span><strong>~३०० RON</strong></label>
-            <label class="salary-toggle"><input type="checkbox" id="salary-thirteenth" /> <span>🎁 १३औं महिनाको बोनस तलब</span><strong>मासिक अनुपात</strong></label>
+            <label class="salary-toggle"><input type="checkbox" data-benefit="800" /> <span> खाना (Meals)</span><strong>~८०० RON</strong></label>
+            <label class="salary-toggle"><input type="checkbox" data-benefit="1200" /> <span> आवास (Accommodation)</span><strong>~१,२०० RON</strong></label>
+            <label class="salary-toggle"><input type="checkbox" data-benefit="150" /> <span> यातायात (Transport)</span><strong>~१५० RON</strong></label>
+            <label class="salary-toggle"><input type="checkbox" data-benefit="200" /> <span> स्वास्थ्य बीमा (Health insurance)</span><strong>~२०० RON</strong></label>
+            <label class="salary-toggle"><input type="checkbox" data-benefit="300" /> <span> खाजा कुपन (Meal vouchers)</span><strong>~३०० RON</strong></label>
+            <label class="salary-toggle"><input type="checkbox" id="salary-thirteenth" /> <span> १३औं महिनाको बोनस तलब</span><strong>मासिक अनुपात</strong></label>
           </fieldset>
 
           <div class="salary-subsection salary-overtime">
-            <h3>⏰ ओभरटाइम अनुमान (Overtime Estimate)</h3>
+            <h3> ओभरटाइम अनुमान (Overtime Estimate)</h3>
             <div class="salary-overtime-fields">
               <div class="salary-field">
                 <label for="salary-regular-ot">साधारण ओभरटाइम (हप्ताको घण्टा)</label>
@@ -242,7 +242,7 @@
           </section>
 
           <section class="salary-total-value" aria-live="polite">
-            <h3>💰 सुविधाहरू सहित कुल मासिक मूल्य</h3>
+            <h3> सुविधाहरू सहित कुल मासिक मूल्य</h3>
             <div class="salary-value-row"><span>अनुमानित खुद तलब (Net Salary)</span><strong id="salary-value-net">0 RON</strong></div>
             <div class="salary-value-row"><span>छनोट गरिएका सुविधाहरू (Benefits)</span><strong id="salary-benefit-value">+ 0 RON</strong></div>
             <div class="salary-value-grand"><span>कुल मासिक वास्तविक मूल्य</span><strong id="salary-value-total">0 RON</strong></div>
@@ -257,7 +257,7 @@
   <section class="job-demand-section" id="job-demands">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">💼 रोमानियामा कुन कामको माग र तलब कति?</h2>
+        <h2 class="section-title"> रोमानियामा कुन कामको माग र तलब कति?</h2>
         <p class="section-sub">नेपाली कामदारहरूका लागि प्रमुख क्षेत्रहरूमा प्रमाणित तलब, बजारको माग स्तर र कम्पनीले दिने सुविधाहरूको विवरण।</p>
       </div>
 
@@ -275,7 +275,7 @@
           <tbody>
             <tr>
               <td>
-                <div class="job-role-title">🏗️ निर्माण तथा पूर्वाधार (Construction)</div>
+                <div class="job-role-title"> निर्माण तथा पूर्वाधार (Construction)</div>
                 <div class="job-role-sub">मेसन, सिकर्मी, स्टिल फिक्सर, इलेक्ट्रिसियन र साधारण कामदार</div>
               </td>
               <td>
@@ -290,12 +290,12 @@
                 <div class="salary-range-sub">रु. १,०५,००० – १,३५,०००</div>
               </td>
               <td>
-                <span class="demand-badge high">⚡ उच्च माग</span>
+                <span class="demand-badge high"> उच्च माग</span>
               </td>
             </tr>
             <tr>
               <td>
-                <div class="job-role-title">🏭 कारखाना तथा प्याकिङ (Factory &amp; Packing)</div>
+                <div class="job-role-title"> कारखाना तथा प्याकिङ (Factory &amp; Packing)</div>
                 <div class="job-role-sub">खाद्य प्रशोधन, इलेक्ट्रोनिक्स, अटोमोबाइल पार्टपुर्जा र गार्मेन्ट</div>
               </td>
               <td>
@@ -310,12 +310,12 @@
                 <div class="salary-range-sub">रु. ९७,००० – १,२०,०००</div>
               </td>
               <td>
-                <span class="demand-badge very-high">🔥 अत्यन्त उच्च माग</span>
+                <span class="demand-badge very-high"> अत्यन्त उच्च माग</span>
               </td>
             </tr>
             <tr>
               <td>
-                <div class="job-role-title">📦 वेयरहाउस तथा लजिस्टिक (Warehouse &amp; Logistics)</div>
+                <div class="job-role-title"> वेयरहाउस तथा लजिस्टिक (Warehouse &amp; Logistics)</div>
                 <div class="job-role-sub">अर्डर पिकर, लोडर, फोर्कलिफ्ट चालक (eMAG, Mega Image, Lidl)</div>
               </td>
               <td>
@@ -330,12 +330,12 @@
                 <div class="salary-range-sub">रु. १,०५,००० – १,२७,५००</div>
               </td>
               <td>
-                <span class="demand-badge very-high">🔥 अत्यन्त उच्च माग</span>
+                <span class="demand-badge very-high"> अत्यन्त उच्च माग</span>
               </td>
             </tr>
             <tr>
               <td>
-                <div class="job-role-title">🚚 डेलिभरी तथा चालक (Delivery &amp; Drivers)</div>
+                <div class="job-role-title"> डेलिभरी तथा चालक (Delivery &amp; Drivers)</div>
                 <div class="job-role-sub">फुड डेलिभरी (Glovo, Tazz, Bolt) र कमर्सियल चालक</div>
               </td>
               <td>
@@ -350,12 +350,12 @@
                 <div class="salary-range-sub">रु. १,२०,००० – १,६५,०००</div>
               </td>
               <td>
-                <span class="demand-badge mod">📈 मध्यम माग</span>
+                <span class="demand-badge mod"> मध्यम माग</span>
               </td>
             </tr>
             <tr>
               <td>
-                <div class="job-role-title">🏨 होटल, रेस्टुरेन्ट तथा सरसफाइ (Hospitality)</div>
+                <div class="job-role-title"> होटल, रेस्टुरेन्ट तथा सरसफाइ (Hospitality)</div>
                 <div class="job-role-sub">किचन हेल्पर, भाँडा माझ्ने, हाउसकिपिङ र क्लिनर</div>
               </td>
               <td>
@@ -370,14 +370,14 @@
                 <div class="salary-range-sub">रु. ९०,००० – १,१२,०००</div>
               </td>
               <td>
-                <span class="demand-badge high">⚡ उच्च माग</span>
+                <span class="demand-badge high"> उच्च माग</span>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div style="margin-top:1rem; font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
-        ℹ️ <em>कानुनी न्यूनतम तलब सम्बन्धी जानकारी:</em> रोमानियाको श्रम कानुन अनुसार (जुलाई २०२६ बाट लागु) पूर्ण-समय काम (हप्ताको ४० घण्टा / महिनाको १६८ घण्टा) को वैधानिक न्यूनतम कुल तलब <strong>४,३२५ RON</strong> हो। ओभरटाइम काम गर्दा साधारण दिनमा कम्तीमा <strong>+७५%</strong> र सप्ताहान्त वा सार्वजनिक बिदाको दिन कम्तीमा <strong>+१००%</strong> थप भुक्तानी कानुनी रूपमा अनिवार्य छ।
+      <div class="u-inline-style-33">
+         <em>कानुनी न्यूनतम तलब सम्बन्धी जानकारी:</em> रोमानियाको श्रम कानुन अनुसार (जुलाई २०२६ बाट लागु) पूर्ण-समय काम (हप्ताको ४० घण्टा / महिनाको १६८ घण्टा) को वैधानिक न्यूनतम कुल तलब <strong>४,३२५ RON</strong> हो। ओभरटाइम काम गर्दा साधारण दिनमा कम्तीमा <strong>+७५%</strong> र सप्ताहान्त वा सार्वजनिक बिदाको दिन कम्तीमा <strong>+१००%</strong> थप भुक्तानी कानुनी रूपमा अनिवार्य छ।
       </div>
     </div>
   </section>
@@ -386,7 +386,7 @@
   <section class="job-portals-section" id="find-job">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">🔍 रोमानियामा सुरक्षित काम कसरी खोज्ने?</h2>
+        <h2 class="section-title"> रोमानियामा सुरक्षित काम कसरी खोज्ने?</h2>
         <p class="section-sub">प्रमाणित रोमानियाली रोजगार पोर्टलहरू, आधिकारिक युरोपेली जब बैंक र ठगीबाट बच्ने सुरक्षित प्रक्रिया।</p>
       </div>
 
@@ -398,7 +398,7 @@
           </div>
           <p class="portal-desc">१६,००० भन्दा बढी सक्रिय रिक्त पदहरू भएको रोमानियाको सबैभन्दा ठूलो रोजगार पोर्टल। अंग्रेजी खोजी फिल्टर, "Fără experiență" (अनुभव नचाहिने) र विदेशी कामदारका लागि उपयुक्त अवसरहरू।</p>
           <a href="https://www.ejobs.ro" target="_blank" rel="noopener nofollow" class="portal-link-btn">
-            eJobs.ro खोल्नुहोस् ↗
+            eJobs.ro खोल्नुहोस्
           </a>
         </div>
 
@@ -409,7 +409,7 @@
           </div>
           <p class="portal-desc">निर्माण, वेयरहाउस, लजिस्टिक र होटल क्षेत्रका लागि प्रत्यक्ष कम्पनीहरूसँग सम्पर्क हुने प्रमुख प्लेटफर्म। अन्तर्राष्ट्रिय आवेदकहरूका लागि विशेष खोजी सुविधा उपलब्ध छ।</p>
           <a href="https://www.bestjobs.eu" target="_blank" rel="noopener nofollow" class="portal-link-btn">
-            BestJobs.eu खोल्नुहोस् ↗
+            BestJobs.eu खोल्नुहोस्
           </a>
         </div>
 
@@ -420,7 +420,7 @@
           </div>
           <p class="portal-desc">युरोपेली आयोगको आधिकारिक रोजगार सञ्जाल। EURES मा सूचीकृत कम्पनीहरू कानुनी रूपमा प्रमाणित हुन्छन् र आधिकारिक वर्क परमिट (Aviz de Muncă) जारी गर्न अधिकृत हुन्छन्।</p>
           <a href="https://ec.europa.eu/eures" target="_blank" rel="noopener nofollow" class="portal-link-btn">
-            EURES पोर्टल खोल्नुहोस् ↗
+            EURES पोर्टल खोल्नुहोस्
           </a>
         </div>
       </div>
@@ -428,16 +428,16 @@
       <!-- Scam Prevention Checklist -->
       <div class="scam-verify-card">
         <h3 class="scam-verify-title">
-          <span>🛡️</span>
+          <span></span>
           <span>नेपाली कामदारका लागि वैदेशिक रोजगार विभाग (DOFE) र म्यानपावर प्रमाणीकरणका ४ चरण</span>
         </h3>
-        <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.55;">
+        <p class="u-inline-style-34">
           कुनै पनि व्यक्ति वा एजेन्टलाई अग्रिम रकम बुझाउनु अघि यी ४ चरण अनिवार्य रूपमा जाँच गर्नुहोस्:
         </p>
         <div class="scam-verify-steps">
           <div class="scam-step-item">
             <span class="scam-step-num">१</span>
-            <div><strong>लट नम्बर (LT Number) जाँच गर्नुहोस्:</strong> वैदेशिक रोजगार विभागको आधिकारिक पोर्टल (<a href="https://dofe.gov.np" target="_blank" rel="noopener" style="text-decoration:underline;">dofe.gov.np</a>) मा गएर लट नम्बर सक्रिय र प्रमाणित छ वा छैन हेर्नुहोस्।</div>
+            <div><strong>लट नम्बर (LT Number) जाँच गर्नुहोस्:</strong> वैदेशिक रोजगार विभागको आधिकारिक पोर्टल (<a href="https://dofe.gov.np" target="_blank" rel="noopener" class="u-inline-style-07">dofe.gov.np</a>) मा गएर लट नम्बर सक्रिय र प्रमाणित छ वा छैन हेर्नुहोस्।</div>
           </div>
           <div class="scam-step-item">
             <span class="scam-step-num">२</span>
@@ -460,14 +460,14 @@
   <section class="cost-living-section" id="cost-of-living">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">💰 रोमानियामा जीवनयापनको यथार्थ लागत</h2>
+        <h2 class="section-title"> रोमानियामा जीवनयापनको यथार्थ लागत</h2>
         <p class="section-sub">मासिक खर्चको वास्तविक विवरण ताकि तपाईंले नेपालमा आफ्नो परिवारलाई कति पैसा पठाउन सक्नुहुन्छ भन्ने यथार्थ हिसाब गर्न सक्नुहोस्।</p>
       </div>
 
       <div class="cost-grid">
         <div class="cost-card">
           <div class="cost-header">
-            <h3 class="cost-title"><span>🏠</span> <span>कोठा तथा आवास (Accommodation)</span></h3>
+            <h3 class="cost-title"><span></span> <span>कोठा तथा आवास (Accommodation)</span></h3>
             <span class="badge badge-cheap">साझा कोठा</span>
           </div>
           <div class="cost-amount">६०० – १,००० RON</div>
@@ -476,7 +476,7 @@
 
         <div class="cost-card">
           <div class="cost-header">
-            <h3 class="cost-title"><span>🍽️</span> <span>खाना तथा खाद्यान्न (Groceries)</span></h3>
+            <h3 class="cost-title"><span></span> <span>खाना तथा खाद्यान्न (Groceries)</span></h3>
             <span class="badge badge-fast">कोठामा पकाउँदा</span>
           </div>
           <div class="cost-amount">७५० – १,१०० RON</div>
@@ -485,7 +485,7 @@
 
         <div class="cost-card">
           <div class="cost-header">
-            <h3 class="cost-title"><span>💡</span> <span>पानी, बत्ती, ग्यास (Întreținere)</span></h3>
+            <h3 class="cost-title"><span></span> <span>पानी, बत्ती, ग्यास (Întreținere)</span></h3>
             <span class="badge">प्रति व्यक्ति</span>
           </div>
           <div class="cost-amount">१५० – ३०० RON</div>
@@ -494,7 +494,7 @@
 
         <div class="cost-card">
           <div class="cost-header">
-            <h3 class="cost-title"><span>🚌</span> <span>सार्वजनिक यातायात (Transport)</span></h3>
+            <h3 class="cost-title"><span></span> <span>सार्वजनिक यातायात (Transport)</span></h3>
             <span class="badge badge-best">मासिक पास</span>
           </div>
           <div class="cost-amount">८० – १४० RON</div>
@@ -503,7 +503,7 @@
 
         <div class="cost-card">
           <div class="cost-header">
-            <h3 class="cost-title"><span>📱</span> <span>मोबाइल सिम र ५G डाटा</span></h3>
+            <h3 class="cost-title"><span></span> <span>मोबाइल सिम र ५G डाटा</span></h3>
             <span class="badge badge-cheap">प्रिपेड कार्टेला</span>
           </div>
           <div class="cost-amount">२५ – ४५ RON</div>
@@ -512,7 +512,7 @@
 
         <div class="cost-card">
           <div class="cost-header">
-            <h3 class="cost-title"><span>🛒</span> <span>व्यक्तिगत तथा सरसफाइ खर्च</span></h3>
+            <h3 class="cost-title"><span></span> <span>व्यक्तिगत तथा सरसफाइ खर्च</span></h3>
             <span class="badge">मासिक</span>
           </div>
           <div class="cost-amount">१५० – २५० RON</div>
@@ -523,7 +523,7 @@
       <!-- Savings Potential Banner -->
       <div class="savings-banner">
         <h3 class="savings-banner-title">
-          <span>💵</span>
+          <span></span>
           <span>साथी बचत मानक: तपाईंले मासिक कति रकम नेपाल पठाउन सक्नुहुन्छ?</span>
         </h3>
         <p class="savings-banner-text">
@@ -550,7 +550,7 @@
   <section class="faq-section" id="faq">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">❓ बारम्बार सोधिने प्रश्नहरू (FAQ)</h2>
+        <h2 class="section-title"> बारम्बार सोधिने प्रश्नहरू (FAQ)</h2>
         <p class="section-sub">रोमानियामा कानुनी काम, तलब, ओभरटाइम, कर कट्टी र जीवनयापनबारे नेपाली कामदारहरूले सबैभन्दा धेरै सोध्ने प्रश्नहरूको भरपर्दो जवाफ।</p>
       </div>
 
@@ -558,7 +558,7 @@
         <details class="faq-item" open>
           <summary class="faq-question">
             <span>Romania मा नेपाली कामदारको हात पर्ने खुद तलब (Net Salary) कति हुन्छ?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>सामान्य वा अदक्ष कामदार (फ्याक्ट्री, प्याकिङ, क्लिनर, किचन हेल्पर) को सुरुवाती हात पर्ने खुद तलब मासिक <strong>२,६०० देखि ३,५०० RON</strong> (लगभग <strong>रु. ८०,००० – १,०८,००० NPR</strong>) हुन्छ। दक्ष कामदार (सिकर्मी, मेसन, इलेक्ट्रिसियन, लोडर, फोर्कलिफ्ट चालक) को हकमा <strong>४,००० देखि ५,२००+ RON</strong> (लगभग <strong>रु. १,२५,००० – १,६०,०००+ NPR</strong>) सम्म हुन्छ।</p>
@@ -569,7 +569,7 @@
         <details class="faq-item">
           <summary class="faq-question">
             <span>Romania मा overtime को कानुनी दर कति छ?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>रोमानियाको श्रम कानुन (<em>Codul Muncii</em>) अनुसार हप्तामा ४० घण्टा (दैनिक ८ घण्टा) पूर्ण समय काम हुन्छ। अतिरिक्त काम गर्दा निम्नानुसार थप भुक्तानी अनिवार्य छ:</p>
@@ -584,7 +584,7 @@
         <details class="faq-item">
           <summary class="faq-question">
             <span>Romania मा तलबबाट कति प्रतिशत कर र सामाजिक सुरक्षा कट्टी हुन्छ?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>रोमानियामा कुल तलब (Gross) बाट जम्मा करिब ३५% देखि ४२% सम्म कानुनी कट्टी हुन्छ:</p>
@@ -600,7 +600,7 @@
         <details class="faq-item">
           <summary class="faq-question">
             <span>RON देखि NPR विनिमय दर कति छ र पैसा पठाउने सबैभन्दा राम्रो माध्यम कुन हो?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>हालको मध्य-बजार विनिमय दर करिब <strong>१ RON ≈ ३१.० – ३१.२ NPR</strong> (र १ EUR ≈ ५.० RON) रहेको छ। नेपाल पैसा पठाउँदा सडकका नगद काउन्टरभन्दा Wise, Remitly जस्ता डिजिटल सेवा वा सिधै बैंक ट्रान्सफर प्रयोग गर्दा राम्रो विनिमय दर र कम सेवा शुल्क लाग्छ।</p>
@@ -611,7 +611,7 @@
         <details class="faq-item">
           <summary class="faq-question">
             <span>Romania जान एजेन्ट वा म्यानपावरलाई कति रकम तिर्नु वैध मानिन्छ?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>नेपाल सरकार (वैदेशिक रोजगार विभाग - DOFE) को नियम अनुसार म्यानपावरले मनपरी शुल्क लिन पाउँदैनन्। स्वास्थ्य परीक्षण, बीमा, दूतावास भिसा शुल्क, कल्याणकारी कोष, पूर्व-प्रस्थान अभिमुखीकरण र हवाई टिकट सहित सामान्यतया <strong>रु. २,००,००० देखि ३,५०,००० सम्म</strong> खर्च हुनु स्वाभाविक मानिन्छ।</p>
@@ -622,7 +622,7 @@
         <details class="faq-item">
           <summary class="faq-question">
             <span>नेपालबाट रोमानियाको भिसा लाग्न र उड्न कति समय लाग्छ?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>सम्पूर्ण कानुनी प्रक्रिया सम्पन्न हुन सामान्यतया <strong>४ देखि ६ महिना</strong> लाग्छ:</p>
@@ -638,7 +638,7 @@
         <details class="faq-item">
           <summary class="faq-question">
             <span>रोमानियामा कुन कुन कामको माग र कोटा सबैभन्दा धेरै छ?</span>
-            <span class="faq-icon-chevron" aria-hidden="true">▼</span>
+            <span class="faq-icon-chevron" aria-hidden="true"></span>
           </summary>
           <div class="faq-answer">
             <p>रोमानिया सरकारले विदेशी कामदारका लागि सबैभन्दा धेरै वर्क परमिट जारी गर्ने प्रमुख क्षेत्रहरू:</p>
@@ -655,7 +655,7 @@
 
       <div class="faq-cta-box">
         <p class="faq-cta-text">यहाँ नसमेटिएको कुनै जिज्ञासा छ? हाम्रो नयाँ आगन्तुक चेकलिस्ट हेर्नुहोस् वा रोमानियामा रहेका नेपाली समुदायसँग जोडिनुहोस्।</p>
-        <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+        <div class="u-inline-style-35">
           <a href="/ne/start-here/" class="btn btn-primary">नयाँ आगन्तुक चेकलिस्ट खोल्नुहोस् →</a>
           <a href="/ne/community/" class="btn btn-secondary">समुदाय केन्द्रमा जानुहोस्</a>
         </div>
@@ -667,14 +667,14 @@
   <section class="container">
     <div class="action-cards">
       <div class="action-card">
-        <div class="action-card-icon">🧳</div>
+        <div class="action-card-icon"></div>
         <h2 class="action-card-title">रोमानियामा नयाँ हुनुहुन्छ? यहाँ सुरु गर्नुहोस्</h2>
         <p class="action-card-desc">पहिलो ३० दिनका लागि चाहिने सबै विवरण: विमानस्थल आगमन, आवासीय अनुमति पत्र, सिम कार्ड, बैंक खाता र दलालको ठगीबाट जोगिने उपाय।</p>
         <a href="/ne/start-here/" class="btn btn-primary">नयाँ आगन्तुक चेकलिस्ट खोल्नुहोस् →</a>
       </div>
 
       <div class="action-card">
-        <div class="action-card-icon">💸</div>
+        <div class="action-card-icon"></div>
         <h2 class="action-card-title">नेपाल पैसा पठाउनुहोस् (RON → NPR)</h2>
         <p class="action-card-desc">प्रत्यक्ष विनिमय दर ट्र्याकर, शुल्क क्यालकुलेटर र निष्पक्ष प्रदायक तुलना ताकि तपाईंको परिवारले बढी रकम प्राप्त गरोस्।</p>
         <a href="/ne/send-money/" class="btn btn-primary">हस्तान्तरण सेवाहरू तुलना गर्नुहोस् →</a>
@@ -692,32 +692,32 @@
 
       <div class="widget-embed-frame">
         <!-- Embedded Rate Card & Converter from our widget -->
-        <div class="card" style="margin-bottom:1rem;">
-          <div class="rate-label" style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:0.35rem">हालको मध्य-बजार विनिमय दर (BNR)</div>
-          <div class="rate-value" style="font-size:2.35rem; font-weight:900; color:var(--text); line-height:1">
+        <div class="card u-inline-style-36">
+          <div class="rate-label u-inline-style-37">हालको मध्य-बजार विनिमय दर (BNR)</div>
+          <div class="rate-value u-inline-style-38">
             <span>१ RON = </span>
             <span id="home-rate-val">31.16</span>
-            <span style="font-size:1.1rem; color:var(--text-muted)"> NPR</span>
+            <span class="u-inline-style-39"> NPR</span>
           </div>
-          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem">
+          <div class="u-inline-style-40">
             दिनमा दुई पटक open.er-api.com बाट अपडेट हुने • सन्दर्भ दर मात्र
           </div>
         </div>
 
         <div class="card">
-          <div style="font-size:0.95rem; font-weight:800; margin-bottom:0.75rem; display:flex; align-items:center; gap:0.4rem;">
-            <span>💱</span>
+          <div class="u-inline-style-41">
+            <span></span>
             <span>तत्काल क्यालकुलेटर (RON → NPR)</span>
           </div>
-          <div style="display:flex; gap:0.5rem; align-items:center;">
-            <div style="flex:1">
-              <label for="home-calc-ron" style="font-size:0.75rem; font-weight:800; color:var(--text-label); text-transform:uppercase; letter-spacing:0.04em;">पठाउने रकम (RON)</label>
-              <input type="number" id="home-calc-ron" value="500" class="newsletter-input" style="width:100%; font-size:1.15rem; font-weight:800;" />
+          <div class="u-inline-style-42">
+            <div class="u-inline-style-43">
+              <label for="home-calc-ron" class="u-inline-style-44">पठाउने रकम (RON)</label>
+              <input type="number" id="home-calc-ron" value="500" class="newsletter-input u-inline-style-45" />
             </div>
-            <div style="font-size:1.4rem; color:var(--accent); padding-top:1.2rem; font-weight:700;">➔</div>
-            <div style="flex:1">
-              <span style="font-size:0.75rem; font-weight:800; color:var(--text-label); text-transform:uppercase; letter-spacing:0.04em; display:block;">नेपालमा पाउने (NPR)</span>
-              <div id="home-calc-res" style="background:var(--bg-card-subtle); padding:0.65rem 0.8rem; border-radius:var(--radius-sm); font-size:1.2rem; font-weight:900; color:var(--up); border:1.5px solid var(--border); min-height:50px; display:flex; align-items:center;">
+            <div class="u-inline-style-46">➔</div>
+            <div class="u-inline-style-43">
+              <span class="u-inline-style-47">नेपालमा पाउने (NPR)</span>
+              <div id="home-calc-res" class="u-inline-style-48">
                 15,582 NPR
               </div>
             </div>
@@ -730,8 +730,8 @@
             <button type="button" class="quick-preset-btn" data-val="1000">1,000 RON</button>
             <button type="button" class="quick-preset-btn" data-val="2000">2,000 RON</button>
           </div>
-          <div style="margin-top:1.15rem; text-align:center;">
-            <a href="/ne/send-money/" class="btn btn-secondary" style="width:100%">
+          <div class="u-inline-style-49">
+            <a href="/ne/send-money/" class="btn btn-secondary u-inline-style-50">
               सबै प्रदायकहरूको वास्तविक शुल्क तुलना गर्नुहोस् →
             </a>
           </div>
@@ -741,13 +741,13 @@
   </section>
 
   <!-- Popular Guides Section -->
-  <section class="container" style="padding: 2.5rem 0 1rem;">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1.25rem;">
+  <section class="container u-inline-style-51">
+    <div class="u-inline-style-52">
       <div>
         <h2 class="section-title">रोमानियामा जीवनका लागि आवश्यक गाइडहरू</h2>
         <p class="section-sub">करार सम्झौता, स्वास्थ्य उपचार, आवासीय अनुमति र दैनिक जीवनको सरल र स्पष्ट जानकारी।</p>
       </div>
-      <a href="/ne/start-here/" style="font-weight:700; font-size:0.9rem; display:none;">सबै गाइडहरू हेर्नुहोस् →</a>
+      <a href="/ne/start-here/" class="u-inline-style-53">सबै गाइडहरू हेर्नुहोस् →</a>
     </div>
 
     <div class="guides-grid">
@@ -757,8 +757,8 @@
           <h3 class="guide-card-title">Banking &amp; Prepaid SIM Cards in Romania: A Guide for Expats</h3>
           <p class="guide-card-desc">How to open a Romanian bank account, get your RON IBAN for salary, choose the best prepaid mobile SIM card, and send money to Nepal safely.</p>
           <div class="guide-card-meta">
-            <span>📅 2026-11-19</span>
-            <span style="font-weight:700; color:var(--accent);">Read →</span>
+            <span> 2026-11-19</span>
+            <span class="u-inline-style-54">Read →</span>
           </div>
         </a>
       
@@ -767,8 +767,8 @@
           <h3 class="guide-card-title">First Week in Romania Checklist for Nepalese Workers</h3>
           <p class="guide-card-desc">A step-by-step checklist for your first 7 days in Romania: airport arrival, company accommodation, SIM cards, work registration, and rights.</p>
           <div class="guide-card-meta">
-            <span>📅 2026-11-19</span>
-            <span style="font-weight:700; color:var(--accent);">Read →</span>
+            <span> 2026-11-19</span>
+            <span class="u-inline-style-54">Read →</span>
           </div>
         </a>
       
@@ -777,8 +777,8 @@
           <h3 class="guide-card-title">Health Insurance &amp; Seeing a Doctor in Romania (CNAS &amp; Healthcare)</h3>
           <p class="guide-card-desc">How Romanian public health insurance works for foreign workers: registering with a family doctor (medic de familie), emergency room visits (UPU), and sick leave.</p>
           <div class="guide-card-meta">
-            <span>📅 2026-11-19</span>
-            <span style="font-weight:700; color:var(--accent);">Read →</span>
+            <span> 2026-11-19</span>
+            <span class="u-inline-style-54">Read →</span>
           </div>
         </a>
       
@@ -787,8 +787,8 @@
           <h3 class="guide-card-title">Housing &amp; Renting a Room in Romania: What Workers Must Know</h3>
           <p class="guide-card-desc">A complete guide to employer housing standards, renting a private apartment or shared room, ANAF lease contracts, utility bills, and IGI residence registration.</p>
           <div class="guide-card-meta">
-            <span>📅 2026-11-19</span>
-            <span style="font-weight:700; color:var(--accent);">Read →</span>
+            <span> 2026-11-19</span>
+            <span class="u-inline-style-54">Read →</span>
           </div>
         </a>
       
@@ -797,8 +797,8 @@
           <h3 class="guide-card-title">Taxes, Employment Contracts &amp; Payslip Basics in Romania</h3>
           <p class="guide-card-desc">Understand your Romanian work contract (CIM), payslip (fluturaș de salariu), gross vs net salary calculations, social security deductions, and labor rights.</p>
           <div class="guide-card-meta">
-            <span>📅 2026-11-19</span>
-            <span style="font-weight:700; color:var(--accent);">Read →</span>
+            <span> 2026-11-19</span>
+            <span class="u-inline-style-54">Read →</span>
           </div>
         </a>
       
@@ -807,8 +807,8 @@
           <h3 class="guide-card-title">Useful Romanian Phrases for Nepalese Workers (Kitchen, Hotel, Shop, Offices)</h3>
           <p class="guide-card-desc">Practical Romanian phrases and workplace vocabulary with English and Nepali explanations for restaurant kitchens, hotels, construction sites, and public offices.</p>
           <div class="guide-card-meta">
-            <span>📅 2026-11-19</span>
-            <span style="font-weight:700; color:var(--accent);">Read →</span>
+            <span> 2026-11-19</span>
+            <span class="u-inline-style-54">Read →</span>
           </div>
         </a>
       
@@ -837,7 +837,7 @@
           <span>
             म मासिक जानकारीमूलक अपडेटहरू प्राप्त गर्न सहमत छु। म जुनसुकै बेला सदस्यता रद्द गर्न सक्छु। 
             हामी तपाईंको गोपनीयताको सम्मान गर्छौं। हाम्रो 
-            <a href="/ne/privacy/" style="text-decoration:underline">गोपनीयता नीति पढ्नुहोस्</a>.
+            <a href="/ne/privacy/" class="u-inline-style-08">गोपनीयता नीति पढ्नुहोस्</a>.
           </span>
         </label>
         
@@ -972,11 +972,11 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div class="brand" style="margin-bottom:0.75rem">
+          <div class="brand u-inline-style-04">
             <span class="brand-flag">🇷🇴 🇳🇵</span>
             <span>साथी रोमानिया</span>
           </div>
-          <p style="color:var(--text-muted); font-size:0.88rem; max-width:380px; line-height:1.6">
+          <p class="u-inline-style-05">
             साथी रोमानिया रोमानियामा रहेका नेपाली समुदायलाई सही, पहुँचयोग्य र व्यावहारिक जानकारीले सशक्त बनाउन सिर्जना गरिएको एक गैर-व्यावसायिक सूचना केन्द्र हो।
           </p>
         </div>
@@ -997,7 +997,7 @@
             <li><a href="/ne/privacy/">Privacy Policy</a></li>
             <li><a href="/ne/cookies/">Cookie Policy</a></li>
             <li><a href="/ne/terms/">Terms & Disclaimer</a></li>
-            <li><span style="color:var(--text-muted); font-size:0.8rem">contact@sathi-romania.example</span></li>
+            <li><span class="u-inline-style-06">contact@sathi-romania.example</span></li>
           </ul>
         </div>
       </div>
@@ -1008,7 +1008,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© २०२६ साथी रोमानिया। समुदायको सेवामा समर्पित।</p>
+        <p> २०२६ साथी रोमानिया। समुदायको सेवामा समर्पित।</p>
       </div>
     </div>
   </footer>

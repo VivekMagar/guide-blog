@@ -61,23 +61,23 @@ function initMobileBottomNav() {
 
   bar.innerHTML = [
     '<a href="' + homeUrl + '" class="sathi-bottom-tab' + (isHome ? ' active' : '') + '">',
-    '  <span class="tab-icon">🏠</span>',
+    '  <span class="tab-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>',
     '  <span>' + labels.home + '</span>',
     '</a>',
     '<a href="' + startUrl + '" class="sathi-bottom-tab' + (isStart ? ' active' : '') + '">',
-    '  <span class="tab-icon">🧳</span>',
+    '  <span class="tab-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg></span>',
     '  <span>' + labels.start + '</span>',
     '</a>',
     '<a href="' + sendUrl + '" class="sathi-bottom-tab' + (isSend ? ' active' : '') + '">',
-    '  <span class="tab-icon">💸</span>',
+    '  <span class="tab-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/><path d="M4 5v14"/></svg></span>',
     '  <span>' + labels.send + '</span>',
     '</a>',
     '<a href="' + blogUrl + '" class="sathi-bottom-tab' + (isBlog ? ' active' : '') + '">',
-    '  <span class="tab-icon">📖</span>',
+    '  <span class="tab-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5V22"/><path d="M8 7h8M8 11h8"/></svg></span>',
     '  <span>' + labels.guides + '</span>',
     '</a>',
     '<a href="' + communityUrl + '" class="sathi-bottom-tab' + (isCommunity ? ' active' : '') + '">',
-    '  <span class="tab-icon">🆘</span>',
+    '  <span class="tab-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.6 1.3c-.9 1.2-2.2 1.3-2.2 3"/><path d="M12 17h.01"/></svg></span>',
     '  <span>' + labels.help + '</span>',
     '</a>'
   ].join('\n');
@@ -176,7 +176,7 @@ function updateThemeIcon(theme) {
   var isDark = theme === 'dark';
   
   icons.forEach(function(icon) {
-    icon.textContent = isDark ? '☀️' : '🌙';
+    icon.textContent = isDark ? '☼' : '◐';
   });
   btns.forEach(function(btn) {
     btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');

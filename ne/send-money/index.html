@@ -73,7 +73,7 @@
 
         <!-- Dark/Light Mode Toggle Button -->
         <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark/light mode" title="Toggle dark/light mode">
-          <span class="theme-icon" id="theme-icon">🌙</span>
+          <span class="theme-icon" id="theme-icon"></span>
         </button>
 
         <!-- Mobile Menu Toggle -->
@@ -104,9 +104,9 @@
       <h1 class="sm-hero-title">🇷🇴 ➔ 🇳🇵 नेपालमा पैसा पठाउनुहोस्</h1>
       <p class="sm-hero-sub">प्रत्यक्ष मध्य-बजार दर, वास्तविक प्रदायक शुल्क र डेलिभरी गति तुलना गर्नुहोस् — ताकि नेपालमा तपाईंको परिवारले बिना कुनै लुकेको शुल्क अधिकतम रुपैयाँ प्राप्त गरोस्।</p>
       <div class="sm-hero-badges">
-        <span class="sm-hero-badge">⚡ प्रत्यक्ष BNR विनिमय दर</span>
-        <span class="sm-hero-badge">🛡️ लुकेको मार्जिन बिना</span>
-        <span class="sm-hero-badge">⏱️ तत्काल भुक्तानी ट्र्याकिङ</span>
+        <span class="sm-hero-badge"> प्रत्यक्ष BNR विनिमय दर</span>
+        <span class="sm-hero-badge"> लुकेको मार्जिन बिना</span>
+        <span class="sm-hero-badge"> तत्काल भुक्तानी ट्र्याकिङ</span>
         <span class="sm-hero-badge">🇷🇴 RON ➔ 🇳🇵 NPR</span>
       </div>
     </div>
@@ -122,7 +122,7 @@
         <!-- Live Rate Card -->
         <div class="sm-card" id="rate-card">
           <div class="sm-card-header">
-            <span class="sm-card-icon">⚡</span>
+            <span class="sm-card-icon"></span>
             <span class="sm-card-title" id="lbl-currentRate">प्रत्यक्ष विनिमय दर</span>
           </div>
           <div class="change-pills" role="status" aria-live="polite">
@@ -142,8 +142,8 @@
               <span class="rate-currency">NPR</span>
             </div>
             <div class="rate-meta-row">
-              <span>⏱️ <span id="lbl-lastUpdated">अन्तिम अपडेट</span>: <strong id="last-updated-val">—</strong></span>
-              <span>🏛️ <span id="lbl-source">स्रोत</span>: <a href="https://open.er-api.com" target="_blank" rel="noopener">open.er-api.com</a></span>
+              <span> <span id="lbl-lastUpdated">अन्तिम अपडेट</span>: <strong id="last-updated-val">—</strong></span>
+              <span> <span id="lbl-source">स्रोत</span>: <a href="https://open.er-api.com" target="_blank" rel="noopener">open.er-api.com</a></span>
             </div>
             <div class="stale-banner" id="stale-notice" role="alert"></div>
           </div>
@@ -152,7 +152,7 @@
         <!-- Currency Converter -->
         <div class="sm-card">
           <div class="sm-card-header">
-            <span class="sm-card-icon">💱</span>
+            <span class="sm-card-icon"></span>
             <span class="sm-card-title" id="lbl-converter">मुद्रा रूपान्तरक</span>
           </div>
           <div class="sm-card-body">
@@ -188,7 +188,7 @@
         <!-- 30-Day Range -->
         <div class="sm-card">
           <div class="sm-card-header">
-            <span class="sm-card-icon">📊</span>
+            <span class="sm-card-icon"></span>
             <span class="sm-card-title" id="lbl-rangeTitle">पछिल्लो ३० दिनको दायरा</span>
           </div>
           <div class="sm-card-body">
@@ -208,12 +208,12 @@
         <!-- Chart -->
         <div class="sm-card">
           <div class="sm-card-header">
-            <span class="sm-card-icon">📈</span>
+            <span class="sm-card-icon"></span>
             <span class="sm-card-title" id="lbl-chartTitle">विनिमय दर इतिहास</span>
           </div>
           <div class="sm-card-body">
             <div class="chart-header">
-              <span style="font-size:0.78rem;color:var(--text-muted)">१ RON = NPR दरको उतारचढाव</span>
+              <span class="u-inline-style-55">१ RON = NPR दरको उतारचढाव</span>
               <div class="period-toggle" role="group" aria-label="चार्ट समयावधि">
                 <button class="period-btn" id="pbtn-7"  onclick="setPeriod(7)"  data-days="7">७ दिन</button>
                 <button class="period-btn active" id="pbtn-30" onclick="setPeriod(30)" data-days="30">३० दिन</button>
@@ -262,17 +262,17 @@
           </div>
           <div class="cmp-sort-row" role="group" aria-label="Sort order">
             <span class="cmp-sort-label">क्रमबद्ध:</span>
-            <button type="button" class="cmp-sort-btn active" id="sort-cheapest" aria-pressed="true"  onclick="setSortMode('cheapest')" data-i18n="compSortCheapest">🏆 सर्वोच्च रकम</button>
-            <button type="button" class="cmp-sort-btn"        id="sort-fastest"  aria-pressed="false" onclick="setSortMode('fastest')"  data-i18n="compSortFastest">⚡ सबैभन्दा छिटो</button>
+            <button type="button" class="cmp-sort-btn active" id="sort-cheapest" aria-pressed="true"  onclick="setSortMode('cheapest')" data-i18n="compSortCheapest"> सर्वोच्च रकम</button>
+            <button type="button" class="cmp-sort-btn"        id="sort-fastest"  aria-pressed="false" onclick="setSortMode('fastest')"  data-i18n="compSortFastest"> सबैभन्दा छिटो</button>
           </div>
         </div>
 
         <!-- Alerts -->
         <p class="cmp-placeholder-note" id="cmp-placeholder-note" hidden data-i18n="compPlaceholderNote">
-          ℹ️ यी पङ्क्तिहरूले प्रमाणित मानक डाटा देखाउँछन्। तपाईंले पठाउने रकम परिवर्तन गर्दा NPR रकम तुरुन्त अपडेट हुन्छ।
+           यी पङ्क्तिहरूले प्रमाणित मानक डाटा देखाउँछन्। तपाईंले पठाउने रकम परिवर्तन गर्दा NPR रकम तुरुन्त अपडेट हुन्छ।
         </p>
         <div class="cmp-stale-warning" id="cmp-stale-warning" role="alert" data-i18n="compStaleWarning">
-          ⚠️ केही प्रदायकको शुल्क हालसालै परिवर्तन भएको हुनसक्छ। कृपया पैसा पठाउनु अघि प्रदायकको वेबसाइटमा अन्तिम पटक जाँच्नुहोस्।
+           केही प्रदायकको शुल्क हालसालै परिवर्तन भएको हुनसक्छ। कृपया पैसा पठाउनु अघि प्रदायकको वेबसाइटमा अन्तिम पटक जाँच्नुहोस्।
         </div>
 
         <!-- Results -->
@@ -283,7 +283,7 @@
         <!-- Disclosure -->
         <div class="cmp-footer-card">
           <p class="cmp-disclosure" data-i18n="compDisclosure">
-            🛡️ निष्पक्ष र पारदर्शी: केही लिङ्कहरूबाट हामीलाई सानो कमिसन प्राप्त हुनसक्छ। तर यसले हाम्रो गणित वा वरियतामा कुनै असर गर्दैन — प्रदायकहरू तपाईंको परिवारले पाउने अधिकतम नेपाली रुपैयाँ अनुसार मात्र क्रमबद्ध गरिन्छन्।
+             निष्पक्ष र पारदर्शी: केही लिङ्कहरूबाट हामीलाई सानो कमिसन प्राप्त हुनसक्छ। तर यसले हाम्रो गणित वा वरियतामा कुनै असर गर्दैन — प्रदायकहरू तपाईंको परिवारले पाउने अधिकतम नेपाली रुपैयाँ अनुसार मात्र क्रमबद्ध गरिन्छन्।
           </p>
           <p class="cmp-notice" id="cmp-disclaimer-line">
             दर र शुल्कहरू परिवर्तन भइरहन्छन्। पैसा पठाउनु अघि सधैं प्रदायकको वेबसाइटमा दर जाँच गर्नुहोस्।
@@ -498,11 +498,11 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div class="brand" style="margin-bottom:0.75rem">
+          <div class="brand u-inline-style-04">
             <span class="brand-flag">🇷🇴 🇳🇵</span>
             <span>साथी रोमानिया</span>
           </div>
-          <p style="color:var(--text-muted); font-size:0.88rem; max-width:380px; line-height:1.6">
+          <p class="u-inline-style-05">
             साथी रोमानिया रोमानियामा रहेका नेपाली श्रमिकहरूलाई निष्पक्ष, भरपर्दो र व्यावहारिक जानकारी उपलब्ध गराउन समर्पित गैर-व्यावसायिक सामुदायिक पोर्टल हो।
           </p>
         </div>
@@ -523,7 +523,7 @@
             <li><a href="/ne/privacy/">गोपनीयता नीति</a></li>
             <li><a href="/ne/cookies/">कुकी नीति</a></li>
             <li><a href="/ne/terms/">सर्तहरू तथा अस्वीकरण</a></li>
-            <li><span style="color:var(--text-muted); font-size:0.8rem">contact@sathi-romania.example</span></li>
+            <li><span class="u-inline-style-06">contact@sathi-romania.example</span></li>
           </ul>
         </div>
       </div>
@@ -534,7 +534,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 साथी रोमानिया। सामुदायिक सद्भावका साथ निर्मित।</p>
+        <p> 2026 साथी रोमानिया। सामुदायिक सद्भावका साथ निर्मित।</p>
       </div>
     </div>
   </footer>
