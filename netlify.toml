@@ -1,5 +1,5 @@
 [build]
-  command = "npx --yes pagefind --site . --output-subdir pagefind"
+  command = "npx --yes pagefind@1.6.0 --site . --output-subdir pagefind"
   publish = "."
 
 [functions]
