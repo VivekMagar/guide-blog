@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initMobileBottomNav();
   initTheme();
   initLanguageSwitch();
+  initLanguagePreference();
   initChecklists();
   initQuickPresets();
   initNewsletter();
@@ -174,13 +175,17 @@ function updateThemeIcon(theme) {
   var icons = document.querySelectorAll('.theme-icon');
   var btns = document.querySelectorAll('.theme-toggle-btn');
   var isDark = theme === 'dark';
+  var isNepali = document.documentElement.lang === 'ne';
   
   icons.forEach(function(icon) {
     icon.textContent = isDark ? '☼' : '◐';
   });
   btns.forEach(function(btn) {
-    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-    btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    var label = isNepali
+      ? (isDark ? 'उज्यालो थिम खोल्नुहोस्' : 'अँध्यारो थिम खोल्नुहोस्')
+      : (isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
   });
 }
 
@@ -223,18 +228,7 @@ function initLanguageSwitch() {
     btn.addEventListener('click', function(e) {
       var targetLang = btn.getAttribute('data-lang') || btn.getAttribute('lang');
       if (!targetLang) return;
-      try { localStorage.setItem('sathi_lang', targetLang); } catch(err) {}
-
-      // If page supports in-place translation (e.g. widget), translate immediately
-      if (typeof setLang === 'function') {
-        e.preventDefault();
-        setLang(targetLang);
-        langButtons.forEach(function(b) {
-          var bLang = b.getAttribute('data-lang') || b.getAttribute('lang');
-          b.classList.toggle('active', bLang === targetLang);
-        });
-        return;
-      }
+      setLanguageChoice(targetLang);
 
       // If running via file:// protocol directly from desktop, adjust relative URL safely
       if (window.location.protocol === 'file:') {
@@ -252,6 +246,74 @@ function initLanguageSwitch() {
       }
     });
   });
+}
+
+function setLanguageChoice(choice) {
+  try {
+    localStorage.setItem('sathi_language_choice', choice);
+  } catch (e) {}
+}
+
+function getLanguageChoice() {
+  try {
+    var choice = localStorage.getItem('sathi_language_choice');
+    if (choice === 'en' || choice === 'ne' || choice === 'dismissed') return choice;
+
+    var legacyChoice = localStorage.getItem('sathi_lang');
+    if (legacyChoice === 'en' || legacyChoice === 'ne') {
+      localStorage.setItem('sathi_language_choice', legacyChoice);
+      localStorage.removeItem('sathi_lang');
+      return legacyChoice;
+    }
+  } catch (e) {}
+  return null;
+}
+
+function prefersNepali() {
+  var languages = navigator.languages && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || ''];
+  return languages.some(function(language) {
+    return /^ne(?:-|$)/i.test(language);
+  });
+}
+
+function initLanguagePreference() {
+  if (/(googlebot|bingbot|duckduckbot|baiduspider|yandexbot|sogou|exabot|facebookexternalhit|twitterbot)/i.test(navigator.userAgent || '')) {
+    return;
+  }
+
+  var choice = getLanguageChoice();
+  var path = window.location.pathname.toLowerCase();
+  if (choice === 'ne' && document.documentElement.lang === 'en' &&
+      (path === '/' || path === '/index.html')) {
+    window.location.replace('/ne/');
+    return;
+  }
+
+  if (document.documentElement.lang !== 'en' || choice || !prefersNepali()) return;
+
+  var banner = document.getElementById('language-suggestion');
+  if (!banner) return;
+
+  var nepaliLink = document.querySelector('.lang-btn[data-lang="ne"]');
+  var bannerLink = banner.querySelector('.language-suggestion-link');
+  if (bannerLink) bannerLink.href = nepaliLink ? nepaliLink.href : '/ne/';
+
+  banner.hidden = false;
+  if (bannerLink) {
+    bannerLink.addEventListener('click', function() {
+      setLanguageChoice('ne');
+    });
+  }
+
+  var dismissButton = banner.querySelector('.language-suggestion-dismiss');
+  if (dismissButton) {
+    dismissButton.addEventListener('click', function() {
+      setLanguageChoice('dismissed');
+      banner.hidden = true;
+    });
+  }
 }
 
 // ── Interactive Checklist with LocalStorage Persistence ────────────────────────
@@ -307,10 +369,12 @@ function initNewsletter() {
       var consentBox = form.querySelector('.newsletter-consent input');
       var statusBox = form.querySelector('.newsletter-status');
       var btn = form.querySelector('button[type="submit"]');
+      var isNepali = document.documentElement.lang === 'ne';
 
       if (!emailInput || !emailInput.value.includes('@') || (consentBox && !consentBox.checked)) {
         if (statusBox) {
-          statusBox.textContent = form.dataset.errInvalid || 'Please provide a valid email and check the consent box.';
+          statusBox.textContent = form.dataset.errInvalid ||
+            (isNepali ? 'कृपया सही इमेल लेख्नुहोस् र सहमतिको बाकसमा चिन्ह लगाउनुहोस्।' : 'Please provide a valid email and check the consent box.');
           statusBox.className = 'newsletter-status error';
         }
         return;
@@ -342,14 +406,17 @@ function initNewsletter() {
         }
 
         if (statusBox) {
-          statusBox.textContent = form.dataset.msgSuccess || 'Thank you! You have been subscribed for email updates.';
+          statusBox.textContent = form.dataset.msgSuccess ||
+            (isNepali ? 'धन्यवाद! तपाईं इमेल अपडेटका लागि सदस्य हुनुभयो।' : 'Thank you! You have been subscribed for email updates.');
           statusBox.className = 'newsletter-status success';
         }
         emailInput.value = '';
         if (consentBox) consentBox.checked = false;
       } catch (err) {
         if (statusBox) {
-          statusBox.textContent = 'Network error while subscribing. Please try again.';
+          statusBox.textContent = isNepali
+            ? 'सदस्यता गर्दा नेटवर्क समस्या भयो। फेरि प्रयास गर्नुहोस्।'
+            : 'Network error while subscribing. Please try again.';
           statusBox.className = 'newsletter-status error';
         }
       } finally {

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>तलब क्यालकुलेटर — साथी रोमानिया</title>
+  <meta name="description" content="रोमानियामा हात पर्ने तलब, ओभरटाइम र सुविधाको अनुमान गर्नुहोस्।" />
+<!-- Prevent Theme Flash -->
+  <script>
+    (function() {
+      try {
+        var s = localStorage.getItem('sathi_theme');
+        var d = s || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', d);
+      } catch(e) {}
+    })();
+  </script>
+  <link rel="canonical" href="https://newcomers-guide-blog.netlify.app/ne/tools/salary-calculator/" />
+  <link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/tools/salary-calculator/" />
+  <link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/tools/salary-calculator/" />
+  <link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/tools/salary-calculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="तलब क्यालकुलेटर — साथी रोमानिया" />
+  <meta property="og:description" content="रोमानियामा हात पर्ने तलब, ओभरटाइम र सुविधाको अनुमान गर्नुहोस्।" />
+  <meta property="og:url" content="https://newcomers-guide-blog.netlify.app/ne/tools/salary-calculator/" />
+  <meta property="og:site_name" content="साथी रोमानिया" />
+  <meta property="og:locale" content="ne_NP" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="https://newcomers-guide-blog.netlify.app/assets/images/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="तलब क्यालकुलेटर — साथी रोमानिया" />
+  <meta name="twitter:description" content="रोमानियामा हात पर्ने तलब, ओभरटाइम र सुविधाको अनुमान गर्नुहोस्।" />
+  <meta name="twitter:image" content="https://newcomers-guide-blog.netlify.app/assets/images/og-image.png" />
+  <link rel="preload" href="/assets/fonts/noto-sans-devanagari-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"साथी रोमानिया","url":"https://newcomers-guide-blog.netlify.app/ne/","description":"रोमानियामा हात पर्ने तलब, ओभरटाइम र सुविधाको अनुमान गर्नुहोस्।","inLanguage":["ne","en"]}</script>
+</head>
+<body data-slug="tools/salary-calculator">
+  <a href="#main-content" class="skip-link">मुख्य सामग्रीमा जानुहोस्</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/ne/" class="brand" aria-label="साथी रोमानिया">
+        <span class="brand-flag">🇷🇴 🇳🇵</span>
+        <span class="brand-text">साथी रोमानिया</span>
+        <span class="brand-sub">रोमानियाका नेपालीका लागि गाइड</span>
+      </a>
+
+      <nav class="site-nav" aria-label="मुख्य नेभिगेसन">
+        <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a>
+        <a href="/ne/send-money/" class="nav-link">पैसा पठाउनुहोस्</a>
+        <a href="/ne/tools/" class="nav-link">उपकरणहरू</a>
+        <a href="/ne/community/" class="nav-link">समुदाय</a>
+        <a href="/ne/blog/" class="nav-link">गाइड तथा ब्लग</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Language Switch -->
+        <div class="lang-switch" role="group" aria-label="भाषा">
+          <a href="/tools/salary-calculator/" class="lang-btn" lang="en" hreflang="en" data-lang="en" aria-label="English">English</a>
+          <a href="/ne/tools/salary-calculator/" class="lang-btn active" lang="ne" hreflang="ne" data-lang="ne" aria-label="नेपाली">नेपाली</a>
+        </div>
+
+        <!-- Dark/Light Mode Toggle Button -->
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="थिम बदल्नुहोस्" title="थिम बदल्नुहोस्">
+          <span class="theme-icon" id="theme-icon"></span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="mobile-nav-toggle" aria-expanded="false" aria-label="मोबाइल मेनु खोल्नुहोस्">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- मोबाइल नेभिगेसन Drawer -->
+  <div class="mobile-nav-drawer" aria-label="मोबाइल नेभिगेसन">
+    <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a>
+    <a href="/ne/send-money/" class="nav-link">पैसा पठाउनुहोस्</a>
+    <a href="/ne/tools/" class="nav-link">उपकरणहरू</a>
+    <a href="/ne/community/" class="nav-link">समुदाय</a>
+    <a href="/ne/blog/" class="nav-link">गाइड तथा ब्लग</a>
+  </div>
+
+  <!-- Main Content Area -->
+  <main id="main-content">
+<!-- Salary Calculator -->
+  <section class="salary-calculator-section">
+    <div class="container">
+      <div class="section-header">
+        <h1 class="section-title">चरण १: आफ्नो तलब र बचत हिसाब गर्नुहोस्</h1>
+        <p class="section-sub">मासिक हात पर्ने तलब (Net Pay), ओभरटाइम, कर कट्टी र कम्पनीले दिने सुविधाहरूको यथार्थ हिसाब निकाल्नुहोस्।</p>
+      </div>
+
+      <div class="salary-calculator card" id="salary-calculator">
+        <div class="salary-inputs">
+          <div class="salary-subsection">
+            <h3>सम्झौता (Offer) को विवरण</h3>
+            <div class="salary-field">
+              <label for="salary-gross">मासिक कुल तलब (Gross Salary - RON)</label>
+              <input id="salary-gross" type="number" min="0" step="50" value="4325" class="newsletter-input" inputmode="decimal" />
+              <small>सामान्य न्यूनतम: जुन २०२६ सम्म ४,०५० RON र जुलाईदेखि ४,३२५ RON। निर्माण क्षेत्रमा २०२६ को छुट्टै न्यूनतम ४,५८२ RON हो।</small>
+            </div>
+            <div class="salary-field">
+              <label for="salary-sector">रोजगार क्षेत्र</label>
+              <select id="salary-sector" class="newsletter-input">
+                <option value="general">सामान्य क्षेत्रहरू</option>
+                <option value="construction">निर्माण क्षेत्र</option>
+              </select>
+              <small>निर्माण क्षेत्रको न्यूनतम तलब <a href="https://legislatie.just.ro/Public/DetaliiDocument/293109" target="_blank" rel="noopener">OUG 156/2024, धारा LXIX</a> अनुसार ४,५८२ RON हो।</small>
+            </div>
+            <div class="salary-field">
+              <label for="salary-month">तलब भुक्तानीको महिना</label>
+              <input id="salary-month" type="month" value="2026-12" class="newsletter-input" />
+            </div>
+            <label class="salary-toggle"><input type="checkbox" id="salary-full-time" checked /> <span>पूर्ण-समय काम</span></label>
+            <label class="salary-toggle"><input type="checkbox" id="salary-main-job" checked /> <span>यो मेरो मुख्य काम हो</span></label>
+            <div class="salary-field">
+              <label for="salary-dependents">आश्रित व्यक्तिहरू (Dependants)</label>
+              <select id="salary-dependents" class="newsletter-input">
+                <option value="0">कुनै छैन</option>
+                <option value="1">१ जना आश्रित</option>
+                <option value="2">२ जना आश्रित</option>
+                <option value="3">३ जना आश्रित</option>
+                <option value="4">४ वा सोभन्दा बढी</option>
+              </select>
+            </div>
+            <p class="salary-warning" id="salary-minimum-warning" role="status" hidden></p>
+          </div>
+
+          <fieldset class="salary-subsection salary-benefits">
+            <legend>कम्पनीले दिने थप सुविधाहरू</legend>
+            <label class="salary-toggle"><input type="checkbox" data-benefit="800" /> <span> खाना (Meals)</span><strong>~८०० RON</strong></label>
+            <label class="salary-toggle"><input type="checkbox" data-benefit="1200" /> <span> आवास (Accommodation)</span><strong>~१,२०० RON</strong></label>
+            <label class="salary-toggle"><input type="checkbox" data-benefit="150" /> <span> यातायात (Transport)</span><strong>~१५० RON</strong></label>
+            <label class="salary-toggle"><input type="checkbox" data-benefit="200" /> <span> स्वास्थ्य बीमा (Health insurance)</span><strong>~२०० RON</strong></label>
+            <label class="salary-toggle"><input type="checkbox" data-benefit="300" /> <span> खाजा कुपन (Meal vouchers)</span><strong>~३०० RON</strong></label>
+            <label class="salary-toggle"><input type="checkbox" id="salary-thirteenth" /> <span> १३औं महिनाको बोनस तलब</span><strong>मासिक अनुपात</strong></label>
+          </fieldset>
+
+          <div class="salary-subsection salary-overtime">
+            <h3> ओभरटाइम अनुमान (Overtime Estimate)</h3>
+            <div class="salary-overtime-fields">
+              <div class="salary-field">
+                <label for="salary-regular-ot">साधारण ओभरटाइम (हप्ताको घण्टा)</label>
+                <input id="salary-regular-ot" type="number" min="0" max="8" step="1" value="0" class="newsletter-input" inputmode="numeric" />
+                <small>+७५% थप भुक्तानी</small>
+              </div>
+              <div class="salary-field">
+                <label for="salary-weekend-ot">सप्ताहान्त / बिदा (हप्ताको घण्टा)</label>
+                <input id="salary-weekend-ot" type="number" min="0" max="8" step="1" value="0" class="newsletter-input" inputmode="numeric" />
+                <small>+१००% थप भुक्तानी</small>
+              </div>
+            </div>
+            <p class="salary-note">यो क्यालकुलेटरले हप्ताको बढीमा ८ घण्टासम्म ओभरटाइम हिसाब गर्दछ। आफ्नो रोजगारदातासँग ओभरटाइमको दर र नियम पुष्टि गर्नुहोस्।</p>
+          </div>
+        </div>
+
+        <div class="salary-results">
+          <section class="salary-subsection" aria-labelledby="salary-overtime-title">
+            <h3 id="salary-overtime-title">ओभरटाइम भुक्तानी</h3>
+            <dl class="salary-breakdown">
+              <div><dt>आधारभूत प्रतिघण्टा दर</dt><dd id="salary-hourly">0 RON</dd></div>
+              <div><dt>ओभरटाइम कुल थप (Gross)</dt><dd id="salary-overtime-gross">+ 0 RON</dd></div>
+              <div><dt>ओभरटाइम हात पर्ने थप (Net)</dt><dd id="salary-overtime-net">+ 0 RON</dd></div>
+            </dl>
+          </section>
+
+          <section class="salary-subsection" aria-labelledby="salary-breakdown-title">
+            <h3 id="salary-breakdown-title">तलब तथा कर कट्टी विवरण</h3>
+            <dl class="salary-breakdown">
+              <div><dt>आधारभूत कुल तलब (Gross)</dt><dd id="salary-base-row">0 RON</dd></div>
+              <div><dt>ओभरटाइम कुल रकम</dt><dd id="salary-overtime-row">+ 0 RON</dd></div>
+              <div class="salary-breakdown-total"><dt>जम्मा कुल तलब (Total Gross)</dt><dd id="salary-total-gross">0 RON</dd></div>
+              <div><dt>२०२६ कर छुट (२०२७ मा लागू हुँदैन)</dt><dd id="salary-relief">− 0 RON</dd></div>
+              <div><dt>पेन्सन योगदान (CAS - २५%)</dt><dd id="salary-cas">− 0 RON</dd></div>
+              <div><dt>स्वास्थ्य बीमा (CASS - १०%)</dt><dd id="salary-cass">− 0 RON</dd></div>
+              <div><dt>व्यक्तिगत कर छुट (अनुमानित)</dt><dd id="salary-personal-deduction">− 0 RON</dd></div>
+              <div><dt>आयकर (PIT - १०%)</dt><dd id="salary-pit">− 0 RON</dd></div>
+              <div class="salary-breakdown-total salary-net"><dt>हात पर्ने अनुमानित खुद तलब (Net)</dt><dd id="salary-net">0 RON</dd></div>
+            </dl>
+            <p class="salary-note">अनुमानमा CAS २५%, CASS १०% र PIT १०% प्रयोग हुन्छ। आधारभूत व्यक्तिगत छुट कानुनी आश्रित तथा आम्दानीको तहअनुसार घटबढ हुन्छ; २६ वर्ष वा कम उमेरका कर्मचारी र योग्य विद्यार्थी बालबालिकाका थप छुट यसमा समावेश छैन। २०२६ को छुट कानुनअनुसार अनुपातमा घट्न सक्छ। छनोट गरिएका सुविधाहरू मूल्य अनुमान मात्र हुन्, करयोग्य कुल तलबमा समावेश छैनन्।</p>
+          </section>
+
+          <section class="salary-total-value" aria-live="polite">
+            <h3> सुविधाहरू सहित कुल मासिक मूल्य</h3>
+            <div class="salary-value-row"><span>अनुमानित खुद तलब (Net Salary)</span><strong id="salary-value-net">0 RON</strong></div>
+            <div class="salary-value-row"><span>छनोट गरिएका सुविधाहरू (Benefits)</span><strong id="salary-benefit-value">+ 0 RON</strong></div>
+            <div class="salary-value-grand"><span>कुल मासिक वास्तविक मूल्य</span><strong id="salary-value-total">0 RON</strong></div>
+            <p>अनुमानित बराबर: <strong id="salary-value-npr">रु. 0</strong> · <strong id="salary-value-eur">€0</strong>। NPR दर ३१.१६४३ NPR/RON (१३ नोभेम्बर २०२६ मा अद्यावधिक) र स्थिर अनुमानित EUR दर ५ RON/EUR हो (हालको बजार दर होइन)।</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<script>
+    (function() {
+      var calculator = document.getElementById('salary-calculator');
+      var salaryRateRonToNpr = 31.1643;
+
+      if (calculator) {
+        var hoursPerMonth = 40 * 52 / 12;
+        var eurPerRon = 0.2;
+        var money = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+        var salaryInputs = calculator.querySelectorAll('input, select');
+
+        function setAmount(id, amount, prefix) {
+          var element = document.getElementById(id);
+          if (element) element.textContent = (prefix || '') + money.format(Math.round(amount)) + ' RON';
+        }
+
+        function getNationalMinimumGross(monthValue) {
+          return monthValue >= '2026-07' ? 4325 : 4050;
+        }
+
+        function getMinimumGross(monthValue, sector) {
+          if (sector === 'construction') return 4582;
+          return getNationalMinimumGross(monthValue);
+        }
+
+        function getTaxBreakdown(amount, baseGross, monthValue, nationalMinimumGross, isFullTime, isMainJob, dependants) {
+          var year = Number(monthValue.slice(0, 4));
+          var month = Number(monthValue.slice(5, 7));
+          var qualifiesForPersonalDeduction = isMainJob && amount > 0 && amount <= nationalMinimumGross + 2000;
+          var reliefPeriod = year === 2026 && month >= 1 && month <= 12;
+          var reliefLimit = month <= 6 ? 4300 : 4600;
+          var qualifiesForRelief = reliefPeriod && isFullTime && isMainJob &&
+            baseGross === nationalMinimumGross && amount <= reliefLimit;
+          var relief = qualifiesForRelief ? (month <= 6 ? 300 : 200) : 0;
+          var contributionBase = Math.max(0, amount - relief);
+          var cas = contributionBase * 0.25;
+          var cass = contributionBase * 0.10;
+          var baseDeductionRates = [0.20, 0.25, 0.30, 0.35, 0.45];
+          var deductionSteps = Math.ceil(Math.max(0, amount - nationalMinimumGross) / 50);
+          var personalDeduction = qualifiesForPersonalDeduction
+            ? nationalMinimumGross * Math.max(0, baseDeductionRates[Math.min(dependants, 4)] - deductionSteps * 0.005)
+            : 0;
+          var pit = Math.max(0, amount - relief - cas - cass - personalDeduction) * 0.10;
+          return {
+            relief: relief,
+            cas: cas,
+            cass: cass,
+            personalDeduction: personalDeduction,
+            pit: pit,
+            net: Math.max(0, amount - cas - cass - pit)
+          };
+        }
+
+        var updateJobSalaryValues = function() {
+          document.querySelectorAll('[data-job-salary]').forEach(function(row) {
+            var gross = Number(row.getAttribute('data-gross-min')) || 0;
+            var grossMax = Number(row.getAttribute('data-gross-max')) || 0;
+            var monthValue = '2026-12';
+            var nationalMinimumGross = getNationalMinimumGross(monthValue);
+            var net = getTaxBreakdown(gross, gross, monthValue, nationalMinimumGross, true, true, 0).net;
+            var netMax = getTaxBreakdown(grossMax, grossMax, monthValue, nationalMinimumGross, true, true, 0).net;
+            var grossOutput = row.querySelector('[data-gross-min-display]');
+            var grossMaxOutput = row.querySelector('[data-gross-max-display]');
+            var netOutput = row.querySelector('[data-net-min-display]');
+            var netMaxOutput = row.querySelector('[data-net-max-display]');
+            var nprOutput = row.querySelector('[data-npr-min-display]');
+            var nprMaxOutput = row.querySelector('[data-npr-max-display]');
+            if (grossOutput) grossOutput.textContent = money.format(gross);
+            if (grossMaxOutput) grossMaxOutput.textContent = money.format(grossMax);
+            if (netOutput) netOutput.textContent = money.format(net);
+            if (netMaxOutput) netMaxOutput.textContent = money.format(netMax);
+            if (nprOutput) nprOutput.textContent = money.format(net * salaryRateRonToNpr);
+            if (nprMaxOutput) nprMaxOutput.textContent = money.format(netMax * salaryRateRonToNpr);
+          });
+        };
+
+        function calculateSalary() {
+          var grossInput = document.getElementById('salary-gross');
+          var gross = Math.max(0, Number(grossInput.value) || 0);
+          var dependants = Number(document.getElementById('salary-dependents').value) || 0;
+          var monthValue = document.getElementById('salary-month').value || '2026-12';
+          var sector = document.getElementById('salary-sector').value;
+          var minimumGross = getMinimumGross(monthValue, sector);
+          var nationalMinimumGross = getNationalMinimumGross(monthValue);
+          var isFullTime = document.getElementById('salary-full-time').checked;
+          var isMainJob = document.getElementById('salary-main-job').checked;
+          var regularHours = Math.max(0, Number(document.getElementById('salary-regular-ot').value) || 0);
+          var weekendHours = Math.max(0, Number(document.getElementById('salary-weekend-ot').value) || 0);
+          var totalHours = Math.min(8, regularHours + weekendHours);
+          var cappedRegularHours = Math.min(regularHours, totalHours);
+          var cappedWeekendHours = Math.max(0, totalHours - cappedRegularHours);
+          var hourlyRate = gross / hoursPerMonth;
+          var overtimeGross = hourlyRate * (cappedRegularHours * 52 / 12 * 1.75 + cappedWeekendHours * 52 / 12 * 2);
+          var totalGross = gross + overtimeGross;
+          var taxes = getTaxBreakdown(totalGross, gross, monthValue, nationalMinimumGross, isFullTime, isMainJob, dependants);
+          var net = taxes.net;
+          var overtimeNet = Math.max(0, net - getTaxBreakdown(gross, gross, monthValue, nationalMinimumGross, isFullTime, isMainJob, dependants).net);
+          var benefits = 0;
+
+          calculator.querySelectorAll('[data-benefit]:checked').forEach(function(input) {
+            benefits += Number(input.getAttribute('data-benefit')) || 0;
+          });
+          if (document.getElementById('salary-thirteenth').checked) benefits += net / 12;
+
+          setAmount('salary-hourly', hourlyRate);
+          setAmount('salary-overtime-gross', overtimeGross, '+ ');
+          setAmount('salary-overtime-net', overtimeNet, '+ ');
+          setAmount('salary-base-row', gross);
+          setAmount('salary-overtime-row', overtimeGross, '+ ');
+          setAmount('salary-total-gross', totalGross);
+          setAmount('salary-relief', taxes.relief, '− ');
+          setAmount('salary-cas', taxes.cas, '− ');
+          setAmount('salary-cass', taxes.cass, '− ');
+          setAmount('salary-personal-deduction', taxes.personalDeduction, '− ');
+          setAmount('salary-pit', taxes.pit, '− ');
+          setAmount('salary-net', net);
+          setAmount('salary-value-net', net);
+          setAmount('salary-benefit-value', benefits, '+ ');
+          setAmount('salary-value-total', net + benefits);
+          document.getElementById('salary-value-npr').textContent = 'रु. ' + money.format(Math.round((net + benefits) * salaryRateRonToNpr));
+          document.getElementById('salary-value-eur').textContent = '€' + money.format(Math.round((net + benefits) * eurPerRon));
+
+          var warnEl = document.getElementById('salary-minimum-warning');
+          if (warnEl) {
+            warnEl.hidden = !gross || !isFullTime || gross >= minimumGross;
+            warnEl.textContent = 'यो पूर्ण-समयको प्रस्ताव चयन गरिएको क्षेत्र र महिनाको कानुनी न्यूनतम तलब ' + money.format(minimumGross) + ' RON भन्दा कम छ।';
+          }
+        }
+
+        salaryInputs.forEach(function(input) {
+          input.addEventListener('input', calculateSalary);
+          input.addEventListener('change', calculateSalary);
+        });
+        calculateSalary();
+        updateJobSalaryValues();
+      }
+
+      var ronInput = document.getElementById('home-calc-ron');
+      var resEl = document.getElementById('home-calc-res');
+      var rateEl = document.getElementById('home-rate-val');
+      var currentRate = 31.1643;
+
+      fetch('/data/rates.json')
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          if (d && d.currentRate) {
+            currentRate = d.currentRate;
+            if (rateEl) rateEl.textContent = currentRate.toFixed(2);
+            salaryRateRonToNpr = currentRate;
+            if (calculator) {
+              calculateSalary();
+              updateJobSalaryValues();
+            }
+            calc();
+          }
+        })
+        .catch(function() {});
+
+      function calc() {
+        if (!ronInput || !resEl) return;
+        var val = parseFloat(ronInput.value) || 0;
+        var npr = Math.round(val * currentRate);
+        resEl.textContent = new Intl.NumberFormat().format(npr) + ' NPR';
+      }
+
+      if (ronInput) ronInput.addEventListener('input', calc);
+    })();
+  </script>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand u-inline-style-04">
+            <span class="brand-flag">🇷🇴 🇳🇵</span>
+            <span>साथी रोमानिया</span>
+          </div>
+          <p class="u-inline-style-05">
+            साथी रोमानिया रोमानियामा रहेका नेपाली समुदायलाई सही, पहुँचयोग्य र व्यावहारिक जानकारीले सशक्त बनाउन सिर्जना गरिएको एक गैर-व्यावसायिक सूचना केन्द्र हो।
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">छिटो लिङ्कहरू</div>
+          <ul class="footer-links">
+            <li><a href="/ne/start-here/">यहाँबाट सुरु गर्नुहोस्</a></li>
+            <li><a href="/ne/send-money/">पैसा पठाउनुहोस्</a></li>
+            <li><a href="/ne/tools/">उपकरणहरू</a></li>
+            <li><a href="/ne/community/">समुदाय</a></li>
+
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">कानुनी तथा पारदर्शिता</div>
+          <ul class="footer-links">
+            <li><a href="/ne/privacy/">गोपनीयता नीति</a></li>
+            <li><a href="/ne/cookies/">कुकी नीति</a></li>
+            <li><a href="/ne/terms/">प्रयोगका सर्त र अस्वीकरण</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-disclaimers">
+        <p>सम्बद्धता प्रकटीकरण: तपाईंले यस साइटमा निश्चित पैसा पठाउने लिङ्कहरू प्रयोग गर्दा हामीले सानो कमिसन पाउन सक्छौं। यसले तपाईंले पाउने दर वा तिर्ने शुल्कलाई कहिल्यै फरक पार्दैन।</p>
+        <p>कानुनी अस्वीकरण: यस पोर्टलमा भएका सबै सामग्रीहरू केवल जानकारीमूलक र शैक्षिक उद्देश्यका लागि हुन् र यसले कानुनी, वित्तीय वा अध्यागमन परामर्शको रूप लिँदैन। व्यक्तिगत मामिलाहरूको लागि सधैं आधिकारिक रोमानियाली अध्यागमन निकाय (IGI) वा कानुन व्यवसायीसँग परामर्श गर्नुहोस्।</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p> २०२६ साथी रोमानिया। समुदायको सेवामा समर्पित।</p>
+      </div>
+      <div class="lang-switch footer-language-switch" role="group" aria-label="भाषा">
+          <a href="/tools/salary-calculator/" class="lang-btn" lang="en" hreflang="en" data-lang="en" aria-label="English">English</a>
+          <a href="/ne/tools/salary-calculator/" class="lang-btn active" lang="ne" hreflang="ne" data-lang="ne" aria-label="नेपाली">नेपाली</a>
+        </div>
+    </div>
+  </footer>
+
+  <!-- Client-Side Scripts -->
+  <script>
+    window.__NEWSLETTER_ENDPOINT__ = "";
+    window.__SATHI_ANALYTICS_CONFIG__ = {
+      enabled: false,
+      domain: "newcomers-guide-blog.netlify.app"
+    };
+  </script>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — साथी रोमानिया</title>
-  <meta name="description" content="Information regarding personal data processing, analytics, newsletter subscription, and GDPR compliance." />
-  
+  <title>गोपनीयता नीति — साथी रोमानिया</title>
+  <meta name="description" content="व्यक्तिगत डेटा, विश्लेषण, इमेल सदस्यता र GDPR सम्बन्धी जानकारी।" />
+
   <!-- Prevent Theme Flash -->
   <script>
     (function() {
@@ -18,34 +18,36 @@
   </script>
 
   <!-- Canonical & Alternate Hreflang -->
-  <link rel="canonical" href="https://sathi-romania.example/ne/privacy/" />
-  <link rel="alternate" hreflang="en" href="https://sathi-romania.example/privacy/" />
-  <link rel="alternate" hreflang="ne" href="https://sathi-romania.example/ne/privacy/" />
-  <link rel="alternate" hreflang="x-default" href="https://sathi-romania.example/privacy/" />
+  <link rel="canonical" href="https://newcomers-guide-blog.netlify.app/ne/privacy/" />
+  <link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/privacy/" />
+  <link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/privacy/" />
+  <link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/privacy/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Privacy Policy — साथी रोमानिया" />
-  <meta property="og:description" content="Information regarding personal data processing, analytics, newsletter subscription, and GDPR compliance." />
-  <meta property="og:url" content="https://sathi-romania.example/ne/privacy/" />
+  <meta property="og:title" content="गोपनीयता नीति — साथी रोमानिया" />
+  <meta property="og:description" content="व्यक्तिगत डेटा, विश्लेषण, इमेल सदस्यता र GDPR सम्बन्धी जानकारी।" />
+  <meta property="og:url" content="https://newcomers-guide-blog.netlify.app/ne/privacy/" />
   <meta property="og:site_name" content="साथी रोमानिया" />
   <meta property="og:locale" content="ne_NP" />
-  <meta property="og:image" content="https://sathi-romania.example/assets/images/og-image.png" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="https://newcomers-guide-blog.netlify.app/assets/images/og-image.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Privacy Policy — साथी रोमानिया" />
-  <meta name="twitter:description" content="Information regarding personal data processing, analytics, newsletter subscription, and GDPR compliance." />
-  <meta name="twitter:image" content="https://sathi-romania.example/assets/images/og-image.png" />
+  <meta name="twitter:title" content="गोपनीयता नीति — साथी रोमानिया" />
+  <meta name="twitter:description" content="व्यक्तिगत डेटा, विश्लेषण, इमेल सदस्यता र GDPR सम्बन्धी जानकारी।" />
+  <meta name="twitter:image" content="https://newcomers-guide-blog.netlify.app/assets/images/og-image.png" />
 
   <!-- Styles -->
+  <link rel="preload" href="/assets/fonts/noto-sans-devanagari-variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/style.css" />
 
   <!-- Structured Data JSON-LD -->
-  
+
 </head>
 <body data-slug="privacy">
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">मुख्य सामग्रीमा जानुहोस्</a>
 
   <!-- Header -->
   <header class="site-header">
@@ -53,10 +55,10 @@
       <a href="/ne/" class="brand" aria-label="साथी रोमानिया">
         <span class="brand-flag">🇷🇴 🇳🇵</span>
         <span class="brand-text">साथी रोमानिया</span>
-        <span class="brand-sub">Expat Guide</span>
+        <span class="brand-sub">रोमानियाका नेपालीका लागि गाइड</span>
       </a>
 
-      <nav class="site-nav" aria-label="Main Navigation">
+      <nav class="site-nav" aria-label="मुख्य नेभिगेसन">
         <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a>
         <a href="/ne/send-money/" class="nav-link">पैसा पठाउनुहोस्</a>
         <a href="/ne/tools/" class="nav-link">उपकरणहरू</a>
@@ -67,17 +69,17 @@
       <div class="header-actions">
         <!-- Language Switch -->
         <div class="lang-switch" role="group" aria-label="भाषा">
-          <a href="/privacy/" class="lang-btn " lang="en" hreflang="en" data-lang="en" aria-label="English">EN</a>
-          <a href="/ne/privacy/" class="lang-btn active" lang="ne" hreflang="ne" data-lang="ne" aria-label="नेपाली">NP</a>
+          <a href="/privacy/" class="lang-btn" lang="en" hreflang="en" data-lang="en" aria-label="English">English</a>
+          <a href="/ne/privacy/" class="lang-btn active" lang="ne" hreflang="ne" data-lang="ne" aria-label="नेपाली">नेपाली</a>
         </div>
 
         <!-- Dark/Light Mode Toggle Button -->
-        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark/light mode" title="Toggle dark/light mode">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="थिम बदल्नुहोस्" title="थिम बदल्नुहोस्">
           <span class="theme-icon" id="theme-icon"></span>
         </button>
 
         <!-- Mobile Menu Toggle -->
-        <button type="button" class="mobile-nav-toggle" aria-expanded="false" aria-label="Toggle mobile menu">
+        <button type="button" class="mobile-nav-toggle" aria-expanded="false" aria-label="मोबाइल मेनु खोल्नुहोस्">
           <span></span>
           <span></span>
           <span></span>
@@ -86,8 +88,8 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav-drawer" aria-label="Mobile Navigation">
+  <!-- मोबाइल नेभिगेसन Drawer -->
+  <div class="mobile-nav-drawer" aria-label="मोबाइल नेभिगेसन">
     <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a>
     <a href="/ne/send-money/" class="nav-link">पैसा पठाउनुहोस्</a>
     <a href="/ne/tools/" class="nav-link">उपकरणहरू</a>
@@ -97,59 +99,58 @@
 
   <!-- Main Content Area -->
   <main id="main-content">
-    
+
   <div class="container u-inline-style-27">
     <article class="guide-content prose u-inline-style-28">
       <div class="u-inline-style-29">
-        <span class="badge-draft">Legal Template — Requires Professional Review</span>
+        <span class="badge-draft">कानुनी नमुना — विज्ञबाट समीक्षा आवश्यक</span>
       </div>
       <div class="guide-body">
-        <h1 id="privacy-policy">Privacy Policy</h1>
-<blockquote><p><strong>DRAFT NOTICE:</strong> This document is a template prepared for Sathi Romania. It must be reviewed and customized by a licensed legal professional to ensure full compliance with the European Union General Data Protection Regulation (GDPR - Regulation EU 2016/679) and Romanian Law No. 190/2018 before live deployment.</p></blockquote>
+        <h1 id="privacy-policy">गोपनीयता नीति</h1>
+<blockquote><p><strong>मस्यौदा सूचना:</strong> यो दस्तावेज साथी रोमानियाका लागि तयार गरिएको नमुना हो। प्रकाशित गर्नु अघि युरोपेली संघको सामान्य डेटा संरक्षण नियमावली (General Data Protection Regulation — GDPR, Regulation (EU) 2016/679) र रोमानियाको कानून नं. 190/2018 सँग मिलेको सुनिश्चित गर्न इजाजतप्राप्त कानुनी विज्ञले समीक्षा र आवश्यक संशोधन गर्नुपर्छ।</p></blockquote>
 <hr />
-<h2 id="1-data-controller-identification">1. Data Controller Identification</h2>
+<h2 id="1-data-controller-identification">१. डेटा नियन्त्रकको परिचय</h2>
 <ul>
-  <li><strong>Data Controller:</strong> [OPERATOR_NAME / ORGANIZATION_NAME]</li>
-  <li><strong>Registration / Fiscal Code:</strong> [CIF_OR_REGISTRATION_NUMBER]</li>
-  <li><strong>Registered Address:</strong> [REGISTERED_OFFICE_ADDRESS, Bucharest, Romania]</li>
-  <li><strong>Contact Email:</strong> [contact@sathi-romania.example]</li>
+  <li><strong>डेटा नियन्त्रक:</strong> [OPERATOR_NAME / ORGANIZATION_NAME]</li>
+  <li><strong>दर्ता / कर नम्बर:</strong> [CIF_OR_REGISTRATION_NUMBER]</li>
+  <li><strong>दर्ता ठेगाना:</strong> [REGISTERED_OFFICE_ADDRESS, Bucharest, Romania]</li>
+  <li><strong>सम्पर्क इमेल:</strong> हाल सार्वजनिक इमेल ठेगाना उपलब्ध छैन।</li>
 </ul>
 <hr />
-<h2 id="2-what-data-we-collect-why">2. What Data We Collect & Why</h2>
-<p>We operate on a strict data minimization principle. We do not sell, rent, or trade your personal data.</p>
-<h3 id="a-newsletter-subscription">A. Newsletter Subscription</h3>
+<h2 id="2-what-data-we-collect-why">२. हामी कुन डेटा किन सङ्कलन गर्छौं</h2>
+<p>हामी आवश्यकभन्दा बढी डेटा सङ्कलन नगर्ने सिद्धान्त अपनाउँछौं। तपाईंको व्यक्तिगत डेटा बेच्ने, भाडामा दिने वा अरूलाई हस्तान्तरण गर्ने काम गर्दैनौं।</p>
+<h3 id="a-newsletter-subscription">क. इमेल सदस्यता</h3>
 <ul>
-  <li><strong>Data Collected:</strong> Email address, timestamp, language preference, and IP confirmation.</li>
-  <li><strong>Legal Basis:</strong> Explicit consent (GDPR Article 6(1)(a)).</li>
-  <li><strong>Purpose:</strong> Sending periodic informational digests regarding Romanian visa regulations, expat rights, and portal updates.</li>
-  <li><strong>Retention:</strong> Stored until you unsubscribe using the one-click unsubscribe link included in every newsletter email.</li>
+  <li><strong>सङ्कलित डेटा:</strong> इमेल ठेगाना, समय, भाषा रोजाइ र IP पुष्टि।</li>
+  <li><strong>कानुनी आधार:</strong> तपाईंको स्पष्ट सहमति (GDPR को धारा 6(1)(a))।</li>
+  <li><strong>उद्देश्य:</strong> रोमानियाको भिसा नियम, आप्रवासी कामदारका अधिकार र वेबसाइटका नयाँ जानकारीबारे समय-समयमा इमेल पठाउनु।</li>
+  <li><strong>राख्ने अवधि:</strong> हरेक इमेलमा भएको एक-क्लिक सदस्यता रद्द गर्ने लिङ्क प्रयोग गरेर तपाईंले सदस्यता रद्द नगरेसम्म।</li>
 </ul>
-<h3 id="b-live-currency-converter-provider-comparison">B. Live Currency Converter & Provider Comparison</h3>
+<h3 id="b-live-currency-converter-provider-comparison">ख. प्रत्यक्ष मुद्रा रूपान्तरण र सेवा प्रदायक तुलना</h3>
 <ul>
-  <li>Calculations are performed <strong>client-side</strong> in your web browser. We do not store or transmit your inputted conversion amounts or chosen transfer providers.</li>
+  <li>गणना तपाईंको वेब ब्राउजरभित्रै (<strong>client-side</strong>) हुन्छ। तपाईंले लेखेको रकम वा रोजेको पैसा पठाउने सेवा हामी भण्डारण वा पठाउँदैनौं।</li>
 </ul>
-<h3 id="c-website-analytics">C. Website Analytics</h3>
+<h3 id="c-website-analytics">ग. वेबसाइट प्रयोगको मापन</h3>
 <ul>
-  <li>We use privacy-friendly, cookieless analytics (such as Plausible or Umami). No personal identifiers or cross-site tracking cookies are stored. IP addresses are anonymized.</li>
-  <li><strong>Legal Basis:</strong> Legitimate interest (GDPR Article 6(1)(f)) in measuring aggregate portal usage.</li>
-</ul>
-<hr />
-<h2 id="3-affiliate-links-external-third-parties">3. Affiliate Links & External Third Parties</h2>
-<p>Certain outbound links to money transfer operators are marked as sponsored affiliate links. Clicking an external provider link takes you to their third-party platform governed by their respective privacy terms. We do not transfer personal user data to these third parties.</p>
-<hr />
-<h2 id="4-your-rights-under-gdpr">4. Your Rights Under GDPR</h2>
-<p>Under GDPR, you hold the following rights:</p>
-<ul>
-  <li><strong>Right to Access (Art. 15):</strong> Request confirmation and a copy of your personal data.</li>
-  <li><strong>Right to Rectification (Art. 16):</strong> Request correction of inaccurate information.</li>
-  <li><strong>Right to Erasure (Art. 17):</strong> Request deletion of your email address from our subscriber records ("Right to be Forgotten").</li>
-  <li><strong>Right to Withdraw Consent (Art. 7(3)):</strong> Unsubscribe at any time with immediate effect.</li>
-  <li><strong>Right to Lodge a Complaint:</strong> You have the right to submit a complaint to the Romanian National Supervisory Authority for Personal Data Processing (ANSPDCP - <em>Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</em>), located at B-dul G-ral. Gheorghe Magheru 28-30, Sector 1, Bucharest, email: anspdcp@dataprotection.ro.</li>
+  <li>हामी गोपनीयतालाई प्राथमिकता दिने र कुकी नराख्ने मापन सेवा (जस्तै Plausible वा Umami) प्रयोग गर्छौं। व्यक्तिगत पहिचान वा वेबसाइटहरूबीच पछ्याउने कुकी राखिँदैन। IP ठेगाना पहिचान खुल्न नसक्ने गरी राखिन्छ।</li>
+  <li><strong>कानुनी आधार:</strong> वेबसाइटको समग्र प्रयोग बुझ्ने वैध हित (GDPR को धारा 6(1)(f))।</li>
 </ul>
 <hr />
-<h2 id="5-contact-us">5. Contact Us</h2>
-<p>For any privacy-related requests or data erasure demands, please contact our administrator at:</p>
-<p><strong>Email:</strong> [contact@sathi-romania.example]</p>
+<h2 id="3-affiliate-links-external-third-parties">३. सम्बद्ध लिङ्क र बाहिरी सेवा</h2>
+<p>पैसा पठाउने केही बाहिरी लिङ्कलाई प्रायोजित सम्बद्ध लिङ्कका रूपमा चिनाइएको हुन्छ। त्यस्तो लिङ्क खोल्दा तपाईं सम्बन्धित कम्पनीको वेबसाइटमा पुग्नुहुन्छ, जहाँ उनीहरूकै गोपनीयता नियम लागू हुन्छन्। हामी तपाईंको व्यक्तिगत डेटा ती कम्पनीलाई पठाउँदैनौं।</p>
+<hr />
+<h2 id="4-your-rights-under-gdpr">४. GDPR अन्तर्गत तपाईंका अधिकार</h2>
+<p>GDPR अनुसार तपाईंका अधिकारहरू:</p>
+<ul>
+  <li><strong>डेटा हेर्ने अधिकार (धारा १५):</strong> तपाईंको व्यक्तिगत डेटा राखिएको छ कि छैन भन्ने पुष्टि र त्यसको प्रतिलिपि माग्न सक्नुहुन्छ।</li>
+  <li><strong>सच्याउने अधिकार (धारा १६):</strong> गलत जानकारी सच्याउन अनुरोध गर्न सक्नुहुन्छ।</li>
+  <li><strong>मेटाउने अधिकार (धारा १७):</strong> सदस्यताको अभिलेखबाट तपाईंको इमेल हटाउन अनुरोध गर्न सक्नुहुन्छ (Right to be Forgotten)।</li>
+  <li><strong>सहमति फिर्ता लिने अधिकार (धारा 7(3)):</strong> जुनसुकै बेला सदस्यता रद्द गर्न सक्नुहुन्छ।</li>
+  <li><strong>उजुरी गर्ने अधिकार:</strong> रोमानियाको व्यक्तिगत डेटा प्रशोधनसम्बन्धी राष्ट्रिय निगरानी निकाय (ANSPDCP — <em>Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</em>) मा उजुरी दिन सक्नुहुन्छ। ठेगाना: B-dul G-ral. Gheorghe Magheru 28-30, Sector 1, Bucharest।</li>
+</ul>
+<hr />
+<h2 id="5-contact-us">५. सम्पर्क</h2>
+<p>गोपनीयतासम्बन्धी अनुरोध वा डेटा मेटाउने मागका लागि हाल सार्वजनिक सम्पर्क इमेल ठेगाना उपलब्ध छैन।</p>
 
       </div>
     </article>
@@ -177,16 +178,16 @@
             <li><a href="/ne/send-money/">पैसा पठाउनुहोस्</a></li>
             <li><a href="/ne/tools/">उपकरणहरू</a></li>
             <li><a href="/ne/community/">समुदाय</a></li>
+
           </ul>
         </div>
 
         <div class="footer-col">
           <div class="footer-col-title">कानुनी तथा पारदर्शिता</div>
           <ul class="footer-links">
-            <li><a href="/ne/privacy/">Privacy Policy</a></li>
-            <li><a href="/ne/cookies/">Cookie Policy</a></li>
-            <li><a href="/ne/terms/">Terms & Disclaimer</a></li>
-            <li><span class="u-inline-style-06">contact@sathi-romania.example</span></li>
+            <li><a href="/ne/privacy/">गोपनीयता नीति</a></li>
+            <li><a href="/ne/cookies/">कुकी नीति</a></li>
+            <li><a href="/ne/terms/">प्रयोगका सर्त र अस्वीकरण</a></li>
           </ul>
         </div>
       </div>
@@ -199,6 +200,10 @@
       <div class="footer-bottom">
         <p> २०२६ साथी रोमानिया। समुदायको सेवामा समर्पित।</p>
       </div>
+      <div class="lang-switch footer-language-switch" role="group" aria-label="भाषा">
+          <a href="/privacy/" class="lang-btn" lang="en" hreflang="en" data-lang="en" aria-label="English">English</a>
+          <a href="/ne/privacy/" class="lang-btn active" lang="ne" hreflang="ne" data-lang="ne" aria-label="नेपाली">नेपाली</a>
+        </div>
     </div>
   </footer>
 
@@ -207,7 +212,7 @@
     window.__NEWSLETTER_ENDPOINT__ = "";
     window.__SATHI_ANALYTICS_CONFIG__ = {
       enabled: false,
-      domain: "sathi-romania.example"
+      domain: "newcomers-guide-blog.netlify.app"
     };
   </script>
   <script src="/assets/js/site.js"></script>
