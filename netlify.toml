@@ -1,3 +1,7 @@
 [build]
   command = "npx --yes pagefind --site . --output-subdir pagefind"
   publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

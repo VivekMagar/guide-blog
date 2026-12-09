@@ -364,7 +364,7 @@ function initChecklists() {
 
 // ── Newsletter Subscription Handler ───────────────────────────────────────────
 function initNewsletter() {
-  var forms = document.querySelectorAll('.newsletter-form');
+  var forms = document.querySelectorAll('.newsletter-form[action="/.netlify/functions/newsletter"]');
   forms.forEach(function(form) {
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -374,7 +374,7 @@ function initNewsletter() {
       var btn = form.querySelector('button[type="submit"]');
       var isNepali = document.documentElement.lang === 'ne';
 
-      if (!emailInput || !emailInput.value.includes('@') || (consentBox && !consentBox.checked)) {
+      if (!emailInput || !emailInput.validity.valid || !consentBox || !consentBox.checked) {
         if (statusBox) {
           statusBox.textContent = form.dataset.errInvalid ||
             (isNepali ? 'कृपया सही इमेल लेख्नुहोस् र सहमतिको बाकसमा चिन्ह लगाउनुहोस्।' : 'Please provide a valid email and check the consent box.');
@@ -383,7 +383,7 @@ function initNewsletter() {
         return;
       }
 
-      var endpoint = window.__NEWSLETTER_ENDPOINT__ || form.action || '';
+      var endpoint = form.getAttribute('action');
       var origBtnText = btn ? btn.textContent : '';
       if (btn) {
         btn.disabled = true;
@@ -391,35 +391,32 @@ function initNewsletter() {
       }
 
       try {
-        if (endpoint && endpoint !== '#' && !endpoint.includes('example.com')) {
-          var res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              email: emailInput.value.trim(),
-              consent: true,
-              lang: document.documentElement.lang || 'en',
-              source: window.location.pathname
-            })
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-        } else {
-          // Simulated delay for local testing
-          await new Promise(function(resolve) { setTimeout(resolve, 500); });
-        }
+        var response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: emailInput.value.trim(),
+            consent: consentBox.checked,
+            lang: document.documentElement.lang || 'en',
+            companyWebsite: form.querySelector('[name="companyWebsite"]').value
+          })
+        });
+        if (!response.ok) throw new Error('Newsletter signup failed: ' + response.status);
 
         if (statusBox) {
-          statusBox.textContent = form.dataset.msgSuccess ||
-            (isNepali ? 'धन्यवाद! तपाईं इमेल अपडेटका लागि सदस्य हुनुभयो।' : 'Thank you! You have been subscribed for email updates.');
+          statusBox.textContent = isNepali
+            ? 'धन्यवाद! सदस्यता पुष्टि गर्न आफ्नो इमेल जाँच गर्नुहोस्।'
+            : 'Thanks! Please check your email to confirm your subscription.';
           statusBox.className = 'newsletter-status success';
         }
         emailInput.value = '';
         if (consentBox) consentBox.checked = false;
       } catch (err) {
+        console.error(err);
         if (statusBox) {
           statusBox.textContent = isNepali
-            ? 'सदस्यता गर्दा नेटवर्क समस्या भयो। फेरि प्रयास गर्नुहोस्।'
-            : 'Network error while subscribing. Please try again.';
+            ? 'सदस्यता गर्न सकिएन। कृपया केही समयपछि फेरि प्रयास गर्नुहोस्।'
+            : 'We could not subscribe you. Please try again in a little while.';
           statusBox.className = 'newsletter-status error';
         }
       } finally {

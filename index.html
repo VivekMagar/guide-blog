@@ -325,9 +325,14 @@
       <h2 class="newsletter-title">Stay Informed on Romanian Visa &amp; Labor Updates</h2>
       <p class="newsletter-desc">Get notified when immigration laws change, work permit rules update, or new money-saving transfer tips are published. Strictly no spam.</p>
 
-      <form class="newsletter-form" action="#" method="POST"
+      <form class="newsletter-form" action="/.netlify/functions/newsletter" method="POST"
             data-msg-success="Thank you! You have been subscribed for email updates."
             data-err-invalid="Please enter a valid email address and check the consent box.">
+        <div class="form-honeypot" aria-hidden="true">
+          <label for="newsletter-website">Leave this field empty</label>
+          <input type="text" id="newsletter-website" name="companyWebsite" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="lang" value="en" />
         <div class="newsletter-input-group">
           <label for="newsletter-email" class="sr-only">Email address</label>
           <input type="email" id="newsletter-email" name="email" class="newsletter-input" 

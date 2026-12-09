@@ -295,9 +295,14 @@
       <h2 class="newsletter-title">रोमानियाको भिसा तथा श्रम नियमहरूको अपडेट पाउनुहोस्</h2>
       <p class="newsletter-desc">अध्यागमन कानुन परिवर्तन, काम अनुमति नवीकरण नियम वा पैसा बचत गर्ने नयाँ सुझावहरू आउनासाथ जानकारी पाउनुहोस्। कुनै स्प्याम छैन।</p>
 
-      <form class="newsletter-form" action="#" method="POST"
+      <form class="newsletter-form" action="/.netlify/functions/newsletter" method="POST"
             data-msg-success="धन्यवाद! तपाईंले इमेल अपडेटहरूको लागि सदस्यता लिनुभएको छ।"
             data-err-invalid="कृपया मान्य इमेल लेख्नुहोस् र सहमति बक्समा चिन्ह लगाउनुहोस्।">
+        <div class="form-honeypot" aria-hidden="true">
+          <label for="newsletter-website">यो खाली छोड्नुहोस्</label>
+          <input type="text" id="newsletter-website" name="companyWebsite" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="lang" value="ne" />
         <div class="newsletter-input-group">
           <label for="newsletter-email" class="sr-only">इमेल ठेगाना</label>
           <input type="email" id="newsletter-email" name="email" class="newsletter-input" 
