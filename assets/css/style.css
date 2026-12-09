@@ -2770,7 +2770,20 @@ main {
 .period-btn:hover { color: var(--text); background: var(--bg-card); }
 .period-btn.active { background: var(--accent); color: #fff; }
 .chart-wrap { position: relative; height: 165px; }
-.chart-wrap canvas { width: 100% !important; height: 100% !important; }
+.chart-wrap svg { width: 100%; height: 100%; }
+.rate-chart-summary,
+.rate-chart-disclaimer {
+  margin-top: 0.55rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.rate-alert-form {
+  max-width: none;
+  text-align: left;
+}
+.rate-alert-form .newsletter-input {
+  width: 100%;
+}
 
 /* ── Comparison Section ────────────────────────────────────────────────────── */
 .cmp-header-card {
@@ -3126,6 +3139,8 @@ main {
     box-shadow: none;
   }
 }
+
+
 
 /* ── Disclosure Footer ─────────────────────────────────────────────────────── */
 .cmp-footer-card {
