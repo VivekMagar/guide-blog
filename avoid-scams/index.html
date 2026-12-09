@@ -32,6 +32,7 @@
   <meta name="twitter:description" content="Job-search resources and the four-step DOFE recruitment scam checklist for Nepalese workers." />
   <meta name="twitter:image" content="https://newcomers-guide-blog.netlify.app/assets/images/og-image.png" />
   <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/scam-checker.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sathi Romania","url":"https://newcomers-guide-blog.netlify.app/","description":"Job-search resources and the four-step DOFE recruitment scam checklist for Nepalese workers.","inLanguage":["en","ne"]}</script>
 </head>
 <body data-slug="avoid-scams">
@@ -163,6 +164,56 @@
             <div><strong>Bank Transfer &amp; Official Receipt:</strong> Always pay through official bank channels with an authorized company invoice. Keep all WhatsApp chats, payment slips, and contracts.</div>
           </div>
         </div>
+        <div class="scam-checker">
+          <h4>Check your recruitment offer</h4>
+          <p>Answer six questions. Your answers stay in this browser session and are not saved.</p>
+          <p id="scam-checker-progress" aria-live="polite"></p>
+          <form id="scam-checker-form" novalidate>
+            <fieldset data-scam-step>
+              <legend>Do you have an LT number, and have you verified it on <a href="https://dofe.gov.np" target="_blank" rel="noopener">dofe.gov.np</a>?</legend>
+              <label><input type="radio" name="scam-1" value="yes" /> Yes</label>
+              <label><input type="radio" name="scam-1" value="no" /> No</label>
+              <button type="button" class="btn btn-primary" data-scam-action="next">Next</button>
+            </fieldset>
+            <fieldset data-scam-step hidden>
+              <legend>Have you confirmed that the manpower agency is licensed?</legend>
+              <label><input type="radio" name="scam-2" value="yes" /> Yes</label>
+              <label><input type="radio" name="scam-2" value="no" /> No</label>
+              <button type="button" class="btn btn-secondary" data-scam-action="back">Back</button>
+              <button type="button" class="btn btn-primary" data-scam-action="next">Next</button>
+            </fieldset>
+            <fieldset data-scam-step hidden>
+              <legend>Is anyone asking you to pay cash in advance?</legend>
+              <label><input type="radio" name="scam-3" value="yes" /> Yes</label>
+              <label><input type="radio" name="scam-3" value="no" /> No</label>
+              <button type="button" class="btn btn-secondary" data-scam-action="back">Back</button>
+              <button type="button" class="btn btn-primary" data-scam-action="next">Next</button>
+            </fieldset>
+            <fieldset data-scam-step hidden>
+              <legend>Will you pay by bank transfer and receive an official receipt?</legend>
+              <label><input type="radio" name="scam-4" value="yes" /> Yes</label>
+              <label><input type="radio" name="scam-4" value="no" /> No</label>
+              <button type="button" class="btn btn-secondary" data-scam-action="back">Back</button>
+              <button type="button" class="btn btn-primary" data-scam-action="next">Next</button>
+            </fieldset>
+            <fieldset data-scam-step hidden>
+              <legend>Is the total demanded within the NPR 2,00,000 to NPR 3,50,000 range stated on this site?</legend>
+              <label><input type="radio" name="scam-5" value="yes" /> Yes</label>
+              <label><input type="radio" name="scam-5" value="no" /> No</label>
+              <button type="button" class="btn btn-secondary" data-scam-action="back">Back</button>
+              <button type="button" class="btn btn-primary" data-scam-action="next">Next</button>
+            </fieldset>
+            <fieldset data-scam-step hidden>
+              <legend>Do you have a written work permit sponsored by the employer?</legend>
+              <label><input type="radio" name="scam-6" value="yes" /> Yes</label>
+              <label><input type="radio" name="scam-6" value="no" /> No</label>
+              <button type="button" class="btn btn-secondary" data-scam-action="back">Back</button>
+              <button type="button" class="btn btn-primary" data-scam-action="next">See result</button>
+            </fieldset>
+            <p id="scam-checker-status" role="alert" aria-live="assertive"></p>
+          </form>
+          <div id="scam-checker-result" class="scam-checker-result" tabindex="-1" aria-live="polite" hidden></div>
+        </div>
       </div>
     </div>
   </section>
@@ -230,5 +281,6 @@
     };
   </script>
   <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/scam-checker.js"></script>
 </body>
 </html>
