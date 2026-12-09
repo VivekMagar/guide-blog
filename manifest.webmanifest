@@ -1,0 +1,19 @@
+{
+  "name": "Sathi Romania",
+  "short_name": "Sathi",
+  "description": "A practical guide for Nepalese workers living and working in Romania.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f8f5",
+  "theme_color": "#1f3f7a",
+  "icons": [
+    {
+      "src": "/assets/images/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
