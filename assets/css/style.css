@@ -1060,6 +1060,65 @@ main {
 .community-share-links .community-share-status {
   margin-top: 0.65rem;
 }
+.header-search {
+  position: relative;
+}
+.header-search summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  list-style: none;
+}
+.header-search summary::-webkit-details-marker {
+  display: none;
+}
+.header-search summary svg {
+  width: 20px;
+  height: 20px;
+}
+.header-search form {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  display: flex;
+  gap: 0.5rem;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 0.65rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.header-search .newsletter-input {
+  min-width: 0;
+}
+.search-page {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+.search-page .card {
+  padding: 1.5rem;
+}
+.search-results {
+  margin: 1.5rem 0 0;
+  padding-left: 1.5rem;
+}
+.search-results li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.search-results a {
+  font-weight: 700;
+}
+.search-results p {
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+}
 .salary-subsection h3,
 .salary-benefits legend {
   margin-bottom: 0.8rem;

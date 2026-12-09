@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search — Sathi Romania</title>
+  <meta name="description" content="Search Sathi Romania guides and pages." />
+  <link rel="canonical" href="https://newcomers-guide-blog.netlify.app/search/" />
+  <link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/search/" />
+  <link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/search/" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header" data-pagefind-ignore>
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="Sathi Romania">
+        <span class="brand-flag">🇷🇴 🇳🇵</span><span class="brand-text">Sathi Romania</span><span class="brand-sub">Expat Guide</span>
+      </a>
+      <nav data-pagefind-ignore class="site-nav" aria-label="Main Navigation">
+        <a href="/start-here/" class="nav-link">Start Here</a><a href="/send-money/" class="nav-link">Send Money</a><a href="/tools/" class="nav-link">Tools</a><a href="/community/" class="nav-link">Community</a><a href="/blog/" class="nav-link">Guides &amp; Blog</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="/search/" class="lang-btn active" lang="en" hreflang="en" aria-label="English">English</a>
+          <a href="/ne/search/" class="lang-btn" lang="ne" hreflang="ne" aria-label="नेपाली">नेपाली</a>
+        </div>
+        <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark/light mode"><span class="theme-icon"></span></button>
+        <button type="button" class="mobile-nav-toggle" aria-expanded="false" aria-label="Toggle mobile menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div data-pagefind-ignore class="mobile-nav-drawer" aria-label="Mobile Navigation">
+    <a href="/start-here/" class="nav-link">Start Here</a><a href="/send-money/" class="nav-link">Send Money</a><a href="/tools/" class="nav-link">Tools</a><a href="/community/" class="nav-link">Community</a><a href="/blog/" class="nav-link">Guides &amp; Blog</a>
+  </div>
+  <main id="main-content" class="container search-page">
+    <section class="card">
+      <h1 class="section-title">Search Sathi Romania</h1>
+      <form id="site-search-form" class="newsletter-form" role="search">
+        <label for="site-search-query">Search guides and pages</label>
+        <div class="newsletter-input-group">
+          <input id="site-search-query" class="newsletter-input" type="search" name="q" required />
+          <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+      </form>
+      <p id="site-search-status" class="newsletter-status" role="status" aria-live="polite"></p>
+      <ol id="site-search-results" class="search-results" aria-label="Search results"></ol>
+    </section>
+  </main>
+  <footer class="site-footer" data-pagefind-ignore>
+    <div class="container"><p><a href="/">Sathi Romania</a> · <a href="/privacy/">Privacy Policy</a></p></div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/search.js"></script>
+</body>
+</html>

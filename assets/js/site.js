@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initAnalytics();
   initCommunityButtons();
   initShareButtons();
+  initHeaderSearch();
 });
 
 // ── Mobile Sticky Bottom Action Bar (Thumb Navigation) ────────────────────────
@@ -566,6 +567,38 @@ function initShareButtons() {
 
   var main = document.querySelector('#main-content');
   if (main) main.appendChild(section);
+}
+
+function initHeaderSearch() {
+  var actions = document.querySelector('.header-actions');
+  if (!actions || actions.querySelector('.header-search')) return;
+  var isNepali = document.documentElement.lang === 'ne';
+  var searchPath = isNepali ? '/ne/search/' : '/search/';
+  var search = document.createElement('details');
+  search.className = 'header-search';
+  var summary = document.createElement('summary');
+  summary.setAttribute('aria-label', isNepali ? 'खोज्नुहोस्' : 'Search');
+  summary.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>';
+  var form = document.createElement('form');
+  form.action = searchPath;
+  form.method = 'get';
+  form.setAttribute('role', 'search');
+  var input = document.createElement('input');
+  input.type = 'search';
+  input.name = 'q';
+  input.className = 'newsletter-input';
+  input.placeholder = isNepali ? 'गाइड खोज्नुहोस्' : 'Search guides';
+  input.setAttribute('aria-label', isNepali ? 'गाइड र पृष्ठहरू खोज्नुहोस्' : 'Search guides and pages');
+  input.required = true;
+  var button = document.createElement('button');
+  button.type = 'submit';
+  button.className = 'btn btn-secondary';
+  button.textContent = isNepali ? 'खोज्नुहोस्' : 'Search';
+  form.appendChild(input);
+  form.appendChild(button);
+  search.appendChild(summary);
+  search.appendChild(form);
+  actions.insertBefore(search, actions.firstChild);
 }
 
 // ── Privacy-Friendly Analytics (Plausible / Umami) ───────────────────────────

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>खोज्नुहोस् — साथी रोमानिया</title>
+  <meta name="description" content="साथी रोमानियाका गाइड र पृष्ठहरू खोज्नुहोस्।" />
+  <link rel="canonical" href="https://newcomers-guide-blog.netlify.app/ne/search/" />
+  <link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/search/" />
+  <link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/search/" />
+  <link rel="preload" href="/assets/fonts/noto-sans-devanagari-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">मुख्य सामग्रीमा जानुहोस्</a>
+  <header class="site-header" data-pagefind-ignore>
+    <div class="container header-inner">
+      <a href="/ne/" class="brand" aria-label="साथी रोमानिया">
+        <span class="brand-flag">🇷🇴 🇳🇵</span><span class="brand-text">साथी रोमानिया</span><span class="brand-sub">रोमानियाका नेपालीका लागि गाइड</span>
+      </a>
+      <nav data-pagefind-ignore class="site-nav" aria-label="मुख्य नेभिगेसन">
+        <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a><a href="/ne/send-money/" class="nav-link">पैसा पठाउनुहोस्</a><a href="/ne/tools/" class="nav-link">उपकरणहरू</a><a href="/ne/community/" class="nav-link">समुदाय</a><a href="/ne/blog/" class="nav-link">गाइड तथा ब्लग</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="भाषा">
+          <a href="/search/" class="lang-btn" lang="en" hreflang="en" aria-label="English">English</a>
+          <a href="/ne/search/" class="lang-btn active" lang="ne" hreflang="ne" aria-label="नेपाली">नेपाली</a>
+        </div>
+        <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="थिम बदल्नुहोस्"><span class="theme-icon"></span></button>
+        <button type="button" class="mobile-nav-toggle" aria-expanded="false" aria-label="मोबाइल मेनु खोल्नुहोस्"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div data-pagefind-ignore class="mobile-nav-drawer" aria-label="मोबाइल नेभिगेसन">
+    <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a><a href="/ne/send-money/" class="nav-link">पैसा पठाउनुहोस्</a><a href="/ne/tools/" class="nav-link">उपकरणहरू</a><a href="/ne/community/" class="nav-link">समुदाय</a><a href="/ne/blog/" class="nav-link">गाइड तथा ब्लग</a>
+  </div>
+  <main id="main-content" class="container search-page">
+    <section class="card">
+      <h1 class="section-title">साथी रोमानियामा खोज्नुहोस्</h1>
+      <form id="site-search-form" class="newsletter-form" role="search">
+        <label for="site-search-query">गाइड र पृष्ठहरू खोज्नुहोस्</label>
+        <div class="newsletter-input-group">
+          <input id="site-search-query" class="newsletter-input" type="search" name="q" required />
+          <button class="btn btn-primary" type="submit">खोज्नुहोस्</button>
+        </div>
+      </form>
+      <p id="site-search-status" class="newsletter-status" role="status" aria-live="polite"></p>
+      <ol id="site-search-results" class="search-results" aria-label="खोज परिणामहरू"></ol>
+    </section>
+  </main>
+  <footer class="site-footer" data-pagefind-ignore>
+    <div class="container"><p><a href="/ne/">साथी रोमानिया</a> · <a href="/ne/privacy/">गोपनीयता नीति</a></p></div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/search.js"></script>
+</body>
+</html>
