@@ -1130,6 +1130,9 @@ main {
   white-space: nowrap !important;
   border: 0 !important;
 }
+.community-stories-card[hidden] {
+  display: none !important;
+}
 .salary-subsection h3,
 .salary-benefits legend {
   margin-bottom: 0.8rem;

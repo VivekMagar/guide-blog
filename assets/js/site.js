@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initCommunityButtons();
   initShareButtons();
   initHeaderSearch();
+  initApprovedStories();
 });
 
 // ── Mobile Sticky Bottom Action Bar (Thumb Navigation) ────────────────────────
@@ -596,6 +597,48 @@ function initHeaderSearch() {
   search.appendChild(summary);
   search.appendChild(form);
   actions.insertBefore(search, actions.firstChild);
+}
+
+function initApprovedStories() {
+  var storiesCard = document.querySelector('.community-stories-card');
+  var storyList = document.getElementById('community-stories-list');
+  if (!storiesCard || !storyList) return;
+
+  storiesCard.hidden = true;
+  fetch('/data/stories.json')
+    .then(function(response) {
+      if (!response.ok) throw new Error('Unable to load approved community stories.');
+      return response.json();
+    })
+    .then(function(stories) {
+      if (!Array.isArray(stories)) throw new Error('Community stories must be a JSON array.');
+      var language = document.documentElement.lang === 'ne' ? 'ne' : 'en';
+      var approvedStories = stories.filter(function(story) {
+        return story && story.approved === true && story.lang === language &&
+          typeof story.text === 'string' && story.text.trim();
+      });
+      if (!approvedStories.length) return;
+
+      storyList.replaceChildren();
+      approvedStories.forEach(function(story) {
+        var article = document.createElement('article');
+        article.className = 'community-story';
+        var header = document.createElement('div');
+        header.className = 'community-story-header';
+        var author = document.createElement('span');
+        author.textContent = [story.name, story.city].filter(Boolean).join(' · ') || (language === 'ne' ? 'नाम नखुलाइएको' : 'Anonymous');
+        header.appendChild(author);
+        article.appendChild(header);
+        var text = document.createElement('p');
+        text.textContent = story.text;
+        article.appendChild(text);
+        storyList.appendChild(article);
+      });
+      storiesCard.hidden = false;
+    })
+    .catch(function(error) {
+      console.error('Unable to load approved community stories:', error);
+    });
 }
 
 // ── Privacy-Friendly Analytics (Plausible / Umami) ───────────────────────────
