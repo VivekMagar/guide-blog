@@ -1035,6 +1035,31 @@ main {
   border-radius: var(--radius);
   background: var(--bg-card);
 }
+
+.community-join-card,
+.community-share-links {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+}
+.community-join-card .section-title,
+.community-share-links .section-title {
+  margin-bottom: 0.85rem;
+  font-size: 1.2rem;
+}
+.community-join-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.community-join-actions .btn {
+  min-height: 44px;
+}
+.community-share-links .community-share-status {
+  margin-top: 0.65rem;
+}
 .salary-subsection h3,
 .salary-benefits legend {
   margin-bottom: 0.8rem;

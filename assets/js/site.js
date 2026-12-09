@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', function() {
   initQuickPresets();
   initNewsletter();
   initAnalytics();
+  initCommunityButtons();
+  initShareButtons();
 });
 
 // ── Mobile Sticky Bottom Action Bar (Thumb Navigation) ────────────────────────
@@ -427,6 +429,143 @@ function initNewsletter() {
       }
     });
   });
+}
+
+// ── Community Links and Page Sharing ─────────────────────────────────────────
+function initCommunityButtons() {
+  var slug = document.body.dataset.slug;
+  if (slug !== 'home' && slug !== 'community') return;
+
+  fetch('/data/site-config.json')
+    .then(function(response) {
+      if (!response.ok) throw new Error('Unable to load site configuration.');
+      return response.json();
+    })
+    .then(function(config) {
+      var isNepali = document.documentElement.lang === 'ne';
+      var labels = isNepali
+        ? { title: 'हाम्रो समुदायमा जोडिनुहोस्', facebook: 'Facebook समूह', whatsapp: 'WhatsApp समूह', viber: 'Viber समुदाय' }
+        : { title: 'Join our community', facebook: 'Facebook group', whatsapp: 'WhatsApp group', viber: 'Viber community' };
+      var links = [
+        { key: 'facebookGroupUrl', label: labels.facebook },
+        { key: 'whatsappGroupUrl', label: labels.whatsapp },
+        { key: 'viberCommunityUrl', label: labels.viber }
+      ];
+      var section = document.createElement('section');
+      section.className = 'card community-join-card';
+      section.setAttribute('aria-labelledby', 'community-join-title');
+
+      var heading = document.createElement('h2');
+      heading.className = 'section-title';
+      heading.id = 'community-join-title';
+      heading.textContent = labels.title;
+      section.appendChild(heading);
+
+      var actions = document.createElement('div');
+      actions.className = 'community-join-actions';
+      links.forEach(function(item) {
+        var url = config[item.key];
+        if (!url) return;
+        var link = document.createElement('a');
+        link.className = 'btn btn-secondary';
+        link.href = url;
+        link.textContent = item.label;
+        link.rel = 'noopener noreferrer';
+        actions.appendChild(link);
+      });
+      if (!actions.children.length) return;
+      section.appendChild(actions);
+
+      var target = document.querySelector('.community-experience-section .container') || document.querySelector('#main-content');
+      if (target) target.appendChild(section);
+    })
+    .catch(function(error) {
+      console.error('Unable to load community links:', error);
+    });
+}
+
+function initShareButtons() {
+  var path = window.location.pathname;
+  var isGuide = /\/guides\/[^/]+\/?$/.test(path);
+  var isTool = /\/tools(?:\/|$)/.test(path) || /\/send-money\/?$/.test(path);
+  if (!isGuide && !isTool) return;
+
+  var isNepali = document.documentElement.lang === 'ne';
+  var title = document.querySelector('h1');
+  var pageTitle = title ? title.textContent.trim() : document.title;
+  var pageUrl = window.location.href;
+  var encodedText = encodeURIComponent(pageTitle + ' ' + pageUrl);
+  var encodedUrl = encodeURIComponent(pageUrl);
+  var section = document.createElement('section');
+  section.className = 'community-share-links';
+  section.setAttribute('aria-labelledby', 'share-page-title');
+
+  var heading = document.createElement('h2');
+  heading.className = 'section-title';
+  heading.id = 'share-page-title';
+  heading.textContent = isNepali ? 'यो पृष्ठ साझा गर्नुहोस्' : 'Share this page';
+  section.appendChild(heading);
+
+  var actions = document.createElement('div');
+  actions.className = 'community-join-actions';
+  [
+    { label: 'WhatsApp', href: 'https://wa.me/?text=' + encodedText },
+    { label: 'Viber', href: 'viber://forward?text=' + encodedText },
+    { label: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl }
+  ].forEach(function(item) {
+    var link = document.createElement('a');
+    link.className = 'btn btn-secondary';
+    link.href = item.href;
+    link.textContent = item.label;
+    link.rel = 'noopener noreferrer';
+    if (item.label !== 'Viber') {
+      link.target = '_blank';
+    }
+    actions.appendChild(link);
+  });
+
+  var copyButton = document.createElement('button');
+  copyButton.type = 'button';
+  copyButton.className = 'btn btn-secondary';
+  copyButton.textContent = isNepali ? 'लिङ्क प्रतिलिपि गर्नुहोस्' : 'Copy link';
+  actions.appendChild(copyButton);
+
+  var status = document.createElement('p');
+  status.className = 'community-share-status';
+  status.setAttribute('role', 'status');
+  section.appendChild(actions);
+  section.appendChild(status);
+
+  if (navigator.share && window.matchMedia('(max-width: 768px)').matches) {
+    var shareButton = document.createElement('button');
+    shareButton.type = 'button';
+    shareButton.className = 'btn btn-primary';
+    shareButton.textContent = isNepali ? 'साझा गर्नुहोस्' : 'Share';
+    shareButton.addEventListener('click', function() {
+      navigator.share({ title: pageTitle, url: pageUrl }).catch(function(error) {
+        if (error.name !== 'AbortError') console.error('Unable to share this page:', error);
+      });
+    });
+    actions.insertBefore(shareButton, actions.firstChild);
+  }
+
+  copyButton.addEventListener('click', function() {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      status.textContent = isNepali
+        ? 'लिङ्क प्रतिलिपि गर्न सकिएन। कृपया ब्राउजरको ठेगाना प्रतिलिपि गर्नुहोस्।'
+        : 'Could not copy the link. Please copy it from your browser address bar.';
+      return;
+    }
+    navigator.clipboard.writeText(pageUrl).then(function() {
+      status.textContent = isNepali ? 'लिङ्क प्रतिलिपि भयो।' : 'Link copied.';
+    }).catch(function(error) {
+      console.error('Unable to copy the page link:', error);
+      status.textContent = isNepali ? 'लिङ्क प्रतिलिपि गर्न सकिएन।' : 'Could not copy the link.';
+    });
+  });
+
+  var main = document.querySelector('#main-content');
+  if (main) main.appendChild(section);
 }
 
 // ── Privacy-Friendly Analytics (Plausible / Umami) ───────────────────────────
