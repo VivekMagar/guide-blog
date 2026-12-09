@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var currentStep = 0;
   var isNepali = document.documentElement.lang === 'ne';
   var labels = isNepali ? {
-    progress: function(step) { return 'चरण ' + step + ' मध्ये ६'; },
+    progress: function(step) { return 'चरण ' + new Intl.NumberFormat('ne-NP').format(step) + ' / ६'; },
     required: 'अर्को चरणमा जान एउटा उत्तर छान्नुहोस्।',
     noFlags: 'तपाईंका उत्तरमा ठगीका संकेत भेटिएनन्।',
     flags: 'ठगीका संकेत भेटिए',
@@ -50,7 +50,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     progress.textContent = labels.progress(index + 1);
     status.textContent = '';
-    steps[index].querySelector('input').focus();
+    steps[index].querySelector('input').focus({ preventScroll: true });
+    steps[index].scrollIntoView({ block: 'center' });
   }
 
   function showResult() {

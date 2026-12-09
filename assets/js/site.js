@@ -100,7 +100,7 @@ function initMobileBottomNav() {
     '  <span class="tab-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>',
     '  <span>' + labels.home + '</span>',
     '</a>',
-    '<a href="' + startUrl + '" class="sathi-bottom-tab' + (isStart ? ' active' : '') + '">',
+    '<a href="' + startUrl + '" aria-label="' + (isNepali ? 'यहाँबाट सुरु गर्नुहोस्' : 'Start Here') + '" class="sathi-bottom-tab' + (isStart ? ' active' : '') + '">',
     '  <span class="tab-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg></span>',
     '  <span>' + labels.start + '</span>',
     '</a>',
