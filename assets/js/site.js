@@ -22,7 +22,38 @@ document.addEventListener('DOMContentLoaded', function() {
   initShareButtons();
   initHeaderSearch();
   initApprovedStories();
+  initEmergencyFooterLink();
+  initPWA();
 });
+
+function initEmergencyFooterLink() {
+  var isNepali = document.documentElement.lang === 'ne';
+  var href = isNepali ? '/ne/emergency/' : '/emergency/';
+  var links = document.querySelector('.footer-links');
+  if (!links || links.querySelector('a[href="' + href + '"]')) return;
+
+  var item = document.createElement('li');
+  var link = document.createElement('a');
+  link.href = href;
+  link.textContent = isNepali ? 'आपत्कालीन सम्पर्कहरू' : 'Emergency contacts';
+  item.appendChild(link);
+  links.appendChild(item);
+}
+
+function initPWA() {
+  if (!document.querySelector('link[rel="manifest"]')) {
+    var manifest = document.createElement('link');
+    manifest.rel = 'manifest';
+    manifest.href = '/manifest.webmanifest';
+    document.head.appendChild(manifest);
+  }
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+    navigator.serviceWorker.register('/sw.js').catch(function(error) {
+      console.error('Service worker registration failed:', error);
+    });
+  }
+}
 
 // ── Mobile Sticky Bottom Action Bar (Thumb Navigation) ────────────────────────
 function initMobileBottomNav() {

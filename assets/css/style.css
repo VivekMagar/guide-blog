@@ -5100,3 +5100,24 @@ html[lang="ne"] .footer-language-switch {
     text-transform: none;
   }
 }
+
+@media (max-width: 400px) {
+  body .header-inner {
+    gap: 0.25rem;
+  }
+
+  body .header-actions {
+    gap: 0.15rem;
+  }
+
+  body .brand {
+    gap: 0.3rem;
+    font-size: 0.95rem;
+  }
+
+  body .lang-btn {
+    min-height: 44px;
+    padding: 0.2rem 0.25rem;
+    font-size: 0.7rem;
+  }
+}

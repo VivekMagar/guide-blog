@@ -12,6 +12,9 @@
   padding: 0;
   border: 0;
 }
+.scam-checker fieldset[hidden] {
+  display: none;
+}
 .scam-checker legend {
   margin-bottom: 0.6rem;
   color: var(--text);

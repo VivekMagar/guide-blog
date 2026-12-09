@@ -1,0 +1,126 @@
+.print-button {
+  margin-top: 1rem;
+}
+.emergency-page {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+.emergency-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.emergency-contact {
+  padding: 1.25rem;
+}
+.emergency-contact h2 {
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+}
+.emergency-number {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  color: var(--accent);
+  font-size: 2rem;
+  font-weight: 800;
+}
+.emergency-contact p {
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+}
+@media (min-width: 700px) {
+  .emergency-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+
+  .site-header,
+  .site-nav,
+  .mobile-nav-drawer,
+  .site-footer,
+  .sathi-bottom-bar,
+  .cookie-banner,
+  .language-suggestion,
+  .theme-toggle-btn,
+  .mobile-nav-toggle,
+  .print-button,
+  [data-pagefind-ignore] {
+    display: none !important;
+  }
+
+  .container,
+  .guide-layout,
+  .guide-content,
+  .prose {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .guide-sidebar,
+  .hero-actions,
+  .scam-checker-result button {
+    display: none !important;
+  }
+
+  .scam-checker form {
+    display: block !important;
+  }
+  .scam-checker fieldset,
+  .scam-checker fieldset[hidden] {
+    display: grid !important;
+    margin: 0.8rem 0;
+    padding: 0.65rem;
+    border: 1px solid #999;
+    break-inside: avoid;
+  }
+  .scam-checker form button,
+  #scam-checker-status {
+    display: none !important;
+  }
+
+  .guide-content,
+  .scam-verify-card,
+  .scam-checker,
+  .guides-grid,
+  .guide-card,
+  .emergency-contact,
+  .card,
+  .checklist {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .guide-body,
+  .scam-verify-steps,
+  .checklist {
+    display: block !important;
+  }
+
+  .checklist-item,
+  .scam-step-item {
+    break-inside: avoid;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+}
