@@ -547,16 +547,21 @@ function createCommunityLinks(links, compact) {
 
 function initShareButtons() {
   var path = window.location.pathname;
-  var isGuide = /\/guides\/[^/]+\/?$/.test(path);
-  var isTool = /\/tools(?:\/|$)/.test(path) || /\/send-money\/?$/.test(path);
-  if (!isGuide && !isTool) return;
+  var isGuide = /\/guides\/[^/]+\/?$/.test(path) || /\/(?:start-here|cost-of-living)\/?$/.test(path);
+  var isTool = /\/tools(?:\/|$)/.test(path) || /\/send-money\/?$/.test(path) ||
+    /\/avoid-scams\/?$/.test(path);
+  var isHome = document.body.dataset.slug === 'home';
+  if (!isHome && !isGuide && !isTool) return;
 
   var isNepali = document.documentElement.lang === 'ne';
   var title = document.querySelector('h1');
   var pageTitle = title ? title.textContent.trim() : document.title;
-  var pageUrl = window.location.href;
-  var encodedText = encodeURIComponent(pageTitle + ' ' + pageUrl);
+  var canonical = document.querySelector('link[rel="canonical"]');
+  var pageUrl = canonical ? canonical.href : new URL(window.location.pathname, window.location.origin).href;
+  var shareText = (isNepali ? 'यो उपयोगी पृष्ठ हेर्नुहोस्:' : 'Take a look at this useful guide:') + ' ' + pageTitle;
+  var encodedText = encodeURIComponent(shareText + ' ' + pageUrl);
   var encodedUrl = encodeURIComponent(pageUrl);
+  var encodedQuote = encodeURIComponent(shareText);
   var section = document.createElement('section');
   section.className = 'community-share-links';
   section.setAttribute('aria-labelledby', 'share-page-title');
@@ -572,7 +577,7 @@ function initShareButtons() {
   [
     { label: 'WhatsApp', href: 'https://wa.me/?text=' + encodedText },
     { label: 'Viber', href: 'viber://forward?text=' + encodedText },
-    { label: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl }
+    { label: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl + '&quote=' + encodedQuote }
   ].forEach(function(item) {
     var link = document.createElement('a');
     link.className = 'btn btn-secondary';
@@ -603,7 +608,7 @@ function initShareButtons() {
     shareButton.className = 'btn btn-primary';
     shareButton.textContent = isNepali ? 'साझा गर्नुहोस्' : 'Share';
     shareButton.addEventListener('click', function() {
-      navigator.share({ title: pageTitle, url: pageUrl }).catch(function(error) {
+      navigator.share({ title: pageTitle, text: shareText, url: pageUrl }).catch(function(error) {
         if (error.name !== 'AbortError') console.error('Unable to share this page:', error);
       });
     });
@@ -611,17 +616,39 @@ function initShareButtons() {
   }
 
   copyButton.addEventListener('click', function() {
-    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+    function showCopyResult(success) {
       status.textContent = isNepali
-        ? 'लिङ्क प्रतिलिपि गर्न सकिएन। कृपया ब्राउजरको ठेगाना प्रतिलिपि गर्नुहोस्।'
-        : 'Could not copy the link. Please copy it from your browser address bar.';
+        ? (success ? 'लिङ्क प्रतिलिपि भयो।' : 'लिङ्क प्रतिलिपि गर्न सकिएन।')
+        : (success ? 'Link copied.' : 'Could not copy the link.');
+    }
+
+    function fallbackCopy() {
+      var textarea = document.createElement('textarea');
+      textarea.value = pageUrl;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      var copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (error) {
+        console.error('Unable to copy the page link:', error);
+      }
+      textarea.remove();
+      showCopyResult(copied);
+    }
+
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      fallbackCopy();
       return;
     }
     navigator.clipboard.writeText(pageUrl).then(function() {
-      status.textContent = isNepali ? 'लिङ्क प्रतिलिपि भयो।' : 'Link copied.';
+      showCopyResult(true);
     }).catch(function(error) {
       console.error('Unable to copy the page link:', error);
-      status.textContent = isNepali ? 'लिङ्क प्रतिलिपि गर्न सकिएन।' : 'Could not copy the link.';
+      fallbackCopy();
     });
   });
 
