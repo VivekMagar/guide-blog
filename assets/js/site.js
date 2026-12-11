@@ -605,8 +605,10 @@ function initHeaderSearch() {
   var searchPath = isNepali ? '/ne/search/' : '/search/';
   var search = document.createElement('details');
   search.className = 'header-search';
+  search.setAttribute('data-pagefind-ignore', '');
   var summary = document.createElement('summary');
   summary.setAttribute('aria-label', isNepali ? 'खोज्नुहोस्' : 'Search');
+  summary.setAttribute('title', isNepali ? 'खोज्नुहोस्' : 'Search');
   summary.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>';
   var form = document.createElement('form');
   form.action = searchPath;
@@ -627,7 +629,15 @@ function initHeaderSearch() {
   form.appendChild(button);
   search.appendChild(summary);
   search.appendChild(form);
-  actions.insertBefore(search, actions.firstChild);
+  var languageSwitch = actions.querySelector('.lang-switch');
+  if (languageSwitch && languageSwitch.nextSibling) {
+    actions.insertBefore(search, languageSwitch.nextSibling);
+  } else {
+    actions.insertBefore(search, actions.firstChild);
+  }
+  search.addEventListener('toggle', function() {
+    if (search.open) input.focus();
+  });
 }
 
 function initApprovedStories() {

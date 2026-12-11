@@ -9,7 +9,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
   var params = new URLSearchParams(window.location.search);
   input.value = params.get('q') || '';
-  var pagefindPromise = import('/pagefind/pagefind.js');
+  var pagefindPromise;
+
+  function loadPagefind() {
+    if (!pagefindPromise) pagefindPromise = import('/pagefind/pagefind.js');
+    return pagefindPromise;
+  }
 
   function runSearch(query) {
     status.className = 'newsletter-status';
@@ -21,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     status.className = 'newsletter-status';
     status.textContent = document.documentElement.lang === 'ne' ? 'खोज्दै…' : 'Searching…';
-    pagefindPromise.then(function(pagefind) {
+    loadPagefind().then(function(pagefind) {
       return pagefind.search(query);
     }).then(function(search) {
       return Promise.all(search.results.map(function(result) {
@@ -36,7 +41,27 @@ document.addEventListener('DOMContentLoaded', function() {
       });
 
       if (!pages.length) {
-        status.textContent = document.documentElement.lang === 'ne' ? 'कुनै नतिजा भेटिएन।' : 'No results found.';
+        var isNepali = document.documentElement.lang === 'ne';
+        status.textContent = isNepali
+          ? 'कुनै नतिजा भेटिएन। यहाँबाट सुरु गर्नुहोस् वा प्रश्नोत्तर हेर्नुहोस्।'
+          : 'No results found. Try the Start Here page or FAQ.';
+        [
+          {
+            href: isNepali ? '/ne/start-here/' : '/start-here/',
+            text: isNepali ? 'यहाँबाट सुरु गर्नुहोस्' : 'Start Here'
+          },
+          {
+            href: isNepali ? '/ne/faq/' : '/faq/',
+            text: isNepali ? 'बारम्बार सोधिने प्रश्नहरू' : 'Frequently Asked Questions'
+          }
+        ].forEach(function(suggestion) {
+          var item = document.createElement('li');
+          var link = document.createElement('a');
+          link.href = suggestion.href;
+          link.textContent = suggestion.text;
+          item.appendChild(link);
+          resultsList.appendChild(item);
+        });
         return;
       }
       status.textContent = document.documentElement.lang === 'ne'

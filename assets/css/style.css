@@ -1097,6 +1097,20 @@ main {
 .header-search .newsletter-input {
   min-width: 0;
 }
+@media (max-width: 640px) {
+  .header-search[open] form {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    width: 100%;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .header-search form .newsletter-input,
+  .header-search form .btn {
+    min-height: 44px;
+  }
+}
 .search-page {
   padding-top: 2rem;
   padding-bottom: 3rem;
