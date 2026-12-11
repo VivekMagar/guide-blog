@@ -464,8 +464,6 @@ function initNewsletter() {
 // ── Community Links and Page Sharing ─────────────────────────────────────────
 function initCommunityButtons() {
   var slug = document.body.dataset.slug;
-  if (slug !== 'home' && slug !== 'community') return;
-
   fetch('/data/site-config.json')
     .then(function(response) {
       if (!response.ok) throw new Error('Unable to load site configuration.');
@@ -477,41 +475,74 @@ function initCommunityButtons() {
         ? { title: 'हाम्रो समुदायमा जोडिनुहोस्', facebook: 'Facebook समूह', whatsapp: 'WhatsApp समूह', viber: 'Viber समुदाय' }
         : { title: 'Join our community', facebook: 'Facebook group', whatsapp: 'WhatsApp group', viber: 'Viber community' };
       var links = [
-        { key: 'facebookGroupUrl', label: labels.facebook },
-        { key: 'whatsappGroupUrl', label: labels.whatsapp },
-        { key: 'viberCommunityUrl', label: labels.viber }
-      ];
-      var section = document.createElement('section');
-      section.className = 'card community-join-card';
-      section.setAttribute('aria-labelledby', 'community-join-title');
-
-      var heading = document.createElement('h2');
-      heading.className = 'section-title';
-      heading.id = 'community-join-title';
-      heading.textContent = labels.title;
-      section.appendChild(heading);
-
-      var actions = document.createElement('div');
-      actions.className = 'community-join-actions';
-      links.forEach(function(item) {
-        var url = config[item.key];
-        if (!url) return;
-        var link = document.createElement('a');
-        link.className = 'btn btn-secondary';
-        link.href = url;
-        link.textContent = item.label;
-        link.rel = 'noopener noreferrer';
-        actions.appendChild(link);
+        { url: config.facebookGroupUrl, label: labels.facebook, icon: 'facebook' },
+        { url: config.whatsappGroupUrl, label: labels.whatsapp, icon: 'whatsapp' },
+        { url: config.viberCommunityUrl, label: labels.viber, icon: 'viber' }
+      ].filter(function(item) {
+        return isSafeCommunityUrl(item.url);
       });
-      if (!actions.children.length) return;
-      section.appendChild(actions);
 
-      var target = document.querySelector('.community-experience-section .container') || document.querySelector('#main-content');
-      if (target) target.appendChild(section);
+      if ((slug === 'home' || slug === 'community') && links.length) {
+        var section = document.createElement('section');
+        section.className = 'card community-join-card';
+        section.setAttribute('aria-labelledby', 'community-join-title');
+
+        var heading = document.createElement('h2');
+        heading.className = 'section-title';
+        heading.id = 'community-join-title';
+        heading.textContent = labels.title;
+        section.appendChild(heading);
+        section.appendChild(createCommunityLinks(links, false));
+
+        var target = document.querySelector('.community-experience-section .container') || document.querySelector('#main-content');
+        if (target) target.appendChild(section);
+      }
+
+      var footerColumn = document.querySelector('.site-footer .footer-col');
+      if (footerColumn && links.length) {
+        var footerCommunity = document.createElement('section');
+        footerCommunity.className = 'footer-community';
+        var footerTitle = document.createElement('h3');
+        footerTitle.className = 'footer-community-title';
+        footerTitle.textContent = labels.title;
+        footerCommunity.appendChild(footerTitle);
+        footerCommunity.appendChild(createCommunityLinks(links, true));
+        footerColumn.appendChild(footerCommunity);
+      }
     })
     .catch(function(error) {
       console.error('Unable to load community links:', error);
     });
+}
+
+function isSafeCommunityUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) return false;
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch (error) {
+    return false;
+  }
+}
+
+function createCommunityLinks(links, compact) {
+  var actions = document.createElement('div');
+  actions.className = compact ? 'community-join-actions footer-community-links' : 'community-join-actions';
+  var icons = {
+    facebook: '<circle cx="12" cy="8" r="3"></circle><path d="M5 20a7 7 0 0 1 14 0"></path>',
+    whatsapp: '<path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1-4.5A7.5 7.5 0 1 1 20 11.5Z"></path><path d="M9 9.5c.5 2 2 3.5 4 4"></path>',
+    viber: '<path d="M4 5h16v11H9l-5 4V5Z"></path><path d="M8 9h8M8 12h5"></path>'
+  };
+  links.forEach(function(item) {
+    var link = document.createElement('a');
+    link.className = 'btn btn-secondary community-network-link';
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + icons[item.icon] + '</svg>';
+    link.appendChild(document.createTextNode(item.label));
+    actions.appendChild(link);
+  });
+  return actions;
 }
 
 function initShareButtons() {
