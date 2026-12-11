@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build --if-present && npx --yes pagefind@1.6.0 --site . --output-subdir pagefind"
+  command = "npm run build --if-present && npx --yes pagefind@1.6.0 --site . --output-subdir pagefind --exclude-selectors=.skip-link"
   publish = "."
 
 [functions]

@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initCommunityButtons();
   initShareButtons();
   initHeaderSearch();
+  initHeaderEmergencyLink();
   initApprovedStories();
   initEmergencyFooterLink();
   initPWA();
@@ -30,14 +31,47 @@ function initEmergencyFooterLink() {
   var isNepali = document.documentElement.lang === 'ne';
   var href = isNepali ? '/ne/emergency/' : '/emergency/';
   var links = document.querySelector('.footer-links');
-  if (!links || links.querySelector('a[href="' + href + '"]')) return;
-
-  var item = document.createElement('li');
+  if (links && links.querySelector('a[href="' + href + '"]')) return;
   var link = document.createElement('a');
   link.href = href;
-  link.textContent = isNepali ? 'आपत्कालीन सम्पर्कहरू' : 'Emergency contacts';
-  item.appendChild(link);
-  links.appendChild(item);
+  link.textContent = isNepali ? 'आपतकालीन सम्पर्क' : 'Emergency contacts';
+  if (links) {
+    var item = document.createElement('li');
+    item.appendChild(link);
+    links.appendChild(item);
+    return;
+  }
+
+  var footer = document.querySelector('.site-footer .container');
+  if (!footer) return;
+  var paragraph = document.createElement('p');
+  paragraph.className = 'footer-emergency-link';
+  paragraph.appendChild(link);
+  footer.appendChild(paragraph);
+}
+
+function initHeaderEmergencyLink() {
+  var actions = document.querySelector('.header-actions');
+  if (!actions || actions.querySelector('.header-emergency-link')) return;
+
+  var isNepali = document.documentElement.lang === 'ne';
+  var link = document.createElement('a');
+  link.className = 'header-emergency-link';
+  link.href = isNepali ? '/ne/emergency/' : '/emergency/';
+  link.setAttribute('aria-label', isNepali ? 'आपतकालीन सम्पर्क' : 'Emergency contacts');
+  link.setAttribute('title', isNepali ? 'आपतकालीन सम्पर्क' : 'Emergency contacts');
+  link.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h4l2 5-3 2a14 14 0 0 0 4 4l2-3 5 2v4a2 2 0 0 1-2 2C10 19 5 14 5 5a2 2 0 0 1 2-2Z"></path></svg>';
+  var text = document.createElement('span');
+  text.className = 'header-emergency-text';
+  text.textContent = isNepali ? 'आपतकालीन सम्पर्क' : 'Emergency contacts';
+  link.appendChild(text);
+
+  var search = actions.querySelector('.header-search');
+  if (search && search.nextSibling) {
+    actions.insertBefore(link, search.nextSibling);
+  } else {
+    actions.appendChild(link);
+  }
 }
 
 function initPWA() {
@@ -498,8 +532,9 @@ function initCommunityButtons() {
         if (target) target.appendChild(section);
       }
 
-      var footerColumn = document.querySelector('.site-footer .footer-col');
-      if (footerColumn && links.length) {
+      var footerTarget = document.querySelector('.site-footer .footer-col') ||
+        document.querySelector('.site-footer .container');
+      if (footerTarget && links.length) {
         var footerCommunity = document.createElement('section');
         footerCommunity.className = 'footer-community';
         var footerTitle = document.createElement('h3');
@@ -507,7 +542,7 @@ function initCommunityButtons() {
         footerTitle.textContent = labels.title;
         footerCommunity.appendChild(footerTitle);
         footerCommunity.appendChild(createCommunityLinks(links, true));
-        footerColumn.appendChild(footerCommunity);
+        footerTarget.appendChild(footerCommunity);
       }
     })
     .catch(function(error) {
@@ -554,11 +589,12 @@ function initShareButtons() {
   if (!isHome && !isGuide && !isTool) return;
 
   var isNepali = document.documentElement.lang === 'ne';
-  var title = document.querySelector('h1');
-  var pageTitle = title ? title.textContent.trim() : document.title;
+  var shareTitle = isNepali ? 'साथी रोमानिया' : 'Sathi Romania';
   var canonical = document.querySelector('link[rel="canonical"]');
   var pageUrl = canonical ? canonical.href : new URL(window.location.pathname, window.location.origin).href;
-  var shareText = (isNepali ? 'यो उपयोगी पृष्ठ हेर्नुहोस्:' : 'Take a look at this useful guide:') + ' ' + pageTitle;
+  var shareText = isNepali
+    ? 'उपयोगी जानकारीका लागि यो पृष्ठ हेर्नुहोस्:'
+    : 'Take a look at this useful guide:';
   var encodedText = encodeURIComponent(shareText + ' ' + pageUrl);
   var encodedUrl = encodeURIComponent(pageUrl);
   var encodedQuote = encodeURIComponent(shareText);
@@ -608,7 +644,7 @@ function initShareButtons() {
     shareButton.className = 'btn btn-primary';
     shareButton.textContent = isNepali ? 'साझा गर्नुहोस्' : 'Share';
     shareButton.addEventListener('click', function() {
-      navigator.share({ title: pageTitle, text: shareText, url: pageUrl }).catch(function(error) {
+      navigator.share({ title: shareTitle, text: shareText, url: pageUrl }).catch(function(error) {
         if (error.name !== 'AbortError') console.error('Unable to share this page:', error);
       });
     });

@@ -1,7 +1,7 @@
 'use strict';
 
 const SHELL_CACHE = 'sathi-shell-v1';
-const ASSET_CACHE = 'sathi-assets-v1';
+const ASSET_CACHE = 'sathi-assets-v2';
 const PRECACHE_URLS = [
   '/assets/css/style.css',
   '/assets/images/app-icon.svg',
