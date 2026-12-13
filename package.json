@@ -3,5 +3,14 @@
   "type": "commonjs",
   "dependencies": {
     "@netlify/blobs": "^11.1.12"
+  },
+  "scripts": {
+    "build:content": "node scripts/build-content.js",
+    "validate:jobs": "node scripts/validate-jobs.js",
+    "build": "npm run build:content && npm run validate:jobs && pagefind --site . --output-path pagefind && npm run validate:content",
+    "validate:content": "node scripts/validate-content.js"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
   }
 }

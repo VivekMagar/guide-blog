@@ -1,0 +1,86 @@
+[
+  {
+    "romanian": "Contract individual de muncă (CIM)",
+    "english": "Individual employment contract",
+    "nepali": "व्यक्तिगत रोजगार सम्झौता",
+    "explanationEn": "The written employment agreement between a worker and an employer.",
+    "explanationNe": "कामदार र रोजगारदाताबीचको लिखित रोजगार सम्झौता।"
+  },
+  {
+    "romanian": "Salariu brut",
+    "english": "Gross salary",
+    "nepali": "कुल तलब",
+    "explanationEn": "Salary before payroll deductions.",
+    "explanationNe": "तलबबाट कटौती गर्नुअघिको रकम।"
+  },
+  {
+    "romanian": "Salariu net",
+    "english": "Net salary",
+    "nepali": "हातमा आउने तलब",
+    "explanationEn": "Salary remaining after payroll deductions.",
+    "explanationNe": "तलबबाट कटौती भएपछि हातमा आउने रकम।"
+  },
+  {
+    "romanian": "CAS",
+    "english": "Pension contribution",
+    "nepali": "पेन्सन योगदान",
+    "explanationEn": "A payroll contribution shown on a payslip. The applicable rate and calculation can depend on current rules.",
+    "explanationNe": "तलब पर्चीमा देखिने पेन्सन योगदान। लागू हुने दर र हिसाब हालको नियमअनुसार फरक हुन सक्छ।"
+  },
+  {
+    "romanian": "CASS",
+    "english": "Health insurance contribution",
+    "nepali": "स्वास्थ्य बीमा योगदान",
+    "explanationEn": "A payroll contribution for health insurance, shown on a payslip.",
+    "explanationNe": "तलब पर्चीमा देखिने स्वास्थ्य बीमा योगदान।"
+  },
+  {
+    "romanian": "Impozit pe venit",
+    "english": "Income tax",
+    "nepali": "आयकर",
+    "explanationEn": "Income tax withheld from employment income where applicable.",
+    "explanationNe": "लागू हुने अवस्थामा रोजगारीको आम्दानीबाट काटिने आयकर।"
+  },
+  {
+    "romanian": "Deducere personală",
+    "english": "Personal deduction",
+    "nepali": "व्यक्तिगत कर छुट",
+    "explanationEn": "A deduction that may affect the taxable amount under the rules in force.",
+    "explanationNe": "लागू नियमअनुसार कर लाग्ने रकममा असर पार्न सक्ने व्यक्तिगत छुट।"
+  },
+  {
+    "romanian": "Ore suplimentare",
+    "english": "Overtime",
+    "nepali": "ओभरटाइम",
+    "explanationEn": "Working time beyond the regular schedule. Check the contract and current official rules for how it is recorded and compensated.",
+    "explanationNe": "नियमित समयभन्दा बढी काम गरेको समय। हिसाब र भुक्तानीका लागि सम्झौता र हालको आधिकारिक नियम जाँच्नुहोस्।"
+  },
+  {
+    "romanian": "Tichete de masă",
+    "english": "Meal vouchers",
+    "nepali": "खानाका भौचर",
+    "explanationEn": "Meal vouchers or meal benefits, if offered. They are separate from base salary and should be explained by the employer.",
+    "explanationNe": "दिइएमा खानाका भौचर वा खानासम्बन्धी सुविधा। यो आधारभूत तलबभन्दा अलग हुन्छ; रोजगारदातासँग यसको विवरण बुझ्नुहोस्।"
+  },
+  {
+    "romanian": "Perioadă de probă",
+    "english": "Probation period",
+    "nepali": "परीक्षण अवधि",
+    "explanationEn": "A probation period stated in an employment contract.",
+    "explanationNe": "रोजगार सम्झौतामा उल्लेख गरिएको परीक्षण अवधि।"
+  },
+  {
+    "romanian": "Preaviz",
+    "english": "Notice period",
+    "nepali": "पूर्वसूचना अवधि",
+    "explanationEn": "A notice period associated with ending an employment relationship. Check the contract and current rules.",
+    "explanationNe": "रोजगार सम्बन्ध अन्त्य गर्दा लागू हुन सक्ने पूर्वसूचना अवधि। सम्झौता र हालको नियम जाँच्नुहोस्।"
+  },
+  {
+    "romanian": "Locul muncii",
+    "english": "Workplace",
+    "nepali": "काम गर्ने ठाउँ",
+    "explanationEn": "The workplace or work location stated in the employment contract.",
+    "explanationNe": "रोजगार सम्झौतामा उल्लेख गरिएको काम गर्ने ठाउँ।"
+  }
+]
