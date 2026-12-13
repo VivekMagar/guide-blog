@@ -575,6 +575,20 @@ function initCommunityButtons() {
         footerCommunity.appendChild(createCommunityLinks(links, true));
         footerTarget.appendChild(footerCommunity);
       }
+
+      var email = typeof config.contactEmail === 'string' ? config.contactEmail.trim() : '';
+      if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        var footerLists = document.querySelectorAll('.site-footer .footer-links');
+        var legalList = footerLists[footerLists.length - 1];
+        if (legalList && !legalList.querySelector('a[href^="mailto:"]')) {
+          var emailItem = document.createElement('li');
+          var emailLink = document.createElement('a');
+          emailLink.href = 'mailto:' + email;
+          emailLink.textContent = email;
+          emailItem.appendChild(emailLink);
+          legalList.appendChild(emailItem);
+        }
+      }
     })
     .catch(function(error) {
       console.error('Unable to load community links:', error);
