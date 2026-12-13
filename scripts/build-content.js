@@ -825,8 +825,8 @@ function blogLinks() {
   ['en', 'ne'].forEach((lang) => {
     const isNepali = lang === 'ne';
     const routes = isNepali
-      ? [['/ne/cities/', 'सहर गाइड', 'बुखारेस्ट, क्लुज, ब्राशोभ र कोन्स्तान्त्सा।'], ['/ne/videos/', 'नेपाली भिडियो', 'छोटा नेपाली व्याख्या—भिडियो चाँडै आउँदैछन्।'], ['/ne/jobs/', 'पुष्टि भएका रोजगारी', 'मूल स्रोतमा जाने विज्ञापन मात्र।'], ['/ne/templates/', 'सम्झौता र तलब पर्ची', 'काल्पनिक नमुना, checklist र शब्दावली।']]
-      : [['/cities/', 'City guides', 'Bucharest, Cluj-Napoca, Brașov, and Constanța.'], ['/videos/', 'Nepali videos', 'Short explainers in Nepali—videos coming soon.'], ['/jobs/', 'Verified jobs', 'Listings link to their original source.'], ['/templates/', 'Contracts and payslips', 'Fictional samples, checklists, and glossary.']];
+      ? [['/ne/cities/', 'सहर गाइड', 'बुखारेस्ट, क्लुज, ब्राशोभ र कोन्स्तान्त्सा।'], ['/ne/videos/', 'नेपाली भिडियो', 'छोटा नेपाली व्याख्या—भिडियो चाँडै आउँदैछन्।'], ['/ne/jobs/', 'पुष्टि भएका रोजगारी', 'मूल स्रोतमा जाने विज्ञापन मात्र।'], ['/ne/templates/', 'सम्झौता र तलब पर्ची', 'काल्पनिक नमुना र जाँच सूची।'], ['/ne/glossary/', 'रोमानियाली शब्दावली', 'तलब पर्ची, सम्झौता र बसोबासका शब्दहरू।']]
+      : [['/cities/', 'City guides', 'Bucharest, Cluj-Napoca, Brașov, and Constanța.'], ['/videos/', 'Nepali videos', 'Short explainers in Nepali—videos coming soon.'], ['/jobs/', 'Verified jobs', 'Listings link to their original source.'], ['/templates/', 'Contracts and payslips', 'Fictional samples and checklists.'], ['/glossary/', 'Romanian glossary', 'Payslip, contract, and permit terms explained.']];
     const block = `<!-- CONTENT:blog-links:start -->
   <section class="container">
     <header class="section-header"><h2 class="section-title">${isNepali ? 'थप उपयोगी स्रोतहरू' : 'More practical resources'}</h2></header>
