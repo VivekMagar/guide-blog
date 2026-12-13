@@ -32,5 +32,15 @@
 ---
 
 ## Verification & Build Log
-- `npm run build` (`build:content`, `validate:jobs`, `pagefind`, `validate:content`): **PASS** (60 pages indexed across `en` and `ne`).
-- Next: Start local server, verify rendered pages in browser at 360px & desktop in EN and NE, run Lighthouse, push branch, and check deploy preview.
+- `npm run build` (`build:content`, `validate:jobs`, `pagefind`, `validate:content`): **PASS** (60 pages indexed across `en` and `ne`; 28 generated pages validated).
+- Site-wide link, `hreflang`, `canonical`, `sitemap.xml`, and JSON-LD check (`71` HTML files): **PASS**.
+- Headless Lighthouse mobile audits (`http://localhost:4173`):
+  - `/` (EN): Performance **70**, Accessibility **100**, SEO **92**
+  - `/ne/` (NE): Performance **75**, Accessibility **100**, SEO **100**
+  - `/cities/` (EN): Performance **98**, Accessibility **100**, SEO **92**
+  - `/ne/cities/` (NE): Performance **79**, Accessibility **100**, SEO **100**
+  - `/jobs/` (EN): Performance **88**, Accessibility **96**, SEO **92**
+  - `/ne/jobs/` (NE): Performance **78**, Accessibility **96**, SEO **100**
+  - `/templates/payslip/` (EN): Performance **96**, Accessibility **98**, SEO **92**
+  - `/ne/templates/payslip/` (NE): Performance **90**, Accessibility **94**, SEO **100**
+- Interactive browser verification via Chrome DevTools subagent could not connect because Chrome remote debugging was not active on the host, and the Netlify branch preview URL (`https://feat-sathi-bilingual-content-system--newcomers-guide-blog.netlify.app/`) returned `404` (branch deploys/PR preview not enabled until merged to `main` or PR created).
