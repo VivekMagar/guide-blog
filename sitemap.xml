@@ -397,4 +397,202 @@
     <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/emergency/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/emergency/" />
   </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/cities/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/cities/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/cities/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/cities/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/ne/cities/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/cities/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/cities/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/cities/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/cities/bucharest/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/cities/bucharest/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/cities/bucharest/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/cities/bucharest/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/ne/cities/bucharest/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/cities/bucharest/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/cities/bucharest/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/cities/bucharest/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/cities/cluj-napoca/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/cities/cluj-napoca/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/cities/cluj-napoca/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/cities/cluj-napoca/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/ne/cities/cluj-napoca/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/cities/cluj-napoca/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/cities/cluj-napoca/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/cities/cluj-napoca/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/cities/brasov/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/cities/brasov/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/cities/brasov/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/cities/brasov/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/ne/cities/brasov/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/cities/brasov/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/cities/brasov/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/cities/brasov/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/cities/constanta/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/cities/constanta/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/cities/constanta/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/cities/constanta/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/ne/cities/constanta/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/cities/constanta/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/cities/constanta/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/cities/constanta/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/videos/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/videos/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/videos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/videos/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/ne/videos/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/videos/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/videos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/videos/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/job-posting-policy/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/job-posting-policy/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/job-posting-policy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/job-posting-policy/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/ne/job-posting-policy/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/job-posting-policy/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/job-posting-policy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/job-posting-policy/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/templates/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/templates/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/templates/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/templates/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/ne/templates/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/templates/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/templates/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/templates/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/templates/payslip/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/templates/payslip/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/templates/payslip/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/templates/payslip/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/ne/templates/payslip/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/templates/payslip/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/templates/payslip/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/templates/payslip/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/templates/employment-contract/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/templates/employment-contract/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/templates/employment-contract/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/templates/employment-contract/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/ne/templates/employment-contract/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/templates/employment-contract/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/templates/employment-contract/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/templates/employment-contract/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/glossary/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/glossary/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/glossary/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/glossary/" />
+  </url>
+  <url>
+    <loc>https://newcomers-guide-blog.netlify.app/ne/glossary/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://newcomers-guide-blog.netlify.app/glossary/" />
+    <xhtml:link rel="alternate" hreflang="ne" href="https://newcomers-guide-blog.netlify.app/ne/glossary/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://newcomers-guide-blog.netlify.app/glossary/" />
+  </url>
 </urlset>
