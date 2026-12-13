@@ -502,13 +502,15 @@ function emergencyPages() {
           <p>${isNepali ? 'प्रहरी, एम्बुलेन्स वा दमकल सेवाका लागि।' : 'For police, ambulance, or fire services.'}</p>
         </li>
         <li class="card emergency-contact">
-          <h2>${isNepali ? 'वैदेशिक रोजगारसम्बन्धी सम्पर्क' : 'Foreign-employment contacts'}</h2>
-          <p>${isNepali ? 'हालको सम्पर्क जानकारीका लागि वैदेशिक रोजगार विभागको आधिकारिक वेबसाइट हेर्नुहोस्।' : 'For current contact information, visit the Department of Foreign Employment website.'}</p>
+          <h2>${isNepali ? 'वैदेशिक रोजगार विभाग (DOFE) हेल्पलाइन' : 'DOFE Helpline (Department of Foreign Employment)'}</h2>
+          <a class="emergency-number" href="tel:1145">1145</a>
+          <p>${isNepali ? 'वैदेशिक रोजगारसम्बन्धी ठगी वा उजुरीका लागि (नेपालभित्र)। बाहिरबाट सम्पर्क गर्न आधिकारिक वेबसाइट हेर्नुहोस्।' : 'Toll-free helpline inside Nepal for foreign employment fraud or complaints. Verify current international contacts on the official website.'}</p>
           <p>${link('https://dofe.gov.np/our-team-detail/129/', isNepali ? 'वैदेशिक रोजगार विभागको सम्पर्क पृष्ठ' : 'Department of Foreign Employment contact page', true)}</p>
         </li>
         <li class="card emergency-contact">
-          <h2>${isNepali ? 'नेपाल प्रहरी केन्द्रीय अनुसन्धान ब्युरो' : 'Nepal Police Central Investigation Bureau'}</h2>
-          <p>${isNepali ? 'हालको जानकारी र सम्पर्क विकल्पका लागि ब्युरोको आधिकारिक वेबसाइट हेर्नुहोस्।' : 'For current information and contact options, visit the bureau’s official website.'}</p>
+          <h2>${isNepali ? 'नेपाल प्रहरी केन्द्रीय अनुसन्धान ब्युरो (CIB)' : 'Nepal Police Central Investigation Bureau (CIB)'}</h2>
+          <a class="emergency-number" href="tel:+97714411550">01-4411550</a>
+          <p>${isNepali ? 'ठगी वा मानव बेचबिखनसम्बन्धी उजुरीका लागि। हालको जानकारी र सम्पर्क विकल्पका लागि ब्युरोको आधिकारिक वेबसाइट हेर्नुहोस्।' : 'For reporting recruitment fraud or trafficking. Check the bureau’s official website for current contact options.'}</p>
           <p>${link('https://cib.nepalpolice.gov.np/', isNepali ? 'नेपाल प्रहरी CIB वेबसाइट' : 'Nepal Police CIB website', true)}</p>
         </li>
       </ul>
