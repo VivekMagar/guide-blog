@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initHeaderEmergencyLink();
   initApprovedStories();
   initEmergencyFooterLink();
+  initContentFooterLinks();
   initPWA();
 });
 
@@ -48,6 +49,36 @@ function initEmergencyFooterLink() {
   paragraph.className = 'footer-emergency-link';
   paragraph.appendChild(link);
   footer.appendChild(paragraph);
+}
+
+function initContentFooterLinks() {
+  var isNepali = document.documentElement.lang === 'ne';
+  var links = document.querySelector('.footer-links');
+  if (!links) return;
+  var items = isNepali
+    ? [
+      ['/ne/cities/', 'सहर गाइड'],
+      ['/ne/videos/', 'नेपाली भिडियो'],
+      ['/ne/jobs/', 'पुष्टि भएका रोजगारी'],
+      ['/ne/templates/', 'सम्झौता र तलब पर्ची'],
+      ['/ne/glossary/', 'शब्दावली']
+    ]
+    : [
+      ['/cities/', 'City guides'],
+      ['/videos/', 'Nepali videos'],
+      ['/jobs/', 'Verified jobs'],
+      ['/templates/', 'Contract & payslip guides'],
+      ['/glossary/', 'Glossary']
+    ];
+  items.forEach(function(item) {
+    if (links.querySelector('a[href="' + item[0] + '"]')) return;
+    var listItem = document.createElement('li');
+    var link = document.createElement('a');
+    link.href = item[0];
+    link.textContent = item[1];
+    listItem.appendChild(link);
+    links.appendChild(listItem);
+  });
 }
 
 function initHeaderEmergencyLink() {
@@ -585,8 +616,10 @@ function initShareButtons() {
   var isGuide = /\/guides\/[^/]+\/?$/.test(path) || /\/(?:start-here|cost-of-living)\/?$/.test(path);
   var isTool = /\/tools(?:\/|$)/.test(path) || /\/send-money\/?$/.test(path) ||
     /\/avoid-scams\/?$/.test(path);
+  var isContentPage = /\/(?:cities|videos|templates|glossary|job-posting-policy)(?:\/|$)/.test(path) ||
+    /\/jobs\/?$/.test(path);
   var isHome = document.body.dataset.slug === 'home';
-  if (!isHome && !isGuide && !isTool) return;
+  if (!isHome && !isGuide && !isTool && !isContentPage) return;
 
   var isNepali = document.documentElement.lang === 'ne';
   var shareTitle = isNepali ? 'साथी रोमानिया' : 'Sathi Romania';
