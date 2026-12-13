@@ -50,7 +50,7 @@
   <a href="#main-content" class="skip-link">मुख्य सामग्रीमा जानुहोस्</a>
 
   <!-- Header -->
-  <header class="site-header">
+  <header class="site-header" data-pagefind-ignore>
     <div class="container header-inner">
       <a href="/ne/" class="brand" aria-label="साथी रोमानिया">
         <span class="brand-flag">🇷🇴 🇳🇵</span>
@@ -58,7 +58,7 @@
         <span class="brand-sub">रोमानियाका नेपालीका लागि गाइड</span>
       </a>
 
-      <nav class="site-nav" aria-label="मुख्य नेभिगेसन">
+      <nav data-pagefind-ignore class="site-nav" aria-label="मुख्य नेभिगेसन">
         <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a>
         <a href="/ne/send-money/" class="nav-link">पैसा पठाउनुहोस्</a>
         <a href="/ne/tools/" class="nav-link">उपकरणहरू</a>
@@ -89,7 +89,7 @@
   </header>
 
   <!-- मोबाइल नेभिगेसन Drawer -->
-  <div class="mobile-nav-drawer" aria-label="मोबाइल नेभिगेसन">
+  <div data-pagefind-ignore class="mobile-nav-drawer" aria-label="मोबाइल नेभिगेसन">
     <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a>
     <a href="/ne/send-money/" class="nav-link">पैसा पठाउनुहोस्</a>
     <a href="/ne/tools/" class="nav-link">उपकरणहरू</a>
@@ -150,51 +150,6 @@
       </p>
     </div>
   </section>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      (function () {
-        var form = document.getElementById('community-share-form');
-        if (!form) return;
-
-        form.addEventListener('submit', function (event) {
-          event.preventDefault();
-          var name = document.getElementById('community-name').value.trim() || 'नाम नखुलाइएको';
-          var city = document.getElementById('community-city').value.trim() || 'रोमानिया';
-          var text = document.getElementById('community-text').value.trim();
-          var rating = parseInt(document.getElementById('community-rating').value, 10) || 5;
-
-          if (!text) {
-            document.getElementById('community-share-status').textContent = 'पोस्ट गर्नु अघि आफ्नो अनुभव लेख्नुहोस्।';
-            return;
-          }
-
-          var stars = '★★★★★'.slice(0, rating) + '☆☆☆☆☆'.slice(0, 5 - rating);
-          var article = document.createElement('article');
-          article.className = 'community-story';
-
-          var header = document.createElement('div');
-          header.className = 'community-story-header';
-          var person = document.createElement('span');
-          person.textContent = name + ' · ' + city;
-          var score = document.createElement('span');
-          score.textContent = stars;
-          header.appendChild(person);
-          header.appendChild(score);
-
-          var message = document.createElement('p');
-          message.textContent = text;
-          article.appendChild(header);
-          article.appendChild(message);
-
-          var list = document.getElementById('community-stories-list');
-          list.insertBefore(article, list.firstChild);
-          form.reset();
-          document.getElementById('community-share-status').textContent = 'धन्यवाद। तपाईंको अनुभव यो पृष्ठमा थपियो।';
-        });
-      });
-    });
-  </script>
-
   <!-- Community Experiences -->
   <section class="community-experience-section" id="worker-experiences">
     <div class="container">
@@ -230,26 +185,33 @@
       </div>
 
       <div class="community-experience-panel">
-        <form class="community-share-card" id="community-share-form">
+        <form class="community-share-card" id="community-share-form" name="community-experience" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="community-experience" />
+          <input type="hidden" name="language" value="ne" />
           <h3>आफ्नो अनुभव बाँड्नुहोस्</h3>
+          <p>प्रकाशन गर्नुअघि सबै अनुभव समीक्षा गरिन्छ। व्यक्तिगत सम्पर्क विवरण वा भर्ती एजेन्सीको नाम नलेख्नुहोस्।</p>
+          <div class="form-honeypot" aria-hidden="true">
+            <label for="community-bot-field">यो खाली छोड्नुहोस्</label>
+            <input type="text" id="community-bot-field" name="bot-field" tabindex="-1" autocomplete="off" />
+          </div>
           <div class="community-share-fields">
             <label>
               <span class="sr-only">तपाईंको नाम</span>
-              <input type="text" id="community-name" class="newsletter-input" placeholder="तपाईंको नाम (ऐच्छिक)" maxlength="50" />
+              <input type="text" id="community-name" name="name" class="newsletter-input" placeholder="तपाईंको नाम (ऐच्छिक)" maxlength="50" />
             </label>
             <label>
               <span class="sr-only">रोमानियाको सहर</span>
-              <input type="text" id="community-city" class="newsletter-input" placeholder="सहर (जस्तै Bucharest)" maxlength="50" />
+              <input type="text" id="community-city" name="city" class="newsletter-input" placeholder="सहर (जस्तै Bucharest)" maxlength="50" />
             </label>
           </div>
           <label>
             <span class="sr-only">तपाईंको अनुभव</span>
-            <textarea id="community-text" class="newsletter-input" placeholder="काम वा दैनिक जीवनको उपयोगी सुझाव लेख्नुहोस्..." maxlength="500" required></textarea>
+            <textarea id="community-text" name="experience" class="newsletter-input" placeholder="काम वा दैनिक जीवनको उपयोगी सुझाव लेख्नुहोस्..." maxlength="500" required></textarea>
           </label>
           <div class="community-share-actions">
             <label>
               <span class="sr-only">अनुभवको मूल्याङ्कन</span>
-              <select id="community-rating" class="newsletter-input" aria-label="अनुभवको मूल्याङ्कन">
+              <select id="community-rating" name="rating" class="newsletter-input" aria-label="अनुभवको मूल्याङ्कन">
                 <option value="5">⭐⭐⭐⭐⭐ उत्कृष्ट</option>
                 <option value="4">⭐⭐⭐⭐ राम्रो</option>
                 <option value="3">⭐⭐⭐ सामान्य</option>
@@ -262,7 +224,7 @@
           <p class="community-share-status" id="community-share-status" role="status"></p>
         </form>
 
-        <div class="community-stories-card">
+        <div class="community-stories-card" hidden data-pagefind-ignore>
           <h3>समुदायका अनुभव</h3>
           <div class="community-stories-list" id="community-stories-list">
             <article class="community-story">
@@ -290,7 +252,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" data-pagefind-ignore>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">

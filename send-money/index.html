@@ -47,14 +47,14 @@
 </head>
 <body data-slug="send-money">
   <a href="#main-content" class="skip-link">Skip to main content</a>
-<div id="language-suggestion" class="top-notice-bar language-suggestion" role="region" aria-label="Language suggestion" hidden>
+<div id="language-suggestion" data-pagefind-ignore class="top-notice-bar language-suggestion" role="region" aria-label="Language suggestion" hidden>
     <span><span lang="ne">यो पृष्ठ नेपालीमा हेर्नुहोस्</span> / <span lang="en">View this page in Nepali</span></span>
     <a class="language-suggestion-link" href="/ne/" lang="ne">नेपालीमा हेर्नुहोस् →</a>
     <button type="button" class="language-suggestion-dismiss" aria-label="Dismiss language suggestion">×</button>
   </div>
 
   <!-- Header -->
-  <header class="site-header">
+  <header class="site-header" data-pagefind-ignore>
     <div class="container header-inner">
       <a href="/" class="brand" aria-label="Sathi Romania">
         <span class="brand-flag">🇷🇴 🇳🇵</span>
@@ -62,7 +62,7 @@
         <span class="brand-sub">Expat Guide</span>
       </a>
 
-      <nav class="site-nav" aria-label="Main Navigation">
+      <nav data-pagefind-ignore class="site-nav" aria-label="Main Navigation">
         <a href="/start-here/" class="nav-link">Start Here</a>
         <a href="/send-money/" class="nav-link active">Send Money</a>
         <a href="/tools/" class="nav-link">Tools</a>
@@ -93,7 +93,7 @@
   </header>
 
   <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav-drawer" aria-label="Mobile Navigation">
+  <div data-pagefind-ignore class="mobile-nav-drawer" aria-label="Mobile Navigation">
     <a href="/start-here/" class="nav-link">Start Here</a>
     <a href="/send-money/" class="nav-link">Send Money</a>
     <a href="/tools/" class="nav-link">Tools</a>
@@ -227,8 +227,33 @@
               </div>
             </div>
             <div class="chart-wrap">
-              <canvas id="rate-chart" aria-label="Exchange rate history chart" role="img"></canvas>
+              <svg id="rate-chart" viewBox="0 0 640 220" role="img" aria-labelledby="rate-chart-title rate-chart-description">
+                <title id="rate-chart-title">RON to NPR rate history</title>
+                <desc id="rate-chart-description">A line chart showing the exchange rate history.</desc>
+              </svg>
             </div>
+            <p id="rate-chart-summary" class="rate-chart-summary" role="status" aria-live="polite"></p>
+            <p class="rate-chart-disclaimer">Reference rate only. Transfer providers apply their own rates and fees.</p>
+          </div>
+        </div>
+
+        <div class="sm-card">
+          <div class="sm-card-header"><span class="sm-card-icon"></span><span class="sm-card-title">Rate alert</span></div>
+          <div class="sm-card-body">
+            <form class="newsletter-form rate-alert-form" id="rate-alert-form" action="/.netlify/functions/rate-alert" method="POST" novalidate>
+              <label for="rate-alert-email">Email address</label>
+              <input class="newsletter-input" id="rate-alert-email" name="email" type="email" autocomplete="email" required />
+              <label for="rate-alert-target">Alert me when 1 RON reaches (NPR)</label>
+              <input class="newsletter-input" id="rate-alert-target" name="targetRate" type="number" min="0.0001" max="10000" step="any" inputmode="decimal" placeholder="32" required />
+              <input type="hidden" name="lang" value="en" />
+              <div class="form-honeypot" aria-hidden="true">
+                <label for="rate-alert-company">Leave this field empty</label>
+                <input id="rate-alert-company" name="companyWebsite" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <label class="newsletter-consent"><input type="checkbox" name="consent" required /><span>I agree to receive rate alerts by email. I can unsubscribe from Sathi Romania emails at any time.</span></label>
+              <button type="submit" class="btn btn-primary">Set rate alert</button>
+              <p class="newsletter-status" id="rate-alert-status" role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
 
@@ -300,8 +325,7 @@
 
     </div><!-- end sm-layout -->
   </section>
-  <!-- Load Chart.js and Comparison Modules -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js" defer></script>
+  <!-- Load comparison module -->
   <script src="/comparison.js"></script>
   <script>
     // Initialize Tracker State
@@ -310,7 +334,6 @@
     var isSwapped = false;
     var rateData = null;
     var isStale = false;
-    var chartInstance = null;
 
     var trackerTranslations = {
       en: {
@@ -423,52 +446,7 @@
     }
 
     function buildChart(history) {
-      if (typeof Chart === 'undefined') return;
-      var subset = history.slice(-currentPeriod);
-      var labels = subset.map(function(e) { return fmtChartDate(e.date); });
-      var values = subset.map(function(e) { return e.rate; });
-
-      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var lineColor = isDark ? '#F06A82' : '#B0173A';
-      var gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
-      var textColor = isDark ? '#9DABB7' : '#4F5B66';
-
-      if (chartInstance) {
-        chartInstance.data.labels = labels;
-        chartInstance.data.datasets[0].data = values;
-        chartInstance.data.datasets[0].borderColor = lineColor;
-        chartInstance.data.datasets[0].pointBackgroundColor = lineColor;
-        chartInstance.update('none');
-        return;
-      }
-
-      var canvas = document.getElementById('rate-chart');
-      if (!canvas) return;
-      chartInstance = new Chart(canvas.getContext('2d'), {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [{
-            label: '1 RON in NPR',
-            data: values,
-            borderColor: lineColor,
-            borderWidth: 2.5,
-            tension: 0.3,
-            fill: false,
-            pointRadius: subset.length > 30 ? 0 : 3,
-            pointBackgroundColor: lineColor
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { grid: { color: gridColor }, ticks: { color: textColor, font: { size: 10 } } },
-            y: { grid: { color: gridColor }, ticks: { color: textColor, font: { size: 10 } } }
-          }
-        }
-      });
+      if (window.buildRateHistoryChart) window.buildRateHistoryChart(history);
     }
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -484,12 +462,7 @@
           if (h.length >= 8) renderChange('change-7d', data.currentRate, h[h.length - 8].rate);
           renderRange(h);
           recalc();
-          var checkChart = setInterval(function() {
-            if (typeof Chart !== 'undefined') {
-              clearInterval(checkChart);
-              buildChart(h);
-            }
-          }, 100);
+          buildChart(h);
         });
 
       if (typeof initComparison === 'function') {
@@ -497,10 +470,12 @@
       }
     });
   </script>
+  <script src="/assets/js/rate-history.js"></script>
+  <script src="/assets/js/rate-alert.js"></script>
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" data-pagefind-ignore>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">

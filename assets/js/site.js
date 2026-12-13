@@ -18,7 +18,76 @@ document.addEventListener('DOMContentLoaded', function() {
   initQuickPresets();
   initNewsletter();
   initAnalytics();
+  initCommunityButtons();
+  initShareButtons();
+  initHeaderSearch();
+  initHeaderEmergencyLink();
+  initApprovedStories();
+  initEmergencyFooterLink();
+  initPWA();
 });
+
+function initEmergencyFooterLink() {
+  var isNepali = document.documentElement.lang === 'ne';
+  var href = isNepali ? '/ne/emergency/' : '/emergency/';
+  var links = document.querySelector('.footer-links');
+  if (links && links.querySelector('a[href="' + href + '"]')) return;
+  var link = document.createElement('a');
+  link.href = href;
+  link.textContent = isNepali ? 'आपतकालीन सम्पर्क' : 'Emergency contacts';
+  if (links) {
+    var item = document.createElement('li');
+    item.appendChild(link);
+    links.appendChild(item);
+    return;
+  }
+
+  var footer = document.querySelector('.site-footer .container');
+  if (!footer) return;
+  var paragraph = document.createElement('p');
+  paragraph.className = 'footer-emergency-link';
+  paragraph.appendChild(link);
+  footer.appendChild(paragraph);
+}
+
+function initHeaderEmergencyLink() {
+  var actions = document.querySelector('.header-actions');
+  if (!actions || actions.querySelector('.header-emergency-link')) return;
+
+  var isNepali = document.documentElement.lang === 'ne';
+  var link = document.createElement('a');
+  link.className = 'header-emergency-link';
+  link.href = isNepali ? '/ne/emergency/' : '/emergency/';
+  link.setAttribute('aria-label', isNepali ? 'आपतकालीन सम्पर्क' : 'Emergency contacts');
+  link.setAttribute('title', isNepali ? 'आपतकालीन सम्पर्क' : 'Emergency contacts');
+  link.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h4l2 5-3 2a14 14 0 0 0 4 4l2-3 5 2v4a2 2 0 0 1-2 2C10 19 5 14 5 5a2 2 0 0 1 2-2Z"></path></svg>';
+  var text = document.createElement('span');
+  text.className = 'header-emergency-text';
+  text.textContent = isNepali ? 'आपतकालीन सम्पर्क' : 'Emergency contacts';
+  link.appendChild(text);
+
+  var search = actions.querySelector('.header-search');
+  if (search && search.nextSibling) {
+    actions.insertBefore(link, search.nextSibling);
+  } else {
+    actions.appendChild(link);
+  }
+}
+
+function initPWA() {
+  if (!document.querySelector('link[rel="manifest"]')) {
+    var manifest = document.createElement('link');
+    manifest.rel = 'manifest';
+    manifest.href = '/manifest.webmanifest';
+    document.head.appendChild(manifest);
+  }
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+    navigator.serviceWorker.register('/sw.js').catch(function(error) {
+      console.error('Service worker registration failed:', error);
+    });
+  }
+}
 
 // ── Mobile Sticky Bottom Action Bar (Thumb Navigation) ────────────────────────
 function initMobileBottomNav() {
@@ -65,7 +134,7 @@ function initMobileBottomNav() {
     '  <span class="tab-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>',
     '  <span>' + labels.home + '</span>',
     '</a>',
-    '<a href="' + startUrl + '" class="sathi-bottom-tab' + (isStart ? ' active' : '') + '">',
+    '<a href="' + startUrl + '" aria-label="' + (isNepali ? 'यहाँबाट सुरु गर्नुहोस्' : 'Start Here') + '" class="sathi-bottom-tab' + (isStart ? ' active' : '') + '">',
     '  <span class="tab-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg></span>',
     '  <span>' + labels.start + '</span>',
     '</a>',
@@ -361,7 +430,7 @@ function initChecklists() {
 
 // ── Newsletter Subscription Handler ───────────────────────────────────────────
 function initNewsletter() {
-  var forms = document.querySelectorAll('.newsletter-form');
+  var forms = document.querySelectorAll('.newsletter-form[action="/.netlify/functions/newsletter"]');
   forms.forEach(function(form) {
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -371,7 +440,7 @@ function initNewsletter() {
       var btn = form.querySelector('button[type="submit"]');
       var isNepali = document.documentElement.lang === 'ne';
 
-      if (!emailInput || !emailInput.value.includes('@') || (consentBox && !consentBox.checked)) {
+      if (!emailInput || !emailInput.validity.valid || !consentBox || !consentBox.checked) {
         if (statusBox) {
           statusBox.textContent = form.dataset.errInvalid ||
             (isNepali ? 'कृपया सही इमेल लेख्नुहोस् र सहमतिको बाकसमा चिन्ह लगाउनुहोस्।' : 'Please provide a valid email and check the consent box.');
@@ -380,7 +449,7 @@ function initNewsletter() {
         return;
       }
 
-      var endpoint = window.__NEWSLETTER_ENDPOINT__ || form.action || '';
+      var endpoint = form.getAttribute('action');
       var origBtnText = btn ? btn.textContent : '';
       if (btn) {
         btn.disabled = true;
@@ -388,35 +457,32 @@ function initNewsletter() {
       }
 
       try {
-        if (endpoint && endpoint !== '#' && !endpoint.includes('example.com')) {
-          var res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              email: emailInput.value.trim(),
-              consent: true,
-              lang: document.documentElement.lang || 'en',
-              source: window.location.pathname
-            })
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-        } else {
-          // Simulated delay for local testing
-          await new Promise(function(resolve) { setTimeout(resolve, 500); });
-        }
+        var response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: emailInput.value.trim(),
+            consent: consentBox.checked,
+            lang: document.documentElement.lang || 'en',
+            companyWebsite: form.querySelector('[name="companyWebsite"]').value
+          })
+        });
+        if (!response.ok) throw new Error('Newsletter signup failed: ' + response.status);
 
         if (statusBox) {
-          statusBox.textContent = form.dataset.msgSuccess ||
-            (isNepali ? 'धन्यवाद! तपाईं इमेल अपडेटका लागि सदस्य हुनुभयो।' : 'Thank you! You have been subscribed for email updates.');
+          statusBox.textContent = isNepali
+            ? 'धन्यवाद! सदस्यता पुष्टि गर्न आफ्नो इमेल जाँच गर्नुहोस्।'
+            : 'Thanks! Please check your email to confirm your subscription.';
           statusBox.className = 'newsletter-status success';
         }
         emailInput.value = '';
         if (consentBox) consentBox.checked = false;
       } catch (err) {
+        console.error(err);
         if (statusBox) {
           statusBox.textContent = isNepali
-            ? 'सदस्यता गर्दा नेटवर्क समस्या भयो। फेरि प्रयास गर्नुहोस्।'
-            : 'Network error while subscribing. Please try again.';
+            ? 'सदस्यता गर्न सकिएन। कृपया केही समयपछि फेरि प्रयास गर्नुहोस्।'
+            : 'We could not subscribe you. Please try again in a little while.';
           statusBox.className = 'newsletter-status error';
         }
       } finally {
@@ -427,6 +493,287 @@ function initNewsletter() {
       }
     });
   });
+}
+
+// ── Community Links and Page Sharing ─────────────────────────────────────────
+function initCommunityButtons() {
+  var slug = document.body.dataset.slug;
+  fetch('/data/site-config.json')
+    .then(function(response) {
+      if (!response.ok) throw new Error('Unable to load site configuration.');
+      return response.json();
+    })
+    .then(function(config) {
+      var isNepali = document.documentElement.lang === 'ne';
+      var labels = isNepali
+        ? { title: 'हाम्रो समुदायमा जोडिनुहोस्', facebook: 'Facebook समूह', whatsapp: 'WhatsApp समूह', viber: 'Viber समुदाय' }
+        : { title: 'Join our community', facebook: 'Facebook group', whatsapp: 'WhatsApp group', viber: 'Viber community' };
+      var links = [
+        { url: config.facebookGroupUrl, label: labels.facebook, icon: 'facebook' },
+        { url: config.whatsappGroupUrl, label: labels.whatsapp, icon: 'whatsapp' },
+        { url: config.viberCommunityUrl, label: labels.viber, icon: 'viber' }
+      ].filter(function(item) {
+        return isSafeCommunityUrl(item.url);
+      });
+
+      if ((slug === 'home' || slug === 'community') && links.length) {
+        var section = document.createElement('section');
+        section.className = 'card community-join-card';
+        section.setAttribute('aria-labelledby', 'community-join-title');
+
+        var heading = document.createElement('h2');
+        heading.className = 'section-title';
+        heading.id = 'community-join-title';
+        heading.textContent = labels.title;
+        section.appendChild(heading);
+        section.appendChild(createCommunityLinks(links, false));
+
+        var target = document.querySelector('.community-experience-section .container') || document.querySelector('#main-content');
+        if (target) target.appendChild(section);
+      }
+
+      var footerTarget = document.querySelector('.site-footer .footer-col') ||
+        document.querySelector('.site-footer .container');
+      if (footerTarget && links.length) {
+        var footerCommunity = document.createElement('section');
+        footerCommunity.className = 'footer-community';
+        var footerTitle = document.createElement('h3');
+        footerTitle.className = 'footer-community-title';
+        footerTitle.textContent = labels.title;
+        footerCommunity.appendChild(footerTitle);
+        footerCommunity.appendChild(createCommunityLinks(links, true));
+        footerTarget.appendChild(footerCommunity);
+      }
+    })
+    .catch(function(error) {
+      console.error('Unable to load community links:', error);
+    });
+}
+
+function isSafeCommunityUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) return false;
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch (error) {
+    return false;
+  }
+}
+
+function createCommunityLinks(links, compact) {
+  var actions = document.createElement('div');
+  actions.className = compact ? 'community-join-actions footer-community-links' : 'community-join-actions';
+  var icons = {
+    facebook: '<circle cx="12" cy="8" r="3"></circle><path d="M5 20a7 7 0 0 1 14 0"></path>',
+    whatsapp: '<path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1-4.5A7.5 7.5 0 1 1 20 11.5Z"></path><path d="M9 9.5c.5 2 2 3.5 4 4"></path>',
+    viber: '<path d="M4 5h16v11H9l-5 4V5Z"></path><path d="M8 9h8M8 12h5"></path>'
+  };
+  links.forEach(function(item) {
+    var link = document.createElement('a');
+    link.className = 'btn btn-secondary community-network-link';
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + icons[item.icon] + '</svg>';
+    link.appendChild(document.createTextNode(item.label));
+    actions.appendChild(link);
+  });
+  return actions;
+}
+
+function initShareButtons() {
+  var path = window.location.pathname;
+  var isGuide = /\/guides\/[^/]+\/?$/.test(path) || /\/(?:start-here|cost-of-living)\/?$/.test(path);
+  var isTool = /\/tools(?:\/|$)/.test(path) || /\/send-money\/?$/.test(path) ||
+    /\/avoid-scams\/?$/.test(path);
+  var isHome = document.body.dataset.slug === 'home';
+  if (!isHome && !isGuide && !isTool) return;
+
+  var isNepali = document.documentElement.lang === 'ne';
+  var shareTitle = isNepali ? 'साथी रोमानिया' : 'Sathi Romania';
+  var canonical = document.querySelector('link[rel="canonical"]');
+  var pageUrl = canonical ? canonical.href : new URL(window.location.pathname, window.location.origin).href;
+  var shareText = isNepali
+    ? 'उपयोगी जानकारीका लागि यो पृष्ठ हेर्नुहोस्:'
+    : 'Take a look at this useful guide:';
+  var encodedText = encodeURIComponent(shareText + ' ' + pageUrl);
+  var encodedUrl = encodeURIComponent(pageUrl);
+  var encodedQuote = encodeURIComponent(shareText);
+  var section = document.createElement('section');
+  section.className = 'community-share-links';
+  section.setAttribute('aria-labelledby', 'share-page-title');
+
+  var heading = document.createElement('h2');
+  heading.className = 'section-title';
+  heading.id = 'share-page-title';
+  heading.textContent = isNepali ? 'यो पृष्ठ साझा गर्नुहोस्' : 'Share this page';
+  section.appendChild(heading);
+
+  var actions = document.createElement('div');
+  actions.className = 'community-join-actions';
+  [
+    { label: 'WhatsApp', href: 'https://wa.me/?text=' + encodedText },
+    { label: 'Viber', href: 'viber://forward?text=' + encodedText },
+    { label: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl + '&quote=' + encodedQuote }
+  ].forEach(function(item) {
+    var link = document.createElement('a');
+    link.className = 'btn btn-secondary';
+    link.href = item.href;
+    link.textContent = item.label;
+    link.rel = 'noopener noreferrer';
+    if (item.label !== 'Viber') {
+      link.target = '_blank';
+    }
+    actions.appendChild(link);
+  });
+
+  var copyButton = document.createElement('button');
+  copyButton.type = 'button';
+  copyButton.className = 'btn btn-secondary';
+  copyButton.textContent = isNepali ? 'लिङ्क प्रतिलिपि गर्नुहोस्' : 'Copy link';
+  actions.appendChild(copyButton);
+
+  var status = document.createElement('p');
+  status.className = 'community-share-status';
+  status.setAttribute('role', 'status');
+  section.appendChild(actions);
+  section.appendChild(status);
+
+  if (navigator.share && window.matchMedia('(max-width: 768px)').matches) {
+    var shareButton = document.createElement('button');
+    shareButton.type = 'button';
+    shareButton.className = 'btn btn-primary';
+    shareButton.textContent = isNepali ? 'साझा गर्नुहोस्' : 'Share';
+    shareButton.addEventListener('click', function() {
+      navigator.share({ title: shareTitle, text: shareText, url: pageUrl }).catch(function(error) {
+        if (error.name !== 'AbortError') console.error('Unable to share this page:', error);
+      });
+    });
+    actions.insertBefore(shareButton, actions.firstChild);
+  }
+
+  copyButton.addEventListener('click', function() {
+    function showCopyResult(success) {
+      status.textContent = isNepali
+        ? (success ? 'लिङ्क प्रतिलिपि भयो।' : 'लिङ्क प्रतिलिपि गर्न सकिएन।')
+        : (success ? 'Link copied.' : 'Could not copy the link.');
+    }
+
+    function fallbackCopy() {
+      var textarea = document.createElement('textarea');
+      textarea.value = pageUrl;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      var copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (error) {
+        console.error('Unable to copy the page link:', error);
+      }
+      textarea.remove();
+      showCopyResult(copied);
+    }
+
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      fallbackCopy();
+      return;
+    }
+    navigator.clipboard.writeText(pageUrl).then(function() {
+      showCopyResult(true);
+    }).catch(function(error) {
+      console.error('Unable to copy the page link:', error);
+      fallbackCopy();
+    });
+  });
+
+  var main = document.querySelector('#main-content');
+  if (main) main.appendChild(section);
+}
+
+function initHeaderSearch() {
+  var actions = document.querySelector('.header-actions');
+  if (!actions || actions.querySelector('.header-search')) return;
+  var isNepali = document.documentElement.lang === 'ne';
+  var searchPath = isNepali ? '/ne/search/' : '/search/';
+  var search = document.createElement('details');
+  search.className = 'header-search';
+  search.setAttribute('data-pagefind-ignore', '');
+  var summary = document.createElement('summary');
+  summary.setAttribute('aria-label', isNepali ? 'खोज्नुहोस्' : 'Search');
+  summary.setAttribute('title', isNepali ? 'खोज्नुहोस्' : 'Search');
+  summary.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>';
+  var form = document.createElement('form');
+  form.action = searchPath;
+  form.method = 'get';
+  form.setAttribute('role', 'search');
+  var input = document.createElement('input');
+  input.type = 'search';
+  input.name = 'q';
+  input.className = 'newsletter-input';
+  input.placeholder = isNepali ? 'गाइड खोज्नुहोस्' : 'Search guides';
+  input.setAttribute('aria-label', isNepali ? 'गाइड र पृष्ठहरू खोज्नुहोस्' : 'Search guides and pages');
+  input.required = true;
+  var button = document.createElement('button');
+  button.type = 'submit';
+  button.className = 'btn btn-secondary';
+  button.textContent = isNepali ? 'खोज्नुहोस्' : 'Search';
+  form.appendChild(input);
+  form.appendChild(button);
+  search.appendChild(summary);
+  search.appendChild(form);
+  var languageSwitch = actions.querySelector('.lang-switch');
+  if (languageSwitch && languageSwitch.nextSibling) {
+    actions.insertBefore(search, languageSwitch.nextSibling);
+  } else {
+    actions.insertBefore(search, actions.firstChild);
+  }
+  search.addEventListener('toggle', function() {
+    if (search.open) input.focus();
+  });
+}
+
+function initApprovedStories() {
+  var storiesCard = document.querySelector('.community-stories-card');
+  var storyList = document.getElementById('community-stories-list');
+  if (!storiesCard || !storyList) return;
+
+  storiesCard.hidden = true;
+  fetch('/data/stories.json')
+    .then(function(response) {
+      if (!response.ok) throw new Error('Unable to load approved community stories.');
+      return response.json();
+    })
+    .then(function(stories) {
+      if (!Array.isArray(stories)) throw new Error('Community stories must be a JSON array.');
+      var language = document.documentElement.lang === 'ne' ? 'ne' : 'en';
+      var approvedStories = stories.filter(function(story) {
+        return story && story.approved === true && story.lang === language &&
+          typeof story.text === 'string' && story.text.trim();
+      });
+      if (!approvedStories.length) return;
+
+      storyList.replaceChildren();
+      approvedStories.forEach(function(story) {
+        var article = document.createElement('article');
+        article.className = 'community-story';
+        var header = document.createElement('div');
+        header.className = 'community-story-header';
+        var author = document.createElement('span');
+        author.textContent = [story.name, story.city].filter(Boolean).join(' · ') || (language === 'ne' ? 'नाम नखुलाइएको' : 'Anonymous');
+        header.appendChild(author);
+        article.appendChild(header);
+        var text = document.createElement('p');
+        text.textContent = story.text;
+        article.appendChild(text);
+        storyList.appendChild(article);
+      });
+      storiesCard.hidden = false;
+    })
+    .catch(function(error) {
+      console.error('Unable to load approved community stories:', error);
+    });
 }
 
 // ── Privacy-Friendly Analytics (Plausible / Umami) ───────────────────────────

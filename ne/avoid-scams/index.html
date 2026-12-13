@@ -33,13 +33,15 @@
   <meta name="twitter:image" content="https://newcomers-guide-blog.netlify.app/assets/images/og-image.png" />
   <link rel="preload" href="/assets/fonts/noto-sans-devanagari-variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href="/assets/css/scam-checker.css" />
+  <link rel="stylesheet" href="/assets/css/print-tools.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"साथी रोमानिया","url":"https://newcomers-guide-blog.netlify.app/ne/","description":"काम खोज्ने स्रोत र DOFE को चार-चरण भर्ती ठगी चेकलिस्ट।","inLanguage":["ne","en"]}</script>
 </head>
 <body data-slug="avoid-scams">
   <a href="#main-content" class="skip-link">मुख्य सामग्रीमा जानुहोस्</a>
 
   <!-- Header -->
-  <header class="site-header">
+  <header class="site-header" data-pagefind-ignore>
     <div class="container header-inner">
       <a href="/ne/" class="brand" aria-label="साथी रोमानिया">
         <span class="brand-flag">🇷🇴 🇳🇵</span>
@@ -47,7 +49,7 @@
         <span class="brand-sub">रोमानियाका नेपालीका लागि गाइड</span>
       </a>
 
-      <nav class="site-nav" aria-label="मुख्य नेभिगेसन">
+      <nav data-pagefind-ignore class="site-nav" aria-label="मुख्य नेभिगेसन">
         <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a>
         <a href="/ne/send-money/" class="nav-link">पैसा पठाउनुहोस्</a>
         <a href="/ne/tools/" class="nav-link">उपकरणहरू</a>
@@ -78,7 +80,7 @@
   </header>
 
   <!-- मोबाइल नेभिगेसन Drawer -->
-  <div class="mobile-nav-drawer" aria-label="मोबाइल नेभिगेसन">
+  <div data-pagefind-ignore class="mobile-nav-drawer" aria-label="मोबाइल नेभिगेसन">
     <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a>
     <a href="/ne/send-money/" class="nav-link">पैसा पठाउनुहोस्</a>
     <a href="/ne/tools/" class="nav-link">उपकरणहरू</a>
@@ -158,16 +160,67 @@
             <div><strong>बैंक भौचर र आधिकारिक बिल लिनुहोस्:</strong> सबै भुक्तानी आधिकारिक बैंक खातामार्फत मात्र गर्नुहोस् र कम्पनीको छाप लागेको आधिकारिक बिल सुरक्षित राख्नुहोस्। सबै सम्झौता र कागजातहरू सुरक्षित राख्नुहोस्।</div>
           </div>
         </div>
+        <div class="scam-checker">
+          <h4>आफ्नो भर्ती प्रस्ताव जाँच गर्नुहोस्</h4>
+          <p>६ वटा प्रश्नको उत्तर दिनुहोस्। तपाईंका उत्तर यो ब्राउजर सत्रमा मात्र रहन्छन् र सुरक्षित गरिँदैनन्।</p>
+          <p id="scam-checker-progress" aria-live="polite"></p>
+          <form id="scam-checker-form" novalidate>
+            <fieldset data-scam-step>
+              <legend>के तपाईंसँग LT नम्बर छ, र के तपाईंले <a href="https://dofe.gov.np" target="_blank" rel="noopener">dofe.gov.np</a> मा जाँच गर्नुभएको छ?</legend>
+              <label><input type="radio" name="scam-1" value="yes" /> छ</label>
+              <label><input type="radio" name="scam-1" value="no" /> छैन</label>
+              <button type="button" class="btn btn-primary" data-scam-action="next">अर्को</button>
+            </fieldset>
+            <fieldset data-scam-step hidden>
+              <legend>के तपाईंले म्यानपावर एजेन्सीको इजाजतपत्र पुष्टि गर्नुभएको छ?</legend>
+              <label><input type="radio" name="scam-2" value="yes" /> छ</label>
+              <label><input type="radio" name="scam-2" value="no" /> छैन</label>
+              <button type="button" class="btn btn-secondary" data-scam-action="back">अघिल्लो</button>
+              <button type="button" class="btn btn-primary" data-scam-action="next">अर्को</button>
+            </fieldset>
+            <fieldset data-scam-step hidden>
+              <legend>के कसैले तपाईंलाई अग्रिम नगद मागिरहेको छ?</legend>
+              <label><input type="radio" name="scam-3" value="yes" /> छ</label>
+              <label><input type="radio" name="scam-3" value="no" /> छैन</label>
+              <button type="button" class="btn btn-secondary" data-scam-action="back">अघिल्लो</button>
+              <button type="button" class="btn btn-primary" data-scam-action="next">अर्को</button>
+            </fieldset>
+            <fieldset data-scam-step hidden>
+              <legend>के तपाईं बैंक ट्रान्सफरबाट भुक्तानी गरेर आधिकारिक रसिद पाउनुहुन्छ?</legend>
+              <label><input type="radio" name="scam-4" value="yes" /> पाउँछु</label>
+              <label><input type="radio" name="scam-4" value="no" /> पाउँदिनँ</label>
+              <button type="button" class="btn btn-secondary" data-scam-action="back">अघिल्लो</button>
+              <button type="button" class="btn btn-primary" data-scam-action="next">अर्को</button>
+            </fieldset>
+            <fieldset data-scam-step hidden>
+              <legend>के मागिएको कुल रकम यस साइटमा उल्लेख गरिएको रु. २,००,००० देखि रु. ३,५०,००० को दायराभित्र छ?</legend>
+              <label><input type="radio" name="scam-5" value="yes" /> छ</label>
+              <label><input type="radio" name="scam-5" value="no" /> छैन</label>
+              <button type="button" class="btn btn-secondary" data-scam-action="back">अघिल्लो</button>
+              <button type="button" class="btn btn-primary" data-scam-action="next">अर्को</button>
+            </fieldset>
+            <fieldset data-scam-step hidden>
+              <legend>के तपाईंसँग रोजगारदाताले प्रायोजन गरेको लिखित वर्क परमिट छ?</legend>
+              <label><input type="radio" name="scam-6" value="yes" /> छ</label>
+              <label><input type="radio" name="scam-6" value="no" /> छैन</label>
+              <button type="button" class="btn btn-secondary" data-scam-action="back">अघिल्लो</button>
+              <button type="button" class="btn btn-primary" data-scam-action="next">नतिजा हेर्नुहोस्</button>
+            </fieldset>
+            <p id="scam-checker-status" role="alert" aria-live="assertive"></p>
+          </form>
+          <div id="scam-checker-result" class="scam-checker-result" tabindex="-1" aria-live="polite" hidden></div>
+        </div>
+        <button type="button" class="btn btn-secondary print-button" onclick="window.print()">प्रिन्ट गर्नुहोस् / PDF मा सुरक्षित गर्नुहोस्</button>
       </div>
     </div>
   </section>
 
-
+  <p class="container"><a href="/ne/emergency/" class="btn btn-secondary">आपतकालीन सम्पर्क</a></p>
 
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" data-pagefind-ignore>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
@@ -225,5 +278,6 @@
     };
   </script>
   <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/scam-checker.js"></script>
 </body>
 </html>

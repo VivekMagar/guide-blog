@@ -50,7 +50,7 @@
   <a href="#main-content" class="skip-link">मुख्य सामग्रीमा जानुहोस्</a>
 
   <!-- Header -->
-  <header class="site-header">
+  <header class="site-header" data-pagefind-ignore>
     <div class="container header-inner">
       <a href="/ne/" class="brand" aria-label="साथी रोमानिया">
         <span class="brand-flag">🇷🇴 🇳🇵</span>
@@ -58,7 +58,7 @@
         <span class="brand-sub">रोमानियाका नेपालीका लागि गाइड</span>
       </a>
 
-      <nav class="site-nav" aria-label="मुख्य नेभिगेसन">
+      <nav data-pagefind-ignore class="site-nav" aria-label="मुख्य नेभिगेसन">
         <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a>
         <a href="/ne/send-money/" class="nav-link active">पैसा पठाउनुहोस्</a>
         <a href="/ne/tools/" class="nav-link">उपकरणहरू</a>
@@ -89,7 +89,7 @@
   </header>
 
   <!-- मोबाइल नेभिगेसन Drawer -->
-  <div class="mobile-nav-drawer" aria-label="मोबाइल नेभिगेसन">
+  <div data-pagefind-ignore class="mobile-nav-drawer" aria-label="मोबाइल नेभिगेसन">
     <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a>
     <a href="/ne/send-money/" class="nav-link">पैसा पठाउनुहोस्</a>
     <a href="/ne/tools/" class="nav-link">उपकरणहरू</a>
@@ -223,8 +223,33 @@
               </div>
             </div>
             <div class="chart-wrap">
-              <canvas id="rate-chart" aria-label="विनिमय दर इतिहास चार्ट" role="img"></canvas>
+              <svg id="rate-chart" viewBox="0 0 640 220" role="img" aria-labelledby="rate-chart-title rate-chart-description">
+                <title id="rate-chart-title">RON देखि NPR सम्मको विनिमय दर इतिहास</title>
+                <desc id="rate-chart-description">विनिमय दरको इतिहास देखाउने रेखा चार्ट।</desc>
+              </svg>
             </div>
+            <p id="rate-chart-summary" class="rate-chart-summary" role="status" aria-live="polite"></p>
+            <p class="rate-chart-disclaimer">यो सन्दर्भ दर मात्र हो। पैसा पठाउने सेवाले आफ्नै दर र शुल्क लगाउँछन्।</p>
+          </div>
+        </div>
+
+        <div class="sm-card">
+          <div class="sm-card-header"><span class="sm-card-icon"></span><span class="sm-card-title">विनिमय दर सूचना</span></div>
+          <div class="sm-card-body">
+            <form class="newsletter-form rate-alert-form" id="rate-alert-form" action="/.netlify/functions/rate-alert" method="POST" novalidate>
+              <label for="rate-alert-email">इमेल ठेगाना</label>
+              <input class="newsletter-input" id="rate-alert-email" name="email" type="email" autocomplete="email" required />
+              <label for="rate-alert-target">१ RON को दर (NPR) पुगेपछि खबर गर्नुहोस्</label>
+              <input class="newsletter-input" id="rate-alert-target" name="targetRate" type="number" min="0.0001" max="10000" step="any" inputmode="decimal" placeholder="३२" required />
+              <input type="hidden" name="lang" value="ne" />
+              <div class="form-honeypot" aria-hidden="true">
+                <label for="rate-alert-company">यो खाली छोड्नुहोस्</label>
+                <input id="rate-alert-company" name="companyWebsite" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <label class="newsletter-consent"><input type="checkbox" name="consent" required /><span>म इमेलमार्फत विनिमय दर सूचना पाउन सहमत छु। साथी रोमानियाका इमेलबाट जुनसुकै बेला सदस्यता रद्द गर्न सक्छु।</span></label>
+              <button type="submit" class="btn btn-primary">दर सूचना राख्नुहोस्</button>
+              <p class="newsletter-status" id="rate-alert-status" role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
 
@@ -296,8 +321,7 @@
 
     </div><!-- end sm-layout -->
   </section>
-  <!-- Load Chart.js and Comparison Modules -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js" defer></script>
+  <!-- Load comparison module -->
   <script src="/comparison.js"></script>
   <script>
     // Initialize Tracker State
@@ -306,7 +330,6 @@
     var isSwapped = false;
     var rateData = null;
     var isStale = false;
-    var chartInstance = null;
 
     var trackerTranslations = {
       en: {
@@ -419,52 +442,7 @@
     }
 
     function buildChart(history) {
-      if (typeof Chart === 'undefined') return;
-      var subset = history.slice(-currentPeriod);
-      var labels = subset.map(function(e) { return fmtChartDate(e.date); });
-      var values = subset.map(function(e) { return e.rate; });
-
-      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var lineColor = isDark ? '#f97316' : '#c44719';
-      var gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
-      var textColor = isDark ? '#9ba6b6' : '#596372';
-
-      if (chartInstance) {
-        chartInstance.data.labels = labels;
-        chartInstance.data.datasets[0].data = values;
-        chartInstance.data.datasets[0].borderColor = lineColor;
-        chartInstance.data.datasets[0].pointBackgroundColor = lineColor;
-        chartInstance.update('none');
-        return;
-      }
-
-      var canvas = document.getElementById('rate-chart');
-      if (!canvas) return;
-      chartInstance = new Chart(canvas.getContext('2d'), {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [{
-            label: '1 RON in NPR',
-            data: values,
-            borderColor: lineColor,
-            borderWidth: 2.5,
-            tension: 0.3,
-            fill: false,
-            pointRadius: subset.length > 30 ? 0 : 3,
-            pointBackgroundColor: lineColor
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { grid: { color: gridColor }, ticks: { color: textColor, font: { size: 10 } } },
-            y: { grid: { color: gridColor }, ticks: { color: textColor, font: { size: 10 } } }
-          }
-        }
-      });
+      if (window.buildRateHistoryChart) window.buildRateHistoryChart(history);
     }
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -480,12 +458,7 @@
           if (h.length >= 8) renderChange('change-7d', data.currentRate, h[h.length - 8].rate);
           renderRange(h);
           recalc();
-          var checkChart = setInterval(function() {
-            if (typeof Chart !== 'undefined') {
-              clearInterval(checkChart);
-              buildChart(h);
-            }
-          }, 100);
+          buildChart(h);
         });
 
       if (typeof initComparison === 'function') {
@@ -493,10 +466,12 @@
       }
     });
   </script>
+  <script src="/assets/js/rate-history.js"></script>
+  <script src="/assets/js/rate-alert.js"></script>
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" data-pagefind-ignore>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">

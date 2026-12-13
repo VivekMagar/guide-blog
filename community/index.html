@@ -47,14 +47,14 @@
 </head>
 <body data-slug="community">
   <a href="#main-content" class="skip-link">Skip to main content</a>
-<div id="language-suggestion" class="top-notice-bar language-suggestion" role="region" aria-label="Language suggestion" hidden>
+<div id="language-suggestion" data-pagefind-ignore class="top-notice-bar language-suggestion" role="region" aria-label="Language suggestion" hidden>
     <span><span lang="ne">यो पृष्ठ नेपालीमा हेर्नुहोस्</span> / <span lang="en">View this page in Nepali</span></span>
     <a class="language-suggestion-link" href="/ne/" lang="ne">नेपालीमा हेर्नुहोस् →</a>
     <button type="button" class="language-suggestion-dismiss" aria-label="Dismiss language suggestion">×</button>
   </div>
 
   <!-- Header -->
-  <header class="site-header">
+  <header class="site-header" data-pagefind-ignore>
     <div class="container header-inner">
       <a href="/" class="brand" aria-label="Sathi Romania">
         <span class="brand-flag">🇷🇴 🇳🇵</span>
@@ -62,7 +62,7 @@
         <span class="brand-sub">Expat Guide</span>
       </a>
 
-      <nav class="site-nav" aria-label="Main Navigation">
+      <nav data-pagefind-ignore class="site-nav" aria-label="Main Navigation">
         <a href="/start-here/" class="nav-link">Start Here</a>
         <a href="/send-money/" class="nav-link">Send Money</a>
         <a href="/tools/" class="nav-link">Tools</a>
@@ -93,7 +93,7 @@
   </header>
 
   <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav-drawer" aria-label="Mobile Navigation">
+  <div data-pagefind-ignore class="mobile-nav-drawer" aria-label="Mobile Navigation">
     <a href="/start-here/" class="nav-link">Start Here</a>
     <a href="/send-money/" class="nav-link">Send Money</a>
     <a href="/tools/" class="nav-link">Tools</a>
@@ -154,51 +154,6 @@
       </p>
     </div>
   </section>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      (function () {
-        var form = document.getElementById('community-share-form');
-        if (!form) return;
-
-        form.addEventListener('submit', function (event) {
-          event.preventDefault();
-          var name = document.getElementById('community-name').value.trim() || 'Anonymous';
-          var city = document.getElementById('community-city').value.trim() || 'Romania';
-          var text = document.getElementById('community-text').value.trim();
-          var rating = parseInt(document.getElementById('community-rating').value, 10) || 5;
-
-          if (!text) {
-            document.getElementById('community-share-status').textContent = 'Please write your experience before posting.';
-            return;
-          }
-
-          var stars = '★★★★★'.slice(0, rating) + '☆☆☆☆☆'.slice(0, 5 - rating);
-          var article = document.createElement('article');
-          article.className = 'community-story';
-
-          var header = document.createElement('div');
-          header.className = 'community-story-header';
-          var person = document.createElement('span');
-          person.textContent = name + ' · ' + city;
-          var score = document.createElement('span');
-          score.textContent = stars;
-          header.appendChild(person);
-          header.appendChild(score);
-
-          var message = document.createElement('p');
-          message.textContent = text;
-          article.appendChild(header);
-          article.appendChild(message);
-
-          var list = document.getElementById('community-stories-list');
-          list.insertBefore(article, list.firstChild);
-          form.reset();
-          document.getElementById('community-share-status').textContent = 'Thank you. Your experience has been added to this page.';
-        });
-      });
-    });
-  </script>
-
   <!-- Community Experiences -->
   <section class="community-experience-section" id="worker-experiences">
     <div class="container">
@@ -234,26 +189,33 @@
       </div>
 
       <div class="community-experience-panel">
-        <form class="community-share-card" id="community-share-form">
+        <form class="community-share-card" id="community-share-form" name="community-experience" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="community-experience" />
+          <input type="hidden" name="language" value="en" />
           <h3>Share your experience</h3>
+          <p>Submissions are reviewed before publication. Do not include personal contact details or recruitment agency names.</p>
+          <div class="form-honeypot" aria-hidden="true">
+            <label for="community-bot-field">Leave this field empty</label>
+            <input type="text" id="community-bot-field" name="bot-field" tabindex="-1" autocomplete="off" />
+          </div>
           <div class="community-share-fields">
             <label>
               <span class="sr-only">Your name</span>
-              <input type="text" id="community-name" class="newsletter-input" placeholder="Your name (optional)" maxlength="50" />
+              <input type="text" id="community-name" name="name" class="newsletter-input" placeholder="Your name (optional)" maxlength="50" />
             </label>
             <label>
               <span class="sr-only">City in Romania</span>
-              <input type="text" id="community-city" class="newsletter-input" placeholder="City (e.g. Bucharest)" maxlength="50" />
+              <input type="text" id="community-city" name="city" class="newsletter-input" placeholder="City (e.g. Bucharest)" maxlength="50" />
             </label>
           </div>
           <label>
             <span class="sr-only">Your experience</span>
-            <textarea id="community-text" class="newsletter-input" placeholder="Share a practical tip or workplace experience..." maxlength="500" required></textarea>
+            <textarea id="community-text" name="experience" class="newsletter-input" placeholder="Share a practical tip or workplace experience..." maxlength="500" required></textarea>
           </label>
           <div class="community-share-actions">
             <label>
               <span class="sr-only">Rating</span>
-              <select id="community-rating" class="newsletter-input" aria-label="Experience rating">
+              <select id="community-rating" name="rating" class="newsletter-input" aria-label="Experience rating">
                 <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
                 <option value="4">⭐⭐⭐⭐ Good</option>
                 <option value="3">⭐⭐⭐ Average</option>
@@ -266,7 +228,7 @@
           <p class="community-share-status" id="community-share-status" role="status"></p>
         </form>
 
-        <div class="community-stories-card">
+        <div class="community-stories-card" hidden data-pagefind-ignore>
           <h3>Community stories</h3>
           <div class="community-stories-list" id="community-stories-list">
             <article class="community-story">
@@ -294,7 +256,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" data-pagefind-ignore>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">

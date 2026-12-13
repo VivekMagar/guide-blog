@@ -51,7 +51,7 @@
   <a href="#main-content" class="skip-link">मुख्य सामग्रीमा जानुहोस्</a>
 
   <!-- Header -->
-  <header class="site-header">
+  <header class="site-header" data-pagefind-ignore>
     <div class="container header-inner">
       <a href="/ne/" class="brand" aria-label="साथी रोमानिया">
         <span class="brand-flag">🇷🇴 🇳🇵</span>
@@ -59,7 +59,7 @@
         <span class="brand-sub">रोमानियाका नेपालीका लागि गाइड</span>
       </a>
 
-      <nav class="site-nav" aria-label="मुख्य नेभिगेसन">
+      <nav data-pagefind-ignore class="site-nav" aria-label="मुख्य नेभिगेसन">
         <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a>
         <a href="/ne/send-money/" class="nav-link">पैसा पठाउनुहोस्</a>
         <a href="/ne/tools/" class="nav-link">उपकरणहरू</a>
@@ -90,7 +90,7 @@
   </header>
 
   <!-- मोबाइल नेभिगेसन Drawer -->
-  <div class="mobile-nav-drawer" aria-label="मोबाइल नेभिगेसन">
+  <div data-pagefind-ignore class="mobile-nav-drawer" aria-label="मोबाइल नेभिगेसन">
     <a href="/ne/start-here/" class="nav-link">यहाँबाट सुरु गर्नुहोस्</a>
     <a href="/ne/send-money/" class="nav-link">पैसा पठाउनुहोस्</a>
     <a href="/ne/tools/" class="nav-link">उपकरणहरू</a>
@@ -233,7 +233,7 @@
 </div></section>
 <section class="community-experience-section" id="worker-experiences"><div class="container">
 <div class="community-experience-header"><h2 class="section-title">समुदाय</h2><p class="section-sub">रोमानियामा बस्ने नेपाली कामदारहरूले साझा गरेका व्यावहारिक अनुभवहरू।</p></div>
-<div class="community-stories-card">
+<div class="community-stories-card" hidden data-pagefind-ignore>
           <h3>समुदायका अनुभव</h3>
           <div class="community-stories-list" id="community-stories-list">
             <article class="community-story">
@@ -250,7 +250,7 @@
             </article>
           </div>
         </div>
-<div class="community-experience-footer"><a href="https://www.facebook.com/groups/nepalinromania" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">रोमानियामा नेपाली समुदायको <span lang="en">Facebook</span> समूहमा जोडिनुहोस् →</a></div>
+<div class="community-experience-footer"></div>
 </div></section>
 <section class="faq-section" id="faq"><div class="container">
 <div class="section-header section-header--display"><h2 class="section-title section-title--display">बारम्बार सोधिने प्रश्नहरू</h2></div>
@@ -295,9 +295,14 @@
       <h2 class="newsletter-title">रोमानियाको भिसा तथा श्रम नियमहरूको अपडेट पाउनुहोस्</h2>
       <p class="newsletter-desc">अध्यागमन कानुन परिवर्तन, काम अनुमति नवीकरण नियम वा पैसा बचत गर्ने नयाँ सुझावहरू आउनासाथ जानकारी पाउनुहोस्। कुनै स्प्याम छैन।</p>
 
-      <form class="newsletter-form" action="#" method="POST"
+      <form class="newsletter-form" action="/.netlify/functions/newsletter" method="POST"
             data-msg-success="धन्यवाद! तपाईंले इमेल अपडेटहरूको लागि सदस्यता लिनुभएको छ।"
             data-err-invalid="कृपया मान्य इमेल लेख्नुहोस् र सहमति बक्समा चिन्ह लगाउनुहोस्।">
+        <div class="form-honeypot" aria-hidden="true">
+          <label for="newsletter-website">यो खाली छोड्नुहोस्</label>
+          <input type="text" id="newsletter-website" name="companyWebsite" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="lang" value="ne" />
         <div class="newsletter-input-group">
           <label for="newsletter-email" class="sr-only">इमेल ठेगाना</label>
           <input type="email" id="newsletter-email" name="email" class="newsletter-input" 
@@ -348,7 +353,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" data-pagefind-ignore>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
